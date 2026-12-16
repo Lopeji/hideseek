@@ -24,6 +24,7 @@ p-label {
   transition-duration: 1s;
   transition-timing-function: ease-in-out;
   background-color: rgba(0, 0, 0, 0.88);
+  --bggrad: none;
 }
 #id-sb-label-container {
   --disp: flex;
@@ -45,18 +46,24 @@ p-label {
   --flow: row;
   --ha: start;
   --va: end;
-  margin-bottom: 10px;
-  margin-left: -2px;
+  --mb: 10px;
+  --ml: -2px;
 }
 .sb-spectator-control-button {
-  margin: 1px;
+  --mt: 1px;
+  --mr: 1px;
+  --mb: 1px;
+  --ml: 1px;
   width: 24px;
   height: 24px;
   border-radius: 0px;
   transition-duration: 0.1s;
 }
 .sb-spectator-control-button p-image {
-  margin: 4px;
+  --mt: 4px;
+  --mr: 4px;
+  --mb: 4px;
+  --ml: 4px;
   --wash: rgba(170, 170, 170, 0.867);
   --washtext: rgba(170, 170, 170, 1);
   --ish: 0px 0px 1px #00000066;
@@ -67,7 +74,10 @@ p-label {
   --washtext: rgba(102, 68, 68, 1);
 }
 #id-sb-footer-server-website {
-  margin: 10px;
+  --mt: 10px;
+  --mr: 10px;
+  --mb: 10px;
+  --ml: 10px;
   --ha: start;
   --disp: flex;
   flex-direction: row;
@@ -78,17 +88,23 @@ p-label {
 #id-sb-footer-server-website p-label {
   font-size: 16px;
   color: #ffffff;
-  margin: 2px -1px 2px 10px;
+  --mt: 2px;
+  --mr: -1px;
+  --mb: 2px;
+  --ml: 10px;
   text-overflow: clip;
 }
 #id-sb-footer-server-website p-image {
   width: 20px;
   height: 20px;
-  margin-right: 8px;
+  --mr: 8px;
 }
 #id-sb-mouse-instructions {
   font-size: 12px;
-  margin: 10px;
+  --mt: 10px;
+  --mr: 10px;
+  --mb: 10px;
+  --ml: 10px;
   --ha: end;
   color: #ffffff20;
 }
@@ -103,11 +119,11 @@ p-label {
   flex-direction: column;
   --flow: column;
   width: 80px;
-  margin-right: 10px;
+  --mr: 10px;
 }
 .sb-team__info__name, .sb-team__info__number {
   font-size: 12px;
-  margin-top: 2px;
+  --mt: 2px;
   --ha: center;
   text-align: center;
   text-shadow: 1px 1px 1px #000000;
@@ -184,7 +200,10 @@ p-label {
   width: 24px;
   height: 24px;
   --va: start;
-  margin: 0px 18px 0px 6px;
+  --mt: 0px;
+  --mr: 18px;
+  --mb: 0px;
+  --ml: 6px;
   opacity: 1;
   --wash: rgba(128, 128, 128, 1);
   --washtext: rgba(128, 128, 128, 1);
@@ -229,7 +248,7 @@ p-label {
   flex-direction: row-reverse;
   --flow: row-reverse;
   --ha: end;
-  margin-top: 10px;
+  --mt: 10px;
 }
 .mutebuttonon p-label, .mutebuttonon p-image {
   color: red;
@@ -250,13 +269,14 @@ p-label {
   --disp: flex;
   flex-direction: row;
   --flow: row;
-  margin-left: 10px;
+  --ml: 10px;
   height: 26px;
   --ha: end;
 }
 .sb-meta__button-panel__btn {
   padding: 3px;
   background-color: #80808080;
+  --bggrad: none;
   --wash: rgba(204, 204, 204, 1);
   --washtext: rgba(204, 204, 204, 1);
 }
@@ -266,6 +286,7 @@ p-label {
 }
 .sb-meta__button-panel__btn--active {
   background-color: rgba( 250,250,250,0.2);
+  --bggrad: none;
 }
 .RadioBox {
   opacity: 0;
@@ -287,7 +308,7 @@ p-label {
 #id-sb-meta__musickit-image {
   width: 28px;
   height: 28px;
-  margin-right: 5px;
+  --mr: 5px;
 }
 #id-sb-meta__musickit-unborrow {
   color: white;
@@ -313,7 +334,7 @@ p-label {
   text-align: center;
   letter-spacing: 0.2px;
   max-width: 100px;
-  margin-left: 10px;
+  --ml: 10px;
   text-overflow: clip;
 }
 #id-gametime__desc {
@@ -337,36 +358,39 @@ p-label {
   --flow: column;
   --ha: center;
 }
-#players-table-CT, #players-table-TERRORIST, #players-table-ANY {
+#players-table-ct, #players-table-terrorist, #players-table-any {
   min-height: 120px;
 }
-.cooperative #players-table-ANY {
+.cooperative #players-table-any {
   min-height: 48px;
 }
-#players-table-CT, #players-table-TERRORIST {
+#players-table-ct, #players-table-terrorist {
   max-height: 270px;
 }
-#players-table-ANY {
+#players-table-any {
   max-height: 540px;
 }
-#players-table-Spectator {
-  margin-bottom: 20px;
+#players-table-spectator {
+  --mb: 20px;
   max-height: 108px;
 }
-#id-sb-team--Spectator {
+#id-sb-team--spectator {
   padding-top: 20px;
 }
 #id-sb-team__localplayer {
   width: auto;
   min-height: 20px;
   height: auto;
-  margin-top: 20px;
+  --mt: 20px;
   padding-left: 50px;
   padding-right: 50px;
   --ha: center;
 }
 .sb-row-stub {
-  margin: 2px;
+  --mt: 2px;
+  --mr: 2px;
+  --mb: 2px;
+  --ml: 2px;
   height: 35px;
 }
 .sb-row {
@@ -375,15 +399,15 @@ p-label {
   flex-direction: row;
   --flow: row;
   --ha: start;
-  margin-top: 1px;
-  margin-bottom: 1px;
+  --mt: 1px;
+  --mb: 1px;
 }
 .sb-row.muted .sb-row__cell {
   --wash: rgba(255, 0, 0, 0.627);
   --washtext: rgba(255, 0, 0, 1);
 }
 .sb-row--transition {
-  transition-property: translate, opacity;
+  transition-property: --x, --y, opacity;
   transition-duration: 0.25s;
   transition-timing-function: ease-in-out;
 }
@@ -407,16 +431,19 @@ p-label {
 }
 .sb-row:not(.no-hover):hover, .sb-row__set:not(.no-hover):hover {
   background-color: rgba(200,200,200,0.05);
+  --bggrad: none;
 }
 .sb-row--localplayer.sb-row.sb-team--Spectator {
   mix-blend-mode: plus-lighter;
 }
 .sb-row--localplayer.sb-row.sb-team--TERRORIST {
   background-color: rgba(255, 238, 0, 0.07);
+  --bggrad: none;
   mix-blend-mode: plus-lighter;
 }
 .sb-row--localplayer.sb-row.sb-team--CT {
   background-color: rgba(0, 166, 255, 0.07);
+  --bggrad: none;
   mix-blend-mode: plus-lighter;
 }
 .sb-row__cell {
@@ -427,11 +454,12 @@ p-label {
   --va: center;
   width: 45px;
   background-color: #ffffff08;
+  --bggrad: none;
 }
 .sb-row__cell p-label {
   font-size: 16px;
-  margin-right: 6px;
-  margin-left: 6px;
+  --mr: 6px;
+  --ml: 6px;
   --ha: center;
   text-align: center;
   --va: center;
@@ -440,6 +468,7 @@ p-label {
 }
 .sb-row__cell.sortstat {
   background-color: #FFFFFF10;
+  --bggrad: none;
 }
 .sb-team--CT p-label.sb-team-tint, .sb-team--CT .sb-team-tint p-label, .sb-team-tint p-label.sb-team--CT, .sb-team-tint .sb-team--CT p-label {
   color: #B5D4EE;
@@ -457,9 +486,11 @@ p-label {
 }
 .sb-row__cell--status, .sb-row__cell--ping, .sb-row__cell--rank, .sb-row__cell--avatar, .sb-row__cell--name, .sb-row__cell--flair {
   background-color: #ffffff05;
+  --bggrad: none;
 }
 .sb-row__cell--dark {
   background-color: #ffffff05;
+  --bggrad: none;
 }
 .sb-row__cell--ping {
   width: 37px;
@@ -479,6 +510,7 @@ p-label {
 #id-sb-row__lifetime {
   --ha: start;
   background-color: white;
+  --bggrad: none;
   height: 80%;
   width: 100%;
   opacity: 0.5;
@@ -532,6 +564,7 @@ p-label.sb-row__cell--ping__label--bot {
   --ha: center;
   opacity: 1;
   background-color: #808080f0;
+  --bggrad: none;
 }
 .muted .sb-row__cell--avatar__muted {
   --vis: initial;
@@ -557,7 +590,7 @@ p-label.sb-row__cell--ping__label--bot {
   --fpf-width: 1.0;
   width: 100%;
   min-width: 0;
-  margin-top: 2px;
+  --mt: 2px;
 }
 #id-sb-name__nameicons {
   width: auto;
@@ -570,9 +603,9 @@ p-label.sb-row__cell--ping__label--bot {
 #id-sb-name__nameicons p-image {
   width: 22px;
   height: 22px;
-  margin-left: 3px;
-  margin-right: 3px;
-  margin-bottom: 1px;
+  --ml: 3px;
+  --mr: 3px;
+  --mb: 1px;
   --va: center;
 }
 #id-sb-name__nameicons #id-sb-skillgroup-image {
@@ -607,8 +640,8 @@ p-label.sb-row__cell--mvps__count {
   font-size: 10px;
   --va: start;
   --ha: center;
-  margin-left: 0px;
-  margin-right: 0px;
+  --ml: 0px;
+  --mr: 0px;
   transform: translatex( 8px );
 }
 .sb-row__cell--kdr {
@@ -634,7 +667,7 @@ p-label.sb-row__cell--mvps__count {
   --ha: center;
   text-align: center;
   font-size: 14px;
-  margin-top: 5px;
+  --mt: 5px;
   text-overflow: clip;
 }
 .sb-color--CT, .sb-color--CT p-label {
@@ -657,13 +690,15 @@ p-label.sb-row__cell--mvps__count {
 }
 :not(.eom-scoreboard) .sb-player-status-dead .sb-row__cell, :not(.eom-scoreboard) .sb-row__cell--label {
   background-color: #00000000;
+  --bggrad: none;
 }
 .sb-team--Spectator {
   opacity: 0.8;
-  margin-left: 0px;
+  --ml: 0px;
 }
 .sb-team--Spectator .sb-row__cell {
   background-color: #00000000;
+  --bggrad: none;
 }
 .sb-pulse-highlight {
   --br: 1;
@@ -708,8 +743,8 @@ p-label.sb-row__cell--mvps__count {
   flex-direction: row;
   --flow: row;
   --ha: start;
-  margin-top: 2px;
-  margin-bottom: 2px;
+  --mt: 2px;
+  --mb: 2px;
   min-height: 20px;
 }
 .sb-timeline__bumper {
@@ -749,10 +784,11 @@ p-label.sb-row__cell--mvps__count {
   width: 2px;
   height: 50%;
   background-color: gray;
+  --bggrad: none;
   opacity: 0.1;
   --va: center;
-  margin-left: 10px;
-  margin-right: 10px;
+  --ml: 10px;
+  --mr: 10px;
 }
 .sb-timeline__half-time-scores {
   --ha: center;
@@ -786,7 +822,7 @@ p-label.sb-row__cell--mvps__count {
 .sb-timeline__round-loss-bonus-money .sb-timeline__score .sb-team--CT p-image, .sb-timeline__round-loss-bonus-money .sb-timeline__score .sb-team--TERRORIST p-image {
   width: 14px;
   height: 2px;
-  margin-right: 1px;
+  --mr: 1px;
 }
 .sb-timeline__segment_ot_spacer {
   width: 100px;
@@ -813,6 +849,7 @@ p-label.sb-row__cell--mvps__count {
   opacity: 0.2;
   width: 100%;
   background-color: #ffffff40;
+  --bggrad: none;
   width: 90%;
   height: 2px;
   --va: center;
@@ -824,7 +861,7 @@ p-label.sb-row__cell--mvps__count {
   font-size: 13px;
   text-align: center;
   opacity: 0.6;
-  margin-top: 4px;
+  --mt: 4px;
   text-shadow: 1px 1px 1px #000000;
 }
 .sb-timeline__score {
@@ -837,7 +874,7 @@ p-label.sb-row__cell--mvps__count {
   min-width: 0;
   height: auto;
   --va: center;
-  transition-property: opacity, translate;
+  transition-property: opacity, --x, --y;
   transition-duration: 0.2s;
   transition-timing-function: ease-in-out;
 }
@@ -845,8 +882,8 @@ p-label.sb-row__cell--mvps__count {
   font-size: 12px;
   --ha: center;
   --va: center;
-  margin-top: 4px;
-  margin-bottom: 4px;
+  --mt: 4px;
+  --mb: 4px;
 }
 .sb-timeline__round-label {
   --ha: center;
@@ -875,8 +912,8 @@ p-label.sb-row__cell--mvps__count {
   opacity: 0.4;
   padding-left: 3px;
   padding-right: 3px;
-  margin-top: 2px;
-  margin-bottom: 2px;
+  --mt: 2px;
+  --mb: 2px;
   --ha: center;
 }
 .sb-timeline__segment__round__divider {
@@ -890,8 +927,8 @@ p-label.sb-row__cell--mvps__count {
 .sb-timeline__segment__round__casualties {
   opacity: 0.3;
   --ha: center;
-  margin-top: 2px;
-  margin-bottom: 2px;
+  --mt: 2px;
+  --mb: 2px;
   transition-property: opacity;
   transition-duration: 0.2s;
   transition-timing-function: ease-in-out;
@@ -913,7 +950,10 @@ p-label.sb-row__cell--mvps__count {
 .sb-timeline__segment__round__casualties p-image {
   width: 18px;
   height: 2px;
-  margin: 1px;
+  --mt: 1px;
+  --mr: 1px;
+  --mb: 1px;
+  --ml: 1px;
   --ha: center;
 }
 .sb-timeline__segment__round__team--top, .sb-timeline__segment__round__team--top .sb-timeline__segment__round__casualties {
@@ -935,6 +975,7 @@ p-label.sb-row__cell--mvps__count {
 }
 .sb-timeline__segment__round--clinch {
   background-color: gray;
+  --bggrad: none;
   opacity: 0.2;
 }
 .clinch-label {
@@ -954,11 +995,13 @@ p-label.sb-row__cell--mvps__count {
   --va: start;
 }
 .sb-timeline__segment__round__team--top .sb-timeline__segment__round--active {
-  background-image: linear-gradient(0deg, #ffffff22 0%, #ffffff00 100%);
+  background-color: transparent;
+  --bggrad: linear-gradient(0deg, #ffffff22 0%, #ffffff00 100%);
   padding-bottom: 4px;
 }
 .sb-timeline__segment__round__team--bot .sb-timeline__segment__round--active {
-  background-image: linear-gradient(180deg, #ffffff22 0%, #ffffff00 100%);
+  background-color: transparent;
+  --bggrad: linear-gradient(180deg, #ffffff22 0%, #ffffff00 100%);
   padding-top: 4px;
 }
 .sb-timeline__segment__round--active .sb-timeline__segment__round__tick {
@@ -1018,6 +1061,7 @@ p-label.sb-row__cell--mvps__count {
   --ha: center;
   border: 0;
   background-color: #00000000;
+  --bggrad: none;
   --x: 0px;
   --y: 0px;
 }
@@ -1029,14 +1073,14 @@ p-label.sb-row__cell--mvps__count {
 }
 .eom-scoreboard .sb-meta {
   height: auto;
-  margin-bottom: 0px;
+  --mb: 0px;
 }
 .eom-scoreboard .sb-team, .eom-scoreboard .sb-timeline, .eom-scoreboard #id-sb-label-container {
   --ha: center;
 }
 .eom-scoreboard .sb-timeline {
-  margin-top: 5px;
-  margin-bottom: 5px;
+  --mt: 5px;
+  --mb: 5px;
 }
 .eom-scoreboard #id-sb-meta__button-panel {
   --vis: initial;
@@ -1047,7 +1091,10 @@ p-label.sb-row__cell--mvps__count {
   --flow: column;
   width: 100%;
   height: auto;
-  margin: 12px;
+  --mt: 12px;
+  --mr: 12px;
+  --mb: 12px;
+  --ml: 12px;
 }
 .coop-mission-instructions {
   --vis: none;
@@ -1090,7 +1137,7 @@ p-label.sb-row__cell--mvps__count {
   flex-direction: column;
   --flow: column;
   --ha: start;
-  margin-right: 12px;
+  --mr: 12px;
 }
 .coop-mission-stats-right {
   width: 40%;
@@ -1128,9 +1175,11 @@ p-label.sb-row__cell--mvps__count {
 }
 .evenrow {
   background-color: rgba(48, 48, 48, 0.5);
+  --bggrad: none;
 }
 .oddrow {
   background-color: rgba(1, 49, 65, 0.5);
+  --bggrad: none;
 }
 .round-end-report-visible .sb-main {
   transform: translateY( 150px);

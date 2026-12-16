@@ -478,6 +478,9 @@ export class PlayerAnimState {
     this.adjust = new Layer();
     this.flinch = new Layer();
     this.airWeight = 0;
+    this.ladder = null;
+    this.ladderWeight = 0;
+    this.ladderCycle = 0;
   }
 
   get group() { return ITEM_GROUP[this.item] ?? 'knife'; }
@@ -517,7 +520,9 @@ export class PlayerAnimState {
 
     // on the ground or not
     const wasGround = this.ground;
-    this.ground = input.ground ?? !(Math.abs(this.vel[1]) > 40);
+    // on a ladder: input.ladder is the yaw of facing it (the game's convention); no jumping or falling there
+    this.ladder = typeof input.ladder === 'number' && Number.isFinite(input.ladder) ? input.ladder : null;
+    this.ground = this.ladder !== null || (input.ground ?? !(Math.abs(this.vel[1]) > 40));
     if (!this.ground) {
       this.airTime += dt;
       this.fallSpeed = Math.max(this.fallSpeed, -this.vel[1]);
@@ -542,11 +547,12 @@ export class PlayerAnimState {
     const walkPortion = clamp(this.speed / walkTop, 0, 1);
     const crouchPortion = clamp(this.speed / crouchTop, 0, 1);
     const before = this.feetYaw;
-    if (this.speed > 5 || !this.ground) {
+    if (this.ladder !== null) this.feetYaw = approachAngle(this.ladder, this.feetYaw, dt * 720);
+    else if (this.speed > 5 || !this.ground) {
       this.feetYaw = approachAngle(this.eyeYaw, this.feetYaw, dt * (100 + 260 * walkPortion));
     }
     const twist = angle(this.eyeYaw - this.feetYaw);
-    if (Math.abs(twist) > MAX_BODY_YAW) {
+    if (Math.abs(twist) > MAX_BODY_YAW && this.ladder === null) {
       this.feetYaw = angle(this.eyeYaw - Math.sign(twist) * MAX_BODY_YAW);
       if (this.speed <= 5 && this.ground && this.adjust.seq < 0) {
         this.adjust.start(set, set.select('ACT_CSGO_IDLE_TURN_BALANCEADJUST', this.modifiers(), this.random));
@@ -565,7 +571,7 @@ export class PlayerAnimState {
     }
     const run = clamp((this.speed - walkTop) / Math.max(1, (itemById(this.item)?.speed ?? 250) - walkTop), 0, 1);
     const moving = this.duck * crouchPortion + (1 - this.duck) * walkPortion;
-    this.moveWeight = approach(this.ground ? moving : 0, this.moveWeight, dt * 8);
+    this.moveWeight = approach(this.ground && this.ladder === null ? moving : 0, this.moveWeight, dt * 8);
     const P = this.params, sp = (n, v) => set.setParam(P, n, v);
     sp('move_yaw', this.moveYaw);
     sp('move_blend_crouch', this.duck > 0 ? 1 : 0);
@@ -588,6 +594,18 @@ export class PlayerAnimState {
 
     // airborne: the jump (or fall) layer, with the fall blend growing on the way down
     this.airWeight = approach(this.ground ? 0 : 1, this.airWeight, dt * (this.ground ? 10 : 6));
+
+    // ladder: ladder_climb's grid by the climbing direction on the ladder (up = the N column at 180, right at 90)
+    // and speed (200 u/s, the climb speed, is the fast row); its cycle goes by the climbed distance
+    this.ladderWeight = approach(this.ladder !== null ? 1 : 0, this.ladderWeight, dt * 6);
+    if (this.ladder !== null) {
+      const y = this.ladder * Math.PI / 180, right = this.vel[0] * Math.cos(y) - this.vel[2] * Math.sin(y);
+      const up = this.vel[1], climb = Math.hypot(up, right);
+      if (climb > 5) sp('ladder_yaw', angle(180 - Math.atan2(right, up) * 180 / Math.PI));
+      sp('ladder_speed', clamp(climb / 200, 0, 1));
+      const si = set.seq('ladder_climb'), dist = si >= 0 ? cycleDistance(set, si, P) : 0;
+      if (dist > 0) this.ladderCycle = (this.ladderCycle + dt * climb / dist) % 1;
+    }
     if (this.air.seq >= 0) {
       this.air.age += dt;
       this.air.cycle = Math.min(1, this.air.cycle + dt * this.air.rate);
@@ -657,6 +675,7 @@ export class PlayerAnimState {
     if (this.adjust.seq >= 0) accumulatePose(rig, out, this.adjust.seq, this.adjust.cycle, P, this.adjust.weight);
     if (this.air.seq >= 0) accumulatePose(rig, out, this.air.seq, this.air.cycle, P, this.airWeight);
     if (this.land.seq >= 0) accumulatePose(rig, out, this.land.seq, this.land.cycle, P, this.land.weight);
+    if (this.ladderWeight > 0) accumulatePose(rig, out, set.seq('ladder_climb'), this.ladderCycle, P, this.ladderWeight);
     accumulatePose(rig, out, this.moveSequence(), this.moveCycle, P, this.moveWeight);
     if (this.leanWeight > 0) accumulatePose(rig, out, set.seq('lean'), 0, P, this.leanWeight);
     accumulatePose(rig, out, this.aliveSequence(), this.aliveCycle, P, 1);

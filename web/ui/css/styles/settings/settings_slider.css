@@ -7,20 +7,20 @@ p-csgosettingsslider {
   width: 100%;
   --va: center;
 }
-#Title {
+#title {
   --fpf-width: 1.0;
   width: 100%;
   min-width: 0;
 }
-#Slider {
+#slider {
   width: 25.5%;
-  margin-right: 10px;
+  --mr: 10px;
   --va: center;
 }
-#SliderTrackProgress[disabled], #SliderThumb[disabled], .setting-disabled #SliderThumb, .setting-disabled #SliderTrackProgress {
+#slidertrackprogress[disabled], #sliderthumb[disabled], .setting-disabled #sliderthumb, .setting-disabled #slidertrackprogress {
   --vis: none;
 }
-p-textentry#Value {
+p-textentry#value {
   width: 80px;
   text-align: center;
   color: #ccccccff;
@@ -32,18 +32,20 @@ p-textentry#Value {
   border-radius: 2px;
   border: 2px solid #cccccc15;
 }
-#ControllerSettings p-textentry#Value {
+#controllersettings p-textentry#value {
   width: 64px;
 }
-p-textentry#Value:hover {
+p-textentry#value:hover {
   box-shadow: none;
-  background-image: linear-gradient(270deg, #000000ff 0%, #00000000 0%, #00000050 100%);
+  background-color: transparent;
+  --bggrad: linear-gradient(270deg, #000000ff 0%, #00000000 0%, #00000050 100%);
 }
-p-textentry#Value:focus {
+p-textentry#value:focus {
   box-shadow: none;
-  background-image: linear-gradient(270deg, #00000080 0%, #00000060 0%, #00000080 100%);
+  background-color: transparent;
+  --bggrad: linear-gradient(270deg, #00000080 0%, #00000060 0%, #00000080 100%);
 }
-p-textentry#Value[disabled] {
+p-textentry#value[disabled] {
   --vis: none;
 }
 .setting-toggle {
@@ -55,10 +57,10 @@ p-textentry#Value[disabled] {
   --x: 0px;
   --y: 0px;
 }
-.CSGOSettingsSlider__hidevalue #Slider {
+.CSGOSettingsSlider__hidevalue #slider {
   width: 100%;
 }
-.CSGOSettingsSlider__hidevalue #Value {
+.CSGOSettingsSlider__hidevalue #value {
   --vis: none;
 }
 /*@keyframes*/

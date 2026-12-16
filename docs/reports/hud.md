@@ -1,6 +1,6 @@
 # HUD agent report
 
-## Status: Panorama files exported and a browser runtime written; new hud.js being wired in (not yet browser-verified).
+## Status: the Panorama HUD renders correctly in Chrome (preview page); game.js hook-ups and menus are next.
 
 ## Done (with how it was verified)
 - `tools/pbin.py`: reads `csgo/panorama/code.pbin` ('PAN' + version 2 + 512-byte signature block, then a stored zip
@@ -11,32 +11,44 @@
   - `web/ui/images/**` (pak01 `materials/panorama/images`), `web/ui/flash/**` (`resource/flash` econ pictures);
   - `web/ui/fonts/*.ttf` + `fonts.css` (Stratum2, Noto Sans decoded from `.vfont`);
   - `web/ui/strings.json` (English strings the layouts and hud.js name, from `resource/csgo_english.txt`).
-  Verified by running it and reading the outputs (e.g. converted hudhealtharmor.css).
-- `web/ui/engine.css` (hand written): the Panorama layout model in CSS (see the comment at its top).
+  Verified by running it and reading the outputs.
+- `web/ui/engine.css` (hand written): the Panorama layout model in CSS (see the comment at its top). x/y and margins
+  are margins (so they count in fit-children sizes), gradient background colours are `--bggrad`, every panel is
+  its own stacking context (z-index orders siblings only).
 - `web/js/panorama.js`: XML parser, layout loader (`mount`), snippets, dialog variables (`setVar`), labels with
-  `#Token` localisation, images (`setImage`, wash colour via mask), progress bars, per-layout scoped sheets
-  (`@scope (.l-<layout>)`). Not yet run in a browser.
+  `#Token` localisation, images, progress bars. A layout's sheets apply only inside it: selectors are rewritten to
+  `:is(sel):where(.l-<layout>, .l-<layout> *)` (CSS `@scope` cannot match the layout's own top panel). Ids are
+  lower-cased (Panorama ids ignore case: scoreboard.css styles `#scoreboard` for `id="Scoreboard"`).
+- `web/js/hud.js`: team counter (timer, scores, team pictures, skulls), health/armor, weapon selection rows 1-4
+  with counts, weapon panel (count of the active item), death notices, win panel (main row only), alerts, hint
+  text, scoreboard (CT/T tables, K/A/D/MVP/score, team pictures as avatars), engine-drawn crosshair from cvars.
+  `show(el, false)` sets the visibility property inline (Panorama `panel.visible`), not a class.
+- `web/ui/preview.html`: the HUD with fake players. Flags `?board ?win ?hint ?alert ?hp=15 ?item=bumpmine`,
+  `?debug=Id1,Id2` (boxes), `&at=x,y;x,y` (painted panels under a point).
+- Verified: `node test/hud.test.mjs` prints `hud ok`; headless Chrome screenshots (1920x1080) of the preview with
+  each flag: team counter top centre, health bottom left (red at 15), weapon selection and ammo bottom right,
+  kill feed top right, win panel, scoreboard, hint, alert all where CS:GO puts them.
 
 ## In progress
-- `web/js/hud.js` rewrite on top of panorama.js (team counter, health, weapon selection/panel, death notices,
-  win panel, alerts, hints, scoreboard, crosshair). panorama.js still needs `snippetPanel(parent, tag, id)`
-  and `snippetInto(el, name)` helpers that the new hud.js calls.
+- Nothing half-done in code. Next is game.js.
 
 ## Next steps
-1. Finish hud.js + panorama.js helpers; update `test/hud.test.mjs` (fake DOM + files read from disk).
-2. Serve web/ on a port 8600-8699 (`python tools/serve.py 86xx`), open in Chrome, fix layout/CSS issues.
-3. game.js hook-ups (small edits): call `board.win(winner)` on 'over' events, pass role to `slots`, `kill` with
-   `{killer, died}`; remove `#dot`, `#hud`, `#flash` uses that the new HUD replaces.
-4. Menus: start/join screen and Esc menu in Panorama style (mainmenu.css / settings layouts exported), with
+1. game.js hook-ups (small edits): call `board.win(winner)` on 'over' events, pass role to `slots`, `kill` with
+   `{killer, died, attackerSide, victimSide}`; remove `#dot`, `#hud`, `#flash` uses that the new HUD replaces.
+2. Menus: start/join screen and Esc menu in Panorama style (mainmenu.css / settings layouts exported), with
    sensitivity, volume, music volumes, crosshair, viewmodel settings; keep ids `join`, `nick`, `sens`, `volume`,
    `fullscreen`, `settings` working for game.js.
-5. Keep this report current.
+3. Health-shot boost indicator and Zeus recharge display.
+4. Keep this report current.
 
 ## Decisions and findings
 - Panorama px are 1/1080 of screen height: the HUD root is laid out 1080 px tall and scaled (`.p-root`).
 - wash-color is a normal blend of the colour over the panel (alpha = weight), done as a gradient over the image,
   masked by the image.
 - hsv-transform(color, h, s, v) taken as hue shift degrees, saturation and value multipliers (unverified).
+- No Steam avatars: team pictures show (as with cl_hide_avatar_images); scoreboard uses
+  `icons/scoreboard/avatar-CT.png` / `avatar-TERRORIST.png` (scoreboard.css classes).
+- Money column hidden in the scoreboard (no economy).
 - Owner's config (`C:/Program Files (x86)/Steam/userdata/1078807774/730/local/cfg/config.cfg`): crosshair style 4,
   size 1, gap -4, thickness 1, color 5 (255,255,255), alpha 255, usealpha 1, dot 0, T 0, **drawoutline 0** (the file
   sets it; game default is 1), hud_scaling 0.95, cl_hud_color 11 (#d5e286), cl_hud_playercount_showcount 0,

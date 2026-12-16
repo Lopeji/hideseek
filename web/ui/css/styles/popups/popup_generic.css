@@ -5,7 +5,7 @@
   flex-direction: row;
   --flow: row;
 }
-#MessageLabel {
+#messagelabel {
   font-size: 18px;
   --ha: start;
   --va: center;
@@ -16,15 +16,15 @@
   padding-right: 28px;
   padding-left: 28px;
 }
-.PopupPanel.EconItemIconEnabled #MessageLabel {
+.PopupPanel.EconItemIconEnabled #messagelabel {
   text-align: left;
 }
-#Spinner {
+#spinner {
   --ha: center;
   --vis: none;
-  margin-top: 10px;
+  --mt: 10px;
 }
-#Spinner.SpinnerVisible {
+#spinner.SpinnerVisible {
   --vis: initial;
 }
 .ImageContainer {
@@ -35,24 +35,24 @@
   width: auto;
   height: auto;
 }
-#EconItemImage {
+#econitemimage {
   width: 80px;
-  margin-right: 15px;
+  --mr: 15px;
   --vis: none;
 }
-.PopupPanel.EconItemIconEnabled #EconItemImage {
+.PopupPanel.EconItemIconEnabled #econitemimage {
   --vis: initial;
 }
-#HeroImage {
+#heroimage {
   width: 80px;
-  margin-right: 15px;
+  --mr: 15px;
   --vis: none;
 }
-.PopupPanel.HeroIconEnabled #HeroImage {
+.PopupPanel.HeroIconEnabled #heroimage {
   --vis: initial;
 }
 .Confirmation {
-  margin-top: 9px;
+  --mt: 9px;
   --ha: center;
   --disp: flex;
   flex-direction: column;
@@ -65,32 +65,32 @@
 .Confirmation p-label {
   --ha: center;
 }
-#ConfirmationText {
+#confirmationtext {
   --ha: center;
-  margin-top: 10px;
+  --mt: 10px;
 }
 .CriticalText {
   color: #FF0000;
 }
-#ProgressBar {
+#progressbar {
   --ha: center;
   --vis: none;
-  margin-top: 10px;
+  --mt: 10px;
 }
-#ProgressBar.ProgressBarVisible {
+#progressbar.ProgressBarVisible {
   --vis: initial;
 }
-.DelayedButtons #ButtonContainer {
+.DelayedButtons #buttoncontainer {
   animation-name: DelayedFadeOpacityIn;
   animation-duration: 2.5s;
   animation-timing-function: ease-in;
   animation-iteration-count: 1;
 }
-.NoTitle #TitleLabel, .NoMessage #MessageLabel {
+.NoTitle #titlelabel, .NoMessage #messagelabel {
   --vis: none;
 }
-.NoTitle #MessageLabel {
-  margin-top: 12px;
+.NoTitle #messagelabel {
+  --mt: 12px;
 }
 /*@keyframes*/
 @keyframes DelayedFadeOpacityIn {

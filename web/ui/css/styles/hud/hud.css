@@ -1,9 +1,9 @@
 /* converted by tools/export_ui.py from panorama/styles/hud/hud.css */
-p-csgohud, #PopupManager, #TooltipManager, #ContextMenuManager {
+p-csgohud, #popupmanager, #tooltipmanager, #contextmenumanager {
   width: 100%;
   height: 100%;
 }
-#HudElemBlur {
+#hudelemblur {
   --vis: none;
   width: 100%;
   height: 100%;
@@ -35,7 +35,7 @@ p-csgohud, #PopupManager, #TooltipManager, #ContextMenuManager {
   --blur: 5px;
   --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur));
 }
-#HudTopLeft {
+#hudtopleft {
   width: 100%;
   height: 100%;
   --ha: start;
@@ -44,33 +44,33 @@ p-csgohud, #PopupManager, #TooltipManager, #ContextMenuManager {
   flex-direction: column;
   --flow: column;
 }
-#HudTopCenter {
+#hudtopcenter {
   --ha: center;
   --va: start;
   opacity: 1.0;
-  margin-top: 2px;
+  --mt: 2px;
   --disp: flex;
   flex-direction: column;
   --flow: column;
   width: 100%;
   height: 100%;
 }
-#HudBottomCenter {
+#hudbottomcenter {
   --ha: center;
   --va: end;
   width: 100%;
   height: 43%;
   opacity: 1.0;
-  margin-bottom: 2px;
+  --mb: 2px;
   --disp: flex;
   flex-direction: column;
   --flow: column;
 }
-#HudLowerLeft {
+#hudlowerleft {
   --ha: start;
   --va: end;
 }
-#HudTimerPanel p-label {
+#hudtimerpanel p-label {
   color: white;
   --ha: center;
   font-size: 26px;
@@ -80,31 +80,31 @@ p-csgohud, #PopupManager, #TooltipManager, #ContextMenuManager {
   padding-top: 2px;
   padding-bottom: 2px;
 }
-#HudTimerPanel p-label.TimerAlert {
+#hudtimerpanel p-label.TimerAlert {
   color: red;
 }
-#HudTopRight {
+#hudtopright {
   --ha: end;
   --va: start;
   --disp: flex;
   flex-direction: column;
   --flow: column;
 }
-#HudCenter {
+#hudcenter {
   width: 100%;
   height: 100%;
-  margin-top: 300px;
+  --mt: 300px;
   --ha: center;
   --va: start;
   --disp: flex;
   flex-direction: column;
   --flow: column;
 }
-#HudRadio {
+#hudradio {
   --x: 0px;
   --y: 460px;
 }
-#HudBottomRight {
+#hudbottomright {
   --ha: end;
   --va: end;
   --disp: flex;
@@ -113,29 +113,29 @@ p-csgohud, #PopupManager, #TooltipManager, #ContextMenuManager {
   height: 100%;
   width: 100%;
 }
-#HudWeaponPanel {
+#hudweaponpanel {
   --ha: end;
   --va: end;
 }
-#HudWeaponSelection {
+#hudweaponselection {
   --ha: end;
   --va: end;
 }
-#HudInWorld, #HudDamageIndicator, #HudReticle {
+#hudinworld, #huddamageindicator, #hudreticle {
   width: 100%;
   height: 100%;
 }
-#HudTeamCounter {
+#hudteamcounter {
   width: 1024px;
   height: 250px;
   --ha: center;
   opacity: 1.0;
-  margin-top: 2px;
+  --mt: 2px;
   --disp: flex;
   flex-direction: column;
   --flow: column;
 }
-#HudVote {
+#hudvote {
   --ha: start;
   --va: center;
 }

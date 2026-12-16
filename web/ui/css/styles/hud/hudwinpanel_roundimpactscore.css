@@ -8,11 +8,12 @@
 }
 .ris__main {
   width: 750px;
-  margin-top: 45px;
+  --mt: 45px;
   --disp: flex;
   flex-direction: column;
   --flow: column;
   background-color: #333333d0;
+  --bggrad: none;
   border-radius: 0px;
 }
 .ris__main.hidden {
@@ -20,8 +21,9 @@
 }
 .ris__main--bg {
   background-color: #333333d0;
+  --bggrad: none;
   border-radius: 0px;
-  margin-top: 30px;
+  --mt: 30px;
   height: 100%;
   width: 100%;
 }
@@ -30,6 +32,7 @@
   height: 40px;
   border-radius: 0px 0px 0px 0px;
   background-color: rgba( 40,40,40,0.9);
+  --bggrad: none;
   --disp: flex;
   flex-direction: row;
   --flow: row;
@@ -51,12 +54,14 @@
 .ris__center__graph--bg__margin {
   height: 100%;
   width: 50px;
-  background-image: linear-gradient(270deg, #00000030 0%, #00000000 20%, #00000000 100%);
+  background-color: transparent;
+  --bggrad: linear-gradient(270deg, #00000030 0%, #00000000 20%, #00000000 100%);
 }
 .ris__center__graph--bg {
   width: 100%;
   height: 100%;
   background-color: rgba( 40,40,40,0.8);
+  --bggrad: none;
   --disp: flex;
   flex-direction: row;
   --flow: row;
@@ -71,14 +76,15 @@
 .ris__center__graph--bg__living {
   height: 100%;
   --ha: end;
-  background-image: linear-gradient(90deg, #00000030 0%, #00000000 5%, #00000000 100%);
+  background-color: transparent;
+  --bggrad: linear-gradient(90deg, #00000030 0%, #00000000 5%, #00000000 100%);
 }
-#RisCanvas {
+#riscanvas {
   width: 750px;
   height: 75px;
   overflow: visible;
 }
-#RisPlotContainer {
+#risplotcontainer {
   width: 750px;
   height: 100%;
   overflow: visible;
@@ -94,7 +100,7 @@
   font-family: Stratum2, "Noto Sans";
   letter-spacing: 1px;
   --va: center;
-  margin-left: 5px;
+  --ml: 5px;
 }
 .show-canvas {
   animation-name: show-canvas;
@@ -121,6 +127,7 @@
   height: 100%;
   border-radius: 30px;
   background-color: gray;
+  --bggrad: none;
 }
 .starting-odds__abs {
   --y: -17px;
@@ -165,6 +172,7 @@
   --va: center;
   --ha: center;
   background-color: #777777;
+  --bggrad: none;
   border-radius: 5px;
 }
 .event__avatar {
@@ -267,6 +275,7 @@
   height: 100%;
   border-radius: 0px 0px 0px 0px;
   background-color: rgba( 40,40,40,0.9);
+  --bggrad: none;
 }
 .ris__bottom__damage-container {
   --ha: center;
@@ -305,12 +314,16 @@
 }
 .ris-dmg--given .ris-dmg__value {
   background-color: rgba( 0,255,0,0.05);
+  --bggrad: none;
 }
 .ris-dmg__given__arrow {
   width: 6px;
   height: 5px;
   --va: center;
-  margin: 2px;
+  --mt: 2px;
+  --mr: 2px;
+  --mb: 2px;
+  --ml: 2px;
   --wash: rgba(50, 255, 50, 1);
   --washtext: rgba(50, 255, 50, 1);
   mix-blend-mode: plus-lighter;
@@ -325,13 +338,17 @@
 }
 .ris-dmg--taken .ris-dmg__value {
   background-color: rgba( 255,0,0,0.05);
+  --bggrad: none;
   mix-blend-mode: plus-lighter;
 }
 .ris-dmg__taken__arrow {
   width: 6px;
   height: 5px;
   --va: center;
-  margin: 2px;
+  --mt: 2px;
+  --mr: 2px;
+  --mb: 2px;
+  --ml: 2px;
   --wash: rgba(255, 50, 50, 1);
   --washtext: rgba(255, 50, 50, 1);
   mix-blend-mode: plus-lighter;
@@ -356,7 +373,8 @@
 .ris-graph__bar {
   width: 28px;
   --va: end;
-  background-image: linear-gradient(0deg, #ffffff00 0%, #ffffff05 60%, #ffffff20 100%);
+  background-color: transparent;
+  --bggrad: linear-gradient(0deg, #ffffff00 0%, #ffffff05 60%, #ffffff20 100%);
   transform: translateX( -14px ) translateY( 69px);
   transform-origin: 0% 0%;
   transition-property: opacity, transform;
@@ -365,10 +383,12 @@
   z-index: -1;
 }
 .ris-graph__bar.color-ct {
-  background-image: linear-gradient(0deg, #B5D4EE00 0%, #B5D4EE10 60%, #B5D4EE40 100%);
+  background-color: transparent;
+  --bggrad: linear-gradient(0deg, #B5D4EE00 0%, #B5D4EE10 60%, #B5D4EE40 100%);
 }
 .ris-graph__bar.color-t {
-  background-image: linear-gradient(0deg, #EAD18A00 0%, #EAD18A10 60%, #EAD18A40 100%);
+  background-color: transparent;
+  --bggrad: linear-gradient(0deg, #EAD18A00 0%, #EAD18A10 60%, #EAD18A40 100%);
 }
 .ris-graph__bar.prereveal {
   opacity: 0;
@@ -405,7 +425,8 @@
 .ris__winner-plaque--bg {
   width: 100%;
   height: 100%;
-  background-image: linear-gradient(90deg, #00000000 0%, #333333f0 20%, #333333f0 80%, #00000000 100%);
+  background-color: transparent;
+  --bggrad: linear-gradient(90deg, #00000000 0%, #333333f0 20%, #333333f0 80%, #00000000 100%);
 }
 .winner-plaque__wins {
   --va: center;
@@ -423,7 +444,7 @@
   height: 50px;
   width: 100px;
   height: 100px;
-  margin-right: 5px;
+  --mr: 5px;
   opacity: 0.1;
   --y: 14px;
 }
@@ -451,7 +472,8 @@
 .ris__mvp__avatar__bg {
   width: 100%;
   height: 50px;
-  background-image: linear-gradient(90deg, #00000000 0%, #333333f0 15%, #333333f0 85%, #00000000 100%);
+  background-color: transparent;
+  --bggrad: linear-gradient(90deg, #00000000 0%, #333333f0 15%, #333333f0 85%, #00000000 100%);
   --va: center;
   border-radius: 5px;
 }
@@ -494,7 +516,7 @@
   --x: -16px;
 }
 .ris__mvp__text-container {
-  margin-left: 80px;
+  --ml: 80px;
   --va: center;
 }
 .ris__mvp__text-container p-label {
@@ -504,18 +526,18 @@
   letter-spacing: 1px;
   --va: center;
 }
-#RISMVPPanel .MVP__MusicKit p-label {
+#rismvppanel .MVP__MusicKit p-label {
   font-size: 12px;
-  margin-left: 0px;
+  --ml: 0px;
   text-shadow: 0px 0px 0px none;
 }
-#RISMVPPanel .MVP__MusicKitIcon {
-  margin-left: -7px;
+#rismvppanel .MVP__MusicKitIcon {
+  --ml: -7px;
   height: 100%;
   aspect-ratio: 1;
   width: auto;
 }
-#RISMVPPanel .MVP__MusicKit--Hidden {
+#rismvppanel .MVP__MusicKit--Hidden {
   --vis: none;
 }
 .perma-hide {

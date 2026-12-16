@@ -1,30 +1,31 @@
 /* converted by tools/export_ui.py from panorama/styles/mainmenu.css */
-p-csgomainmenu, #MainMenuInput, #MainMenuCore, #MainMenuForeground, #MainMenuBackground, #TooltipManager, #ContextMenuManager, #PopupManager, #ItemPreviewDebugManager, .MainMenuBackground-Cloud, .MainMenu-FullscreenPanel, #MainMenuFriendsAndParty, .MainMenuContainer, #MainMenuVanityParent {
+p-csgomainmenu, #mainmenuinput, #mainmenucore, #mainmenuforeground, #mainmenubackground, #tooltipmanager, #contextmenumanager, #popupmanager, #itempreviewdebugmanager, .MainMenuBackground-Cloud, .MainMenu-FullscreenPanel, #mainmenufriendsandparty, .MainMenuContainer, #mainmenuvanityparent {
   width: 100%;
   height: 100%;
 }
-#MainMenuCore, #MainMenuBackground {
+#mainmenucore, #mainmenubackground {
   --blur: 8px;
   mix-blend-mode: normal;
   --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur));
 }
-p-csgomainmenu.PopupBackgroundBlur #MainMenuCore {
+p-csgomainmenu.PopupBackgroundBlur #mainmenucore {
   --blur: 0px;
   --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur));
 }
-#MainMenuInput {
+#mainmenuinput {
   transition-property: --blur;
   transition-duration: .15s;
   transition-timing-function: ease-in-out;
 }
-p-csgomainmenu.PopupBackgroundBlur #MainMenuInput {
+p-csgomainmenu.PopupBackgroundBlur #mainmenuinput {
   --blur: 4px;
   --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur));
 }
-#MainMenuFullScreenBlackCoverPlaque {
+#mainmenufullscreenblackcoverplaque {
   width: 100%;
   height: 100%;
   background-color: black;
+  --bggrad: none;
   color: black;
 }
 .MainMenuContainer {
@@ -54,7 +55,8 @@ p-csgomainmenu.PopupBackgroundBlur #MainMenuInput {
   color: black;
 }
 .MainMenuNotification.NotificationLoggingOn {
-  background-image: linear-gradient(135deg, #0193CD 0%, #66D4E5 25%, #0193CD 50%, #66D4E5 75%, #0193CD 100%);
+  background-color: transparent;
+  --bggrad: linear-gradient(135deg, #0193CD 0%, #66D4E5 25%, #0193CD 50%, #66D4E5 75%, #0193CD 100%);
   animation-name: NotificationLoggingOnSliderLeftRight;
   animation-duration: 3s;
   animation-timing-function: ease-in-out;
@@ -65,14 +67,17 @@ p-csgomainmenu.PopupBackgroundBlur #MainMenuInput {
 }
 .MainMenuNotification.NotificationRed {
   background-color: #BE0000;
+  --bggrad: none;
 }
 .MainMenuNotification.NotificationYellow {
   background-color: #E1C111;
+  --bggrad: none;
 }
 .MainMenuNotification.NotificationGreen {
   background-color: #91AF49;
+  --bggrad: none;
 }
-#MainMenuBackground {
+#mainmenubackground {
   --ha: center;
   --va: center;
   --br: 1;
@@ -108,43 +113,47 @@ p-csgomainmenu.PopupBackgroundBlur #MainMenuInput {
   z-index: 1;
   overflow: visible;
 }
-#VanityControls {
+#vanitycontrols {
   opacity: 0.5;
   --va: end;
   --ha: center;
   --disp: flex;
   flex-direction: row;
   --flow: row;
-  margin-left: 300px;
-  margin-bottom: 14px;
+  --ml: 300px;
+  --mb: 14px;
   transition-property: opacity, --br;
   transition-duration: 0.25s;
   transition-timing-function: ease-in-out;
 }
-#VanityControls:hover {
+#vanitycontrols:hover {
   opacity: 1;
 }
-#VanityControls p-button {
+#vanitycontrols p-button {
   --va: center;
   --br: 0.5;
   width: 60px;
   background-color: #404040ff;
+  --bggrad: none;
   border-radius: 10px;
   padding: 10px;
-  margin: 10px;
+  --mt: 10px;
+  --mr: 10px;
+  --mb: 10px;
+  --ml: 10px;
   transition-property: --br, opacity;
   transition-duration: .25s;
   transition-timing-function: ease-in-out;
   --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur));
 }
-#VanityControls p-button.hidden {
+#vanitycontrols p-button.hidden {
   --vis: none;
 }
-#VanityControls p-button p-image {
+#vanitycontrols p-button p-image {
   --va: center;
   --ha: center;
 }
-#VanityControls p-button:hover {
+#vanitycontrols p-button:hover {
   --br: 2;
   --va: center;
   --wash: rgba(255, 255, 255, 1);
@@ -159,7 +168,7 @@ p-csgomainmenu.PopupBackgroundBlur #MainMenuInput {
   --x: 0px;
   --y: 100px;
 }
-#VanityControls.pulse-vanity-controls {
+#vanitycontrols.pulse-vanity-controls {
   --br: 2;
   opacity: 1;
   --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur));
@@ -181,14 +190,15 @@ p-csgomainmenu.PopupBackgroundBlur #MainMenuInput {
   transform: translateX(17%) translateY(0);
   width: 1200px;
 }
-#JsMainmenu_Vanity.hidden {
+#jsmainmenu_vanity.hidden {
   opacity: 0;
 }
 .mainmenu-vanity__vignette {
   width: 100%;
   height: 25%;
   --va: end;
-  background-image: linear-gradient(0deg, #000000DD 0%, #00000000 100%);
+  background-color: transparent;
+  --bggrad: linear-gradient(0deg, #000000DD 0%, #00000000 100%);
   z-index: 2;
 }
 .mainmenu-vanity__settings {
@@ -196,7 +206,7 @@ p-csgomainmenu.PopupBackgroundBlur #MainMenuInput {
   --va: end;
   height: 96px;
   z-index: 2;
-  margin-left: 32px;
+  --ml: 32px;
 }
 .mainmenu-panel {
   width: 100%;
@@ -231,12 +241,13 @@ p-csgomainmenu.PopupBackgroundBlur #MainMenuInput {
   --ha: center;
   height: 100%;
   background-color: rgba(40, 40, 40, 0.3);
+  --bggrad: none;
 }
 .mainmenu-navbar .RadioBox {
   --vis: none;
 }
 .mainmenu-navbar--title-only {
-  margin-left: 64px;
+  --ml: 64px;
   width: 100%;
 }
 .mainmenu-navbar .horizontal-separator {
@@ -271,7 +282,10 @@ p-csgomainmenu.PopupBackgroundBlur #MainMenuInput {
   --vis: none;
 }
 .mainmenu-navbar__btn-small p-image {
-  margin: 0px 0px 0px 0px;
+  --mt: 0px;
+  --mr: 0px;
+  --mb: 0px;
+  --ml: 0px;
   --ha: center;
   --va: center;
 }
@@ -279,6 +293,7 @@ p-csgomainmenu.PopupBackgroundBlur #MainMenuInput {
   --wash: rgba(24, 24, 24, 1);
   --washtext: rgba(24, 24, 24, 1);
   background-color: none;
+  --bggrad: none;
   box-shadow: none;
   transition-property: --wash, background-color, --br;
   transition-duration: .25s;
@@ -286,11 +301,13 @@ p-csgomainmenu.PopupBackgroundBlur #MainMenuInput {
 }
 .mainmenu-navbar__btn-small.colored-icon[selected] p-image, .mainmenu-navbar__btn-small.colored-icon:not([disabled]):hover p-image, .mainmenu-navbar__btn-small.colored-icon:not([disabled]):hover p-image {
   --br: .3;
-  --wash: none;
+  --wash: rgba(0, 0, 0, 0);
+  --washtext: initial;
   --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur));
 }
 .mainmenu-navbar__btn-play[selected] {
   background-color: none;
+  --bggrad: none;
   box-shadow: none;
   transition-duration: .25s;
   transition-timing-function: ease-in-out;
@@ -309,7 +326,7 @@ p-csgomainmenu.PopupBackgroundBlur #MainMenuInput {
   --x: 0px;
   --y: 0px;
   z-index: 3;
-  transition-property: translate;
+  transition-property: --x, --y;
   transition-duration: .25s;
   transition-timing-function: ease-in-out;
 }
@@ -319,14 +336,14 @@ p-csgomainmenu.PopupBackgroundBlur #MainMenuInput {
 .mainmenu-sidebar--minimized {
   --x: 288px;
   --y: 0px;
-  transition-property: translate;
+  transition-property: --x, --y;
   transition-duration: .25s;
   transition-timing-function: ease-in-out;
 }
 .mainmenu-sidebar--hidden {
   --x: 400px;
   --y: 0px;
-  transition-property: translate;
+  transition-property: --x, --y;
   transition-duration: .25s;
   transition-timing-function: ease-in-out;
 }
@@ -335,12 +352,14 @@ p-csgomainmenu.PopupBackgroundBlur #MainMenuInput {
   height: 100%;
   opacity: .99;
   background-color: rgba(40, 40, 40, 0.3);
+  --bggrad: none;
 }
 .mainmenu-sidebar__seperator {
   --ha: start;
   width: 8px;
   height: 100%;
-  background-image: linear-gradient(270deg, #00000066 0%, #00000000 100%);
+  background-color: transparent;
+  --bggrad: linear-gradient(270deg, #00000066 0%, #00000000 100%);
 }
 .mainmenu-sidebar__seperator--nav {
   --ha: end;
@@ -363,15 +382,15 @@ p-csgomainmenu.PopupBackgroundBlur #MainMenuInput {
   --x: 0px;
   --y: 0px;
   --vis: initial;
-  margin-left: 0px;
-  transition-property: translate, clip, height;
+  --ml: 0px;
+  transition-property: --x, --y, clip, height;
   transition-duration: .25s;
   transition-timing-function: ease-in-out;
 }
 .mainmenu-content--offscreen {
   --x: -100%;
   --y: 0%;
-  transition-property: translate, clip;
+  transition-property: --x, --y, clip;
   transition-duration: .25s;
   transition-timing-function: ease-in-out;
 }
@@ -381,6 +400,7 @@ p-csgomainmenu.PopupBackgroundBlur #MainMenuInput {
 }
 #mainmenu-content__blur-target, #mainmenu-inspect__blur-target {
   background-color: rgba(40, 40, 40, 0.3);
+  --bggrad: none;
   opacity: .9;
   width: 100%;
   height: 100%;
@@ -391,6 +411,7 @@ p-csgomainmenu.PopupBackgroundBlur #MainMenuInput {
   width: 100%;
   opacity: .9;
   background-color: rgba(40, 40, 40, 0.3);
+  --bggrad: none;
 }
 .mainmenu-content__container {
   --disp: flex;
@@ -421,7 +442,7 @@ p-csgoendofmatch.mainmenu-content__container {
   padding-left: 0px;
 }
 .mainmenu-content__container p-verticalscrollbar {
-  margin-right: 16px;
+  --mr: 16px;
 }
 .mainmenu-content--hidden {
   opacity: 0;
@@ -434,9 +455,13 @@ p-csgoendofmatch.mainmenu-content__container {
   transform: translatey( 0% );
   height: 100%;
   width: 100%;
-  margin: 0px;
+  --mt: 0px;
+  --mr: 0px;
+  --mb: 0px;
+  --ml: 0px;
   padding: 0px;
   background-color: rgba(0, 0, 0, 0);
+  --bggrad: none;
 }
 .mainmenu-content--popuptab.mainmenu-content--hidden {
   opacity: 0;
@@ -461,18 +486,23 @@ p-csgoendofmatch.mainmenu-content__container {
 }
 .mainmenu-content__background-color {
   background-color: rgba(20, 20, 20, 0.4);
+  --bggrad: none;
   transition-property: background-color;
   transition-duration: .25s;
 }
 .mainmenu-content__background-color--dark {
   background-color: rgba( 20, 20, 20, 0.6 );
+  --bggrad: none;
   transition-property: background-color;
   transition-duration: .25s;
 }
 .mainmenu_news_container {
   width: 720px;
   height: 100%;
-  margin: 24px 0px 24px 128px;
+  --mt: 24px;
+  --mr: 0px;
+  --mb: 24px;
+  --ml: 128px;
   --x: 0px;
   --y: 0px;
   transform: scale3d( 1, 1, 1 );
@@ -481,14 +511,14 @@ p-csgoendofmatch.mainmenu-content__container {
   --flow: column;
   opacity: 1;
   --vis: initial;
-  transition-property: opacity, transform, translate;
+  transition-property: opacity, transform, --x, --y;
   transition-duration: .25s;
   transition-timing-function: ease-in-out;
 }
 .mainmenu_news_container-movedown {
   --x: 0px;
   --y: 96px;
-  transition-property: opacity, transform, translate;
+  transition-property: opacity, transform, --x, --y;
   transition-duration: .25s;
   transition-timing-function: ease-in-out;
 }
@@ -501,8 +531,9 @@ p-csgoendofmatch.mainmenu-content__container {
 }
 .mainmenu_active-mission-container {
   background-color: rgba(0, 0, 0, 0.90);
-  margin-left: 128px;
-  margin-top: 32px;
+  --bggrad: none;
+  --ml: 128px;
+  --mt: 32px;
   transition-property: opacity, transform;
   transition-duration: .25s;
   transition-timing-function: ease-in-out;
@@ -514,18 +545,18 @@ p-csgoendofmatch.mainmenu-content__container {
   --ha: center;
   --va: center;
   box-shadow: #000000 0px 0px 15px 0px;
-  transition-property: translate, height, width;
+  transition-property: --x, --y, height, width;
   transition-duration: .25s;
   transition-timing-function: ease-in-out;
 }
 .mainmenu_stream_container.minimize_stream {
   --y: 0%;
-  margin-bottom: 24px;
-  margin-left: 864px;
+  --mb: 24px;
+  --ml: 864px;
   --ha: start;
   --va: end;
   box-shadow: #00000000 0px 0px 0px 0px;
-  transition-property: translate, height, width;
+  transition-property: --x, --y, height, width;
   transition-duration: .25s;
   transition-timing-function: ease-in-out;
 }
@@ -547,7 +578,8 @@ p-csgoendofmatch.mainmenu-content__container {
 }
 .content-navbar--dropdown p-dropdown {
   min-width: 300px;
-  background-image: linear-gradient(270deg, #00000000 0%, #00000030 0%, #00000030 100%);
+  background-color: transparent;
+  --bggrad: linear-gradient(270deg, #00000000 0%, #00000030 0%, #00000030 100%);
 }
 .content-navbar__title {
   font-weight: 700;
@@ -566,12 +598,16 @@ p-csgoendofmatch.mainmenu-content__container {
   --va: center;
 }
 .content-navbar__tabs p-radiobutton, .content-navbar__tabs p-dropdown, .content-navbar__tabs p-togglebutton, .content-navbar__tabs p-textbutton, .content-navbar__tabs p-button {
-  margin: 0px 28px 0px 0px;
+  --mt: 0px;
+  --mr: 28px;
+  --mb: 0px;
+  --ml: 0px;
   width: auto;
   height: 96px;
   --ha: center;
   --va: center;
-  background-image: linear-gradient(0deg, white 0%, #ffffff00 0%, #ffffff00 100%);
+  background-color: transparent;
+  --bggrad: linear-gradient(0deg, white 0%, #ffffff00 0%, #ffffff00 100%);
   --disp: flex;
   flex-direction: row;
   --flow: row;
@@ -580,7 +616,7 @@ p-csgoendofmatch.mainmenu-content__container {
   font-size: 20px;
   font-weight: 500;
   color: white;
-  margin-left: 8px;
+  --ml: 8px;
   font-family: Stratum2, "Noto Sans";
 }
 .content-navbar__tabs--small p-radiobutton, .content-navbar__tabs--small p-dropdown, .content-navbar__tabs--small p-togglebutton, .content-navbar__tabs--small p-textbutton, .content-navbar__tabs--small p-button {
@@ -595,13 +631,15 @@ p-csgoendofmatch.mainmenu-content__container {
   text-transform: none;
 }
 .content-navbar__tabs p-radiobutton:not([disabled]):hover, .content-navbar__tabs p-button:not([disabled]):hover, .content-navbar__tabs p-dropdown:not([disabled]):hover, .news-panel-navbar-btn:not([disabled]):hover {
-  background-image: linear-gradient(0deg, white 0%, white 90%, #ffffff00 100%);
+  background-color: transparent;
+  --bggrad: linear-gradient(0deg, white 0%, white 90%, #ffffff00 100%);
   transition-property: background-color, --wash;
   transition-duration: .25s;
   transition-timing-function: ease-in-out;
 }
 .content-navbar__tabs p-radiobutton[selected], .content-navbar__tabs p-button[selected], .news-panel-navbar-btn[selected] {
-  background-image: linear-gradient(0deg, white 0%, white 90%, #ffffff00 100%);
+  background-color: transparent;
+  --bggrad: linear-gradient(0deg, white 0%, white 90%, #ffffff00 100%);
   transition-property: background-color, --wash;
   transition-duration: .25s;
   transition-timing-function: ease-in-out;
@@ -642,22 +680,28 @@ p-radiobutton.content-navbar__tabs--small-image p-image, p-button.content-navbar
   padding: 0px 16px 0px 0px;
 }
 .content-navbar__extra-buttons .PopupButton {
-  margin: 0px 8px;
+  --mt: 0px;
+  --mr: 8px;
+  --mb: 0px;
+  --ml: 8px;
 }
 .content-navbar__seperator {
   height: 1px;
   width: 100%;
   opacity: .25;
   background-color: #ffffff;
+  --bggrad: none;
 }
 .content-navbar__seperator--dark {
   height: 1px;
   width: 100%;
   opacity: .75;
   background-color: #3E3E3E;
+  --bggrad: none;
 }
 .content-controls-actions-bar {
   background-color: rgba(20, 20, 20, 0.4);
+  --bggrad: none;
   width: 100%;
   height: 96px;
   padding: 0px 64px;
@@ -714,7 +758,8 @@ p-radiobutton.content-navbar__tabs--small-image p-image, p-button.content-navbar
   --va: start;
   --ha: start;
   border-radius: 50%;
-  background-image: radial-gradient(ellipse 80% 80% at 50% 50%, rgba(0, 0, 0, 0) 0%, rgba(255, 255, 255, 0.308) 100%);
+  background-color: transparent;
+  --bggrad: radial-gradient(ellipse 80% 80% at 50% 50%, rgba(0, 0, 0, 0) 0%, rgba(255, 255, 255, 0.308) 100%);
   border: 3px solid rgba(255, 255, 255, 0.274);
   mix-blend-mode: screen;
 }
@@ -742,7 +787,7 @@ p-radiobutton.content-navbar__tabs--small-image p-image, p-button.content-navbar
 .MainMenuRootPanel--PauseMenuMode .PauseMenuModeOnly {
   --vis: initial;
 }
-.GameClientConnectingToGC #MainMenuNavBarOverwatch {
+.GameClientConnectingToGC #mainmenunavbaroverwatch {
   --vis: none;
 }
 .settings-notification {
@@ -756,9 +801,9 @@ p-radiobutton.content-navbar__tabs--small-image p-image, p-button.content-navbar
 }
 /*@keyframes*/
 @keyframes NotificationLoggingOnSliderLeftRight {
-  0% { background-image: linear-gradient(135deg, #0193CD 0%, #66D4E5 25%, #0193CD 50%, #66D4E5 75%, #0193CD 100%); }
-  50% { background-image: linear-gradient(135deg, #66D4E5 0%, #0193CD 25%, #66D4E5 50%, #0193CD 75%, #66D4E5 100%); }
-  100% { background-image: linear-gradient(135deg, #0193CD 0%, #66D4E5 25%, #0193CD 50%, #66D4E5 75%, #0193CD 100%); }
+  0% { background-color: transparent; --bggrad: linear-gradient(135deg, #0193CD 0%, #66D4E5 25%, #0193CD 50%, #66D4E5 75%, #0193CD 100%); }
+  50% { background-color: transparent; --bggrad: linear-gradient(135deg, #66D4E5 0%, #0193CD 25%, #66D4E5 50%, #0193CD 75%, #66D4E5 100%); }
+  100% { background-color: transparent; --bggrad: linear-gradient(135deg, #0193CD 0%, #66D4E5 25%, #0193CD 50%, #66D4E5 75%, #0193CD 100%); }
 }
 @keyframes party-search-loop {
   0% { transform: scale3d( .5, .5, .5 ); opacity: 0; }

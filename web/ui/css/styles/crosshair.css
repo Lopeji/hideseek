@@ -67,6 +67,7 @@
 }
 .crosshair--enemy .crosshair__dot, .crosshair--enemy .crosshair__arc {
   background-color: #c93121;
+  --bggrad: none;
 }
 .crosshair--enemy .crosshair__friend, .crosshair--enemy .crosshair__pip--green {
   --wash: rgba(201, 49, 33, 1);
@@ -74,6 +75,7 @@
 }
 .crosshair--color1 .crosshair__dot, .crosshair--color1 .crosshair__arc {
   background-color: #82b116;
+  --bggrad: none;
 }
 .crosshair--color1 .crosshair__pip--green {
   --wash: rgba(130, 177, 22, 1);
@@ -81,6 +83,7 @@
 }
 .crosshair--color2 .crosshair__dot, .crosshair--color2 .crosshair__arc {
   background-color: #ffcc00;
+  --bggrad: none;
 }
 .crosshair--color2 .crosshair__pip--green {
   --wash: rgba(255, 204, 0, 1);
@@ -88,6 +91,7 @@
 }
 .crosshair--color3 .crosshair__dot, .crosshair--color3 .crosshair__arc {
   background-color: #00ffff;
+  --bggrad: none;
 }
 .crosshair--color3 .crosshair__pip--green {
   --wash: rgba(0, 255, 255, 1);
@@ -95,6 +99,7 @@
 }
 .crosshair--color4 .crosshair__dot, .crosshair--color4 .crosshair__arc {
   background-color: #96ffff;
+  --bggrad: none;
 }
 .crosshair--color4 .crosshair__pip--green {
   --wash: rgba(150, 255, 255, 1);
@@ -108,8 +113,12 @@
 .xhair-ctrl-btn {
   width: auto;
   height: 32px;
-  background-image: linear-gradient(180deg, #000000aa 0%, #00000088 100%);
-  margin: 2px 2px 2px 2px;
+  background-color: transparent;
+  --bggrad: linear-gradient(180deg, #000000aa 0%, #00000088 100%);
+  --mt: 2px;
+  --mr: 2px;
+  --mb: 2px;
+  --ml: 2px;
   padding-left: 4px;
   padding-right: 4px;
 }
@@ -119,7 +128,10 @@
 }
 .xhair-ctrl-btn > p-label {
   font-size: 14px;
-  margin: 12px 8px 8px;
+  --mt: 12px;
+  --mr: 8px;
+  --mb: 8px;
+  --ml: 8px;
 }
 .dynamic-xhair-buttons {
   --vis: none;

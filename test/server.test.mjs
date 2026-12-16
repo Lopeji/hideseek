@@ -9,25 +9,29 @@ import { vec3 } from '../web/vendor/cs-movement/index.js';
 
 setTimeout(() => { console.error('server test: timed out'); process.exit(1); }, 60000).unref();
 
-// a made-up room with one inner wall, as player-sized hulls (hull brushes are grown by the player box)
+// a made-up room with one inner wall, as map brushes (tools/vbsp.py's format)
 const slab = (a, b) => ({
   a, b,
   p: [[1, 0, 0, b[0]], [-1, 0, 0, -a[0]], [0, 1, 0, b[1]], [0, -1, 0, -a[1]], [0, 0, 1, b[2]], [0, 0, -1, -a[2]]],
 });
-const hull = floor => [
-  slab([-576, -128, -576], [576, floor, 576]),
-  slab([496, -128, -576], [576, 300, 576]), slab([-576, -128, -576], [-496, 300, 576]),
-  slab([-576, -128, 496], [576, 300, 576]), slab([-576, -128, -576], [576, 300, -496]),
-  slab([-24, -128, -216], [24, 300, 216]),
-];
-const room = { stand: hull(36), duck: hull(18), box: { a: [-512, -64, -512], b: [512, 256, 512] }, ladders: [] };
 const spawn = { pos: [-300, 0, 0], yaw: 0 };
+const room = {
+  solids: [
+    slab([-576, -128, -576], [576, 0, 576]),
+    slab([512, -128, -576], [576, 300, 576]), slab([-576, -128, -576], [-512, 300, 576]),
+    slab([-576, -128, 512], [576, 300, 576]), slab([-576, -128, -576], [576, 300, -512]),
+    slab([-8, -128, -200], [8, 300, 200]),
+  ],
+  box: { a: [-512, -64, -512], b: [512, 256, 512] }, ladders: [], spawns: [spawn],
+};
+// yaw and pitch from one feet position to another (yaw 0 faces -Z)
+const aim = (from, to) => ({ yaw: Math.atan2(-(to[0] - from[0]), -(to[2] - from[2])) * 180 / Math.PI, pitch: 0 });
 const world = new HullWorld(room);
 const MINS = vec3(-16, 0, -16), MAXS = vec3(16, 72, 16);
 
 // the map's files, removed again on exit, with their folders if the test made them
 const name = `test-server-${process.pid}`;
-const files = [['data', room], ['arenas', { spawns: [spawn] }]].map(([folder, json]) => {
+const files = [['data', room]].map(([folder, json]) => {
   const dir = new URL(`../web/${folder}/`, import.meta.url);
   return { dir, made: !existsSync(dir), file: new URL(`${name}.json`, dir), json };
 });
@@ -173,11 +177,17 @@ try {
   await sleep(500);
   const seen = a.snap.players.find(p => p.id === seeker.id).o;
   assert.ok(seen.every((v, i) => v === spots.beyond[i]), 'seeker is behind the wall');
-  assert.ok(!a.events.some(e => e.type === 'tag'), 'no tag through the wall');
+  // the Zeus reaches that far, but not through the wall
+  seeker.send({ t: 'act', item: 'taser', ...aim(spots.beyond, spots.hider) });
+  await sleep(300);
+  assert.ok(!a.events.some(e => e.type === 'tag' || e.type === 'hit'), 'no hit or tag through the wall');
   console.log('ok no tag through a wall');
 
+  // no tagging by touch on a Source map: the knife does it
   seeker.pos = spots.room;
-  const tag = await until('tag', () => a.events.find(e => e.type === 'tag'));
+  await sleep(200);
+  const stab = setInterval(() => seeker.send({ t: 'act', item: 'knife', alt: true, ...aim(spots.room, spots.hider) }), 250);
+  const tag = await until('tag', () => a.events.find(e => e.type === 'tag')).finally(() => clearInterval(stab));
   assert.deepEqual([tag.seeker, tag.hider], [seeker.id, hider.id]);
   await until('over', () => a.events.some(e => e.type === 'over' && e.winner === 'seekers'));
   await until('scored', () => a.snap.players.find(p => p.id === seeker.id).tags === 1 && a.snap.players.find(p => p.id === hider.id).deaths === 1);

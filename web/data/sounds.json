@@ -68,6 +68,144 @@
     "player/pl_wade2.wav"
    ]
   },
+  "Breakable.MatConcrete": {
+   "channel": "CHAN_BODY",
+   "falloff": {
+    "atten": 1.0,
+    "curve": 0.1,
+    "max": 600.0,
+    "min": 120.0,
+    "type": "curve",
+    "volumeMin": 0.0
+   },
+   "gain": 1.0,
+   "mixgroup": "Physics",
+   "pitch": [
+    100.0,
+    100.0
+   ],
+   "soundlevel": 75,
+   "stack": "CS_update_physics",
+   "volume": [
+    0.7,
+    0.7
+   ],
+   "waves": [
+    "physics/concrete/concrete_break2.wav"
+   ]
+  },
+  "Breakable.MatFlesh": {
+   "channel": "CHAN_BODY",
+   "falloff": {
+    "atten": 1.0,
+    "curve": 0.1,
+    "max": 600.0,
+    "min": 120.0,
+    "type": "curve",
+    "volumeMin": 0.0
+   },
+   "gain": 1.0,
+   "mixgroup": "Physics",
+   "pitch": [
+    100.0,
+    100.0
+   ],
+   "soundlevel": 75,
+   "stack": "CS_update_physics",
+   "volume": [
+    0.7,
+    0.7
+   ],
+   "waves": [
+    "physics/body/body_medium_break2.wav",
+    "physics/body/body_medium_break3.wav",
+    "physics/body/body_medium_break4.wav"
+   ]
+  },
+  "Breakable.MatGlass": {
+   "channel": "CHAN_BODY",
+   "falloff": {
+    "atten": 1.0,
+    "curve": 0.1,
+    "max": 600.0,
+    "min": 120.0,
+    "type": "curve",
+    "volumeMin": 0.0
+   },
+   "gain": 1.0,
+   "mixgroup": "Physics",
+   "pitch": [
+    100.0,
+    100.0
+   ],
+   "soundlevel": 75,
+   "stack": "CS_update_physics",
+   "volume": [
+    0.7,
+    0.7
+   ],
+   "waves": [
+    "physics/glass/glass_cup_break1.wav",
+    "physics/glass/glass_cup_break2.wav",
+    "physics/glass/glass_bottle_break2.wav"
+   ]
+  },
+  "Breakable.MatMetal": {
+   "channel": "CHAN_BODY",
+   "falloff": {
+    "atten": 1.0,
+    "curve": 0.1,
+    "max": 600.0,
+    "min": 120.0,
+    "type": "curve",
+    "volumeMin": 0.0
+   },
+   "gain": 1.0,
+   "mixgroup": "Physics",
+   "pitch": [
+    100.0,
+    100.0
+   ],
+   "soundlevel": 85.0,
+   "stack": "CS_update_physics",
+   "volume": [
+    1.0,
+    1.0
+   ],
+   "waves": [
+    "physics/metal/metal_box_break1.wav",
+    "physics/metal/metal_box_break2.wav"
+   ]
+  },
+  "Breakable.MatWood": {
+   "channel": "CHAN_BODY",
+   "falloff": {
+    "atten": 1.0,
+    "curve": 0.1,
+    "max": 600.0,
+    "min": 120.0,
+    "type": "curve",
+    "volumeMin": 0.0
+   },
+   "gain": 1.0,
+   "mixgroup": "Physics",
+   "pitch": [
+    100.0,
+    100.0
+   ],
+   "soundlevel": 75,
+   "stack": "CS_update_physics",
+   "volume": [
+    0.7,
+    0.7
+   ],
+   "waves": [
+    "physics/wood/wood_plank_break1.wav",
+    "physics/wood/wood_plank_break2.wav",
+    "physics/wood/wood_plank_break3.wav",
+    "physics/wood/wood_plank_break4.wav"
+   ]
+  },
   "Buttons.snd0": {
    "channel": "CHAN_ITEM",
    "falloff": {
@@ -3705,6 +3843,107 @@
     "player/footsteps/sand5.wav"
    ]
   },
+  "DoorHandles.Locked1": {
+   "channel": "CHAN_ITEM",
+   "falloff": {
+    "type": "level"
+   },
+   "gain": 1.0,
+   "pitch": [
+    90.0,
+    110.0
+   ],
+   "soundlevel": 75.0,
+   "stack": "update_default",
+   "volume": [
+    0.7,
+    0.7
+   ],
+   "waves": [
+    "doors/latchlocked2.wav"
+   ]
+  },
+  "DoorHandles.Locked2": {
+   "channel": "CHAN_ITEM",
+   "falloff": {
+    "type": "level"
+   },
+   "gain": 1.0,
+   "pitch": [
+    90.0,
+    110.0
+   ],
+   "soundlevel": 75.0,
+   "stack": "update_default",
+   "volume": [
+    0.7,
+    0.7
+   ],
+   "waves": [
+    "doors/handle_pushbar_locked1.wav"
+   ]
+  },
+  "DoorHandles.Unlocked1": {
+   "channel": "CHAN_ITEM",
+   "falloff": {
+    "type": "level"
+   },
+   "gain": 1.0,
+   "pitch": [
+    90.0,
+    110.0
+   ],
+   "soundlevel": 75.0,
+   "stack": "update_default",
+   "volume": [
+    0.7,
+    0.7
+   ],
+   "waves": [
+    "doors/latchunlocked1.wav",
+    "doors/door_latch3.wav"
+   ]
+  },
+  "DoorHandles.Unlocked2": {
+   "channel": "CHAN_ITEM",
+   "falloff": {
+    "type": "level"
+   },
+   "gain": 1.0,
+   "pitch": [
+    90.0,
+    110.0
+   ],
+   "soundlevel": 75.0,
+   "stack": "update_default",
+   "volume": [
+    0.7,
+    0.7
+   ],
+   "waves": [
+    "doors/handle_pushbar_open1.wav"
+   ]
+  },
+  "DoorHandles.Unlocked3": {
+   "channel": "CHAN_ITEM",
+   "falloff": {
+    "type": "level"
+   },
+   "gain": 1.0,
+   "pitch": [
+    90.0,
+    110.0
+   ],
+   "soundlevel": 75.0,
+   "stack": "update_default",
+   "volume": [
+    0.7,
+    0.7
+   ],
+   "waves": [
+    "doors/latchunlocked1.wav"
+   ]
+  },
   "Doors.Checkpoint.FullClose1": {
    "channel": "CHAN_BODY",
    "falloff": {
@@ -3885,6 +4124,458 @@
    ],
    "waves": [
     "doors/urb_4b_elevator_open.wav"
+   ]
+  },
+  "Doors.FullClose1": {
+   "channel": "CHAN_BODY",
+   "falloff": {
+    "type": "level"
+   },
+   "gain": 1.0,
+   "pitch": [
+    90.0,
+    110.0
+   ],
+   "soundlevel": 75.0,
+   "stack": "update_default",
+   "volume": [
+    0.7,
+    0.7
+   ],
+   "waves": [
+    "doors/door_metal_medium_close1.wav",
+    "doors/default_stop.wav"
+   ]
+  },
+  "Doors.FullClose10": {
+   "channel": "CHAN_BODY",
+   "falloff": {
+    "type": "level"
+   },
+   "gain": 1.0,
+   "pitch": [
+    70.0,
+    80.0
+   ],
+   "soundlevel": 100.0,
+   "stack": "update_default",
+   "volume": [
+    0.7,
+    0.7
+   ],
+   "waves": []
+  },
+  "Doors.FullClose14": {
+   "channel": "CHAN_BODY",
+   "falloff": {
+    "type": "level"
+   },
+   "gain": 1.0,
+   "pitch": [
+    100.0,
+    100.0
+   ],
+   "soundlevel": 75.0,
+   "stack": "update_default",
+   "volume": [
+    0.4,
+    0.4
+   ],
+   "waves": [
+    "doors/doorstop1.wav"
+   ]
+  },
+  "Doors.FullClose17": {
+   "channel": "CHAN_BODY",
+   "falloff": {
+    "type": "level"
+   },
+   "gain": 1.0,
+   "pitch": [
+    100.0,
+    100.0
+   ],
+   "soundlevel": 100.0,
+   "stack": "update_default",
+   "volume": [
+    1.0,
+    1.0
+   ],
+   "waves": []
+  },
+  "Doors.FullClose18": {
+   "channel": "CHAN_BODY",
+   "falloff": {
+    "type": "level"
+   },
+   "gain": 1.0,
+   "pitch": [
+    100.0,
+    100.0
+   ],
+   "soundlevel": 90.0,
+   "stack": "update_default",
+   "volume": [
+    0.8,
+    0.8
+   ],
+   "waves": []
+  },
+  "Doors.FullClose2": {
+   "channel": "CHAN_BODY",
+   "falloff": {
+    "type": "level"
+   },
+   "gain": 1.0,
+   "pitch": [
+    90.0,
+    110.0
+   ],
+   "soundlevel": 75.0,
+   "stack": "update_default",
+   "volume": [
+    0.7,
+    0.7
+   ],
+   "waves": [
+    "doors/door_metal_large_close2.wav",
+    "doors/metal_stop1.wav"
+   ]
+  },
+  "Doors.FullClose3": {
+   "channel": "CHAN_BODY",
+   "falloff": {
+    "type": "level"
+   },
+   "gain": 1.0,
+   "pitch": [
+    90.0,
+    110.0
+   ],
+   "soundlevel": 75.0,
+   "stack": "update_default",
+   "volume": [
+    0.7,
+    0.7
+   ],
+   "waves": [
+    "doors/door_wood_close1.wav",
+    "doors/wood_stop1.wav"
+   ]
+  },
+  "Doors.FullClose4": {
+   "channel": "CHAN_BODY",
+   "falloff": {
+    "type": "level"
+   },
+   "gain": 1.0,
+   "pitch": [
+    90.0,
+    110.0
+   ],
+   "soundlevel": 75.0,
+   "stack": "update_default",
+   "volume": [
+    0.7,
+    0.7
+   ],
+   "waves": [
+    "doors/door_wood_close1.wav",
+    "doors/wood_stop1.wav"
+   ]
+  },
+  "Doors.FullClose6": {
+   "channel": "CHAN_BODY",
+   "falloff": {
+    "type": "level"
+   },
+   "gain": 1.0,
+   "pitch": [
+    90.0,
+    110.0
+   ],
+   "soundlevel": 75.0,
+   "stack": "update_default",
+   "volume": [
+    0.7,
+    0.7
+   ],
+   "waves": [
+    "doors/door_chainlink_close2.wav"
+   ]
+  },
+  "Doors.FullClose7": {
+   "channel": "CHAN_BODY",
+   "falloff": {
+    "type": "level"
+   },
+   "gain": 1.0,
+   "pitch": [
+    90.0,
+    110.0
+   ],
+   "soundlevel": 75.0,
+   "stack": "update_default",
+   "volume": [
+    0.7,
+    0.7
+   ],
+   "waves": [
+    "doors/door_metal_large_close2.wav"
+   ]
+  },
+  "Doors.FullClose8": {
+   "channel": "CHAN_BODY",
+   "falloff": {
+    "type": "level"
+   },
+   "gain": 1.0,
+   "pitch": [
+    90.0,
+    110.0
+   ],
+   "soundlevel": 75.0,
+   "stack": "update_default",
+   "volume": [
+    0.7,
+    0.7
+   ],
+   "waves": [
+    "doors/door_metal_thin_close2.wav"
+   ]
+  },
+  "Doors.FullClose9": {
+   "channel": "CHAN_BODY",
+   "falloff": {
+    "type": "level"
+   },
+   "gain": 1.0,
+   "pitch": [
+    90.0,
+    110.0
+   ],
+   "soundlevel": 85.0,
+   "stack": "update_default",
+   "volume": [
+    0.9,
+    0.9
+   ],
+   "waves": [
+    "doors/door_metal_large_chamber_close1.wav"
+   ]
+  },
+  "Doors.FullOpen1": {
+   "channel": "CHAN_BODY",
+   "falloff": {
+    "type": "level"
+   },
+   "gain": 1.0,
+   "pitch": [
+    90.0,
+    110.0
+   ],
+   "soundlevel": 75.0,
+   "stack": "update_default",
+   "volume": [
+    0.5,
+    0.5
+   ],
+   "waves": [
+    "doors/door_metal_medium_open1.wav"
+   ]
+  },
+  "Doors.FullOpen10": {
+   "channel": "CHAN_BODY",
+   "falloff": {
+    "type": "level"
+   },
+   "gain": 1.0,
+   "pitch": [
+    70.0,
+    80.0
+   ],
+   "soundlevel": 100.0,
+   "stack": "update_default",
+   "volume": [
+    1.0,
+    1.0
+   ],
+   "waves": []
+  },
+  "Doors.FullOpen14": {
+   "channel": "CHAN_BODY",
+   "falloff": {
+    "type": "level"
+   },
+   "gain": 1.0,
+   "pitch": [
+    100.0,
+    100.0
+   ],
+   "soundlevel": 75.0,
+   "stack": "update_default",
+   "volume": [
+    0.7,
+    0.7
+   ],
+   "waves": [
+    "doors/doorstop1.wav"
+   ]
+  },
+  "Doors.FullOpen17": {
+   "channel": "CHAN_BODY",
+   "falloff": {
+    "type": "level"
+   },
+   "gain": 1.0,
+   "pitch": [
+    100.0,
+    100.0
+   ],
+   "soundlevel": 100.0,
+   "stack": "update_default",
+   "volume": [
+    1.0,
+    1.0
+   ],
+   "waves": []
+  },
+  "Doors.FullOpen18": {
+   "channel": "CHAN_BODY",
+   "falloff": {
+    "type": "level"
+   },
+   "gain": 1.0,
+   "pitch": [
+    120.0,
+    120.0
+   ],
+   "soundlevel": 90.0,
+   "stack": "update_default",
+   "volume": [
+    0.8,
+    0.8
+   ],
+   "waves": []
+  },
+  "Doors.FullOpen2": {
+   "channel": "CHAN_BODY",
+   "falloff": {
+    "type": "level"
+   },
+   "gain": 1.0,
+   "pitch": [
+    90.0,
+    110.0
+   ],
+   "soundlevel": 75.0,
+   "stack": "update_default",
+   "volume": [
+    0.7,
+    0.7
+   ],
+   "waves": [
+    "doors/door_metal_large_open1.wav"
+   ]
+  },
+  "Doors.FullOpen3": {
+   "channel": "CHAN_BODY",
+   "falloff": {
+    "type": "level"
+   },
+   "gain": 1.0,
+   "pitch": [
+    90.0,
+    110.0
+   ],
+   "soundlevel": 75.0,
+   "stack": "update_default",
+   "volume": [
+    0.7,
+    0.7
+   ],
+   "waves": [
+    "doors/door1_stop.wav"
+   ]
+  },
+  "Doors.FullOpen4": {
+   "channel": "CHAN_BODY",
+   "falloff": {
+    "type": "level"
+   },
+   "gain": 1.0,
+   "pitch": [
+    90.0,
+    110.0
+   ],
+   "soundlevel": 75.0,
+   "stack": "update_default",
+   "volume": [
+    0.7,
+    0.7
+   ],
+   "waves": [
+    "doors/door1_stop.wav"
+   ]
+  },
+  "Doors.FullOpen6": {
+   "channel": "CHAN_BODY",
+   "falloff": {
+    "type": "level"
+   },
+   "gain": 1.0,
+   "pitch": [
+    90.0,
+    110.0
+   ],
+   "soundlevel": 75.0,
+   "stack": "update_default",
+   "volume": [
+    0.7,
+    0.7
+   ],
+   "waves": [
+    "doors/door_chainlink_close1.wav"
+   ]
+  },
+  "Doors.FullOpen7": {
+   "channel": "CHAN_BODY",
+   "falloff": {
+    "type": "level"
+   },
+   "gain": 1.0,
+   "pitch": [
+    90.0,
+    110.0
+   ],
+   "soundlevel": 75.0,
+   "stack": "update_default",
+   "volume": [
+    0.7,
+    0.7
+   ],
+   "waves": [
+    "doors/door_metal_gate_close1.wav"
+   ]
+  },
+  "Doors.FullOpen8": {
+   "channel": "CHAN_BODY",
+   "falloff": {
+    "type": "level"
+   },
+   "gain": 1.0,
+   "pitch": [
+    90.0,
+    110.0
+   ],
+   "soundlevel": 75.0,
+   "stack": "update_default",
+   "volume": [
+    0.7,
+    0.7
+   ],
+   "waves": [
+    "doors/door_metal_thin_open1.wav"
    ]
   },
   "Doors.FullOpen9": {
@@ -4133,6 +4824,67 @@
     "doors/hit_kickmetaldoor2.wav"
    ]
   },
+  "Doors.Move1": {
+   "channel": "CHAN_BODY",
+   "falloff": {
+    "type": "level"
+   },
+   "gain": 1.0,
+   "pitch": [
+    90.0,
+    110.0
+   ],
+   "soundlevel": 75.0,
+   "stack": "update_default",
+   "volume": [
+    0.2,
+    0.2
+   ],
+   "waves": [
+    "doors/door_metal_rusty_move1.wav",
+    "doors/door_squeek1.wav"
+   ]
+  },
+  "Doors.Move12": {
+   "channel": "CHAN_BODY",
+   "falloff": {
+    "type": "level"
+   },
+   "gain": 1.0,
+   "pitch": [
+    100.0,
+    100.0
+   ],
+   "soundlevel": 85.0,
+   "stack": "update_default",
+   "volume": [
+    0.9,
+    0.9
+   ],
+   "waves": [
+    "doors/doormove1.wav"
+   ]
+  },
+  "Doors.Move13": {
+   "channel": "CHAN_BODY",
+   "falloff": {
+    "type": "level"
+   },
+   "gain": 1.0,
+   "pitch": [
+    100.0,
+    100.0
+   ],
+   "soundlevel": 85.0,
+   "stack": "update_default",
+   "volume": [
+    0.9,
+    0.9
+   ],
+   "waves": [
+    "doors/doormove7.wav"
+   ]
+  },
   "Doors.Move14": {
    "channel": "CHAN_BODY",
    "falloff": {
@@ -4153,6 +4905,147 @@
     "doors/doormove2.wav"
    ]
   },
+  "Doors.Move16": {
+   "channel": "CHAN_BODY",
+   "falloff": {
+    "type": "level"
+   },
+   "gain": 1.0,
+   "mixgroups": [
+    {
+     "group": "Ambient",
+     "local": false
+    }
+   ],
+   "pitch": [
+    100.0,
+    100.0
+   ],
+   "soundlevel": 100.0,
+   "stack": "update_default",
+   "volume": [
+    1.0,
+    1.0
+   ],
+   "waves": [
+    "ambient/machines/wall_move4.wav"
+   ]
+  },
+  "Doors.Move17": {
+   "channel": "CHAN_BODY",
+   "falloff": {
+    "type": "level"
+   },
+   "gain": 1.0,
+   "mixgroups": [
+    {
+     "group": "Ambient",
+     "local": false
+    }
+   ],
+   "pitch": [
+    100.0,
+    100.0
+   ],
+   "soundlevel": 100.0,
+   "stack": "update_default",
+   "volume": [
+    1.0,
+    1.0
+   ],
+   "waves": [
+    "ambient/machines/wall_ambient1.wav"
+   ]
+  },
+  "Doors.Move18": {
+   "channel": "CHAN_BODY",
+   "falloff": {
+    "type": "level"
+   },
+   "gain": 1.0,
+   "mixgroups": [
+    {
+     "group": "Ambient",
+     "local": false
+    }
+   ],
+   "pitch": [
+    120.0,
+    120.0
+   ],
+   "soundlevel": 90.0,
+   "stack": "update_default",
+   "volume": [
+    0.8,
+    0.8
+   ],
+   "waves": [
+    "ambient/machines/wall_move5.wav"
+   ]
+  },
+  "Doors.Move2": {
+   "channel": "CHAN_BODY",
+   "falloff": {
+    "type": "level"
+   },
+   "gain": 1.0,
+   "pitch": [
+    90.0,
+    110.0
+   ],
+   "soundlevel": 75.0,
+   "stack": "update_default",
+   "volume": [
+    0.5,
+    0.5
+   ],
+   "waves": [
+    "doors/door_metal_rusty_move1.wav",
+    "doors/metal_move1.wav"
+   ]
+  },
+  "Doors.Move3": {
+   "channel": "CHAN_BODY",
+   "falloff": {
+    "type": "level"
+   },
+   "gain": 1.0,
+   "pitch": [
+    90.0,
+    110.0
+   ],
+   "soundlevel": 75.0,
+   "stack": "update_default",
+   "volume": [
+    0.5,
+    0.5
+   ],
+   "waves": [
+    "doors/door1_move.wav",
+    "doors/wood_move1.wav"
+   ]
+  },
+  "Doors.Move4": {
+   "channel": "CHAN_BODY",
+   "falloff": {
+    "type": "level"
+   },
+   "gain": 1.0,
+   "pitch": [
+    90.0,
+    110.0
+   ],
+   "soundlevel": 75.0,
+   "stack": "update_default",
+   "volume": [
+    0.5,
+    0.5
+   ],
+   "waves": [
+    "doors/door1_move.wav",
+    "doors/wood_move1.wav"
+   ]
+  },
   "Doors.Move5": {
    "channel": "CHAN_BODY",
    "falloff": {
@@ -4171,6 +5064,86 @@
    ],
    "waves": [
     "doors/door_screen_move1.wav"
+   ]
+  },
+  "Doors.Move6": {
+   "channel": "CHAN_BODY",
+   "falloff": {
+    "type": "level"
+   },
+   "gain": 1.0,
+   "pitch": [
+    90.0,
+    110.0
+   ],
+   "soundlevel": 75.0,
+   "stack": "update_default",
+   "volume": [
+    0.6,
+    0.6
+   ],
+   "waves": [
+    "doors/door_chainlink_move1.wav"
+   ]
+  },
+  "Doors.Move7": {
+   "channel": "CHAN_BODY",
+   "falloff": {
+    "type": "level"
+   },
+   "gain": 1.0,
+   "pitch": [
+    90.0,
+    110.0
+   ],
+   "soundlevel": 75.0,
+   "stack": "update_default",
+   "volume": [
+    0.6,
+    0.6
+   ],
+   "waves": [
+    "doors/door_metal_gate_move1.wav"
+   ]
+  },
+  "Doors.Move8": {
+   "channel": "CHAN_BODY",
+   "falloff": {
+    "type": "level"
+   },
+   "gain": 1.0,
+   "pitch": [
+    90.0,
+    110.0
+   ],
+   "soundlevel": 75.0,
+   "stack": "update_default",
+   "volume": [
+    0.5,
+    0.5
+   ],
+   "waves": [
+    "doors/door_metal_thin_move1.wav"
+   ]
+  },
+  "Doors.Move9": {
+   "channel": "CHAN_BODY",
+   "falloff": {
+    "type": "level"
+   },
+   "gain": 1.0,
+   "pitch": [
+    75.0,
+    85.0
+   ],
+   "soundlevel": 85.0,
+   "stack": "update_default",
+   "volume": [
+    0.9,
+    0.9
+   ],
+   "waves": [
+    "doors/metal_move1.wav"
    ]
   },
   "Doors.Wood.FullClose1": {
@@ -4273,6 +5246,47 @@
    "waves": [
     "doors/door1_move.wav",
     "doors/wood_move1.wav"
+   ]
+  },
+  "Doors.garage_office": {
+   "channel": "CHAN_BODY",
+   "falloff": {
+    "type": "level"
+   },
+   "gain": 1.0,
+   "pitch": [
+    95.0,
+    105.0
+   ],
+   "soundlevel": 75.0,
+   "stack": "update_default",
+   "volume": [
+    1.0,
+    1.0
+   ],
+   "waves": [
+    "doors/door_metal_gate_move1.wav"
+   ]
+  },
+  "Doors.garage_office_arrive": {
+   "channel": "CHAN_STATIC",
+   "falloff": {
+    "type": "level"
+   },
+   "gain": 1.0,
+   "pitch": [
+    95.0,
+    105.0
+   ],
+   "soundlevel": 75.0,
+   "stack": "update_default",
+   "volume": [
+    1.0,
+    1.0
+   ],
+   "waves": [
+    "doors/office_garage_door_arrive_01.wav",
+    "doors/office_garage_door_arrive_02.wav"
    ]
   },
   "HEGrenade.Draw": {
@@ -9883,6 +10897,27 @@
     "player/footsteps/wade2.wav",
     "player/footsteps/wade4.wav",
     "player/footsteps/wade6.wav"
+   ]
+  },
+  "doors.locker_shut": {
+   "channel": "CHAN_STATIC",
+   "falloff": {
+    "type": "level"
+   },
+   "gain": 1.0,
+   "pitch": [
+    120.0,
+    135.0
+   ],
+   "soundlevel": 75.0,
+   "stack": "update_default",
+   "volume": [
+    0.15,
+    0.25
+   ],
+   "waves": [
+    "doors/vent_open2.wav",
+    "doors/vent_open3.wav"
    ]
   },
   "t_wade.StepLeft": {

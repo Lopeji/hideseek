@@ -22,7 +22,7 @@ setTimeout(() => { console.error('items test: timed out'); process.exit(1); }, 9
   assert.equal(findVictim(open, eye, [0, 0, 1], [target], 48), null, 'not behind the attacker');
 
   // getting close is not a tag in the CS game
-  const round = createRound({ los: () => true, touchTag: false, hideTime: 1 });
+  const round = createRound({ hideTime: 1 });
   const players = [{ id: 1, origin: { x: 0, y: 0, z: 0 } }, { id: 2, origin: { x: 1, y: 0, z: 0 } }];
   round.start(players);
   assert.deepEqual(round.tag(1, 2), [], 'not while hiding');

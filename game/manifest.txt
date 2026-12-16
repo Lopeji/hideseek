@@ -66,6 +66,13 @@ sound/player/kevlar*.wav
 sound/doors/
 sound/physics/wood/
 sound/physics/metal/metal_box_footstep*.wav
+# breakables of the map (Breakable.Mat* in game_sounds_physics.txt)
+sound/physics/metal/metal_box_break*.wav
+sound/physics/glass/glass_sheet_break*.wav
+sound/physics/glass/glass_pottery_break*.wav
+sound/physics/glass/glass_cup_break*.wav
+sound/physics/glass/glass_bottle_break*.wav
+sound/physics/concrete/concrete_break*.wav
 sound/ui/*.wav
 sound/music/valve_csgo_01/
 # what the sound entries in web/data/sounds.json name besides the above (tools/export_sounds.py lists them)
@@ -89,6 +96,8 @@ sound/physics/metal/metal_grenade_impact_soft*.wav
 sound/physics/metal/weapon_footstep*.wav
 sound/physics/plastic/plastic_barrel_impact_soft*.wav
 sound/physics/plastic/plastic_box_impact_*.wav
+sound/ambient/machines/wall_*.wav
+sound/physics/body/body_medium_break*.wav
 
 # ---- HUD: fonts and the stock item pictures
 panorama/fonts/stratum2*.vfont

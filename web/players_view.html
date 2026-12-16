@@ -1,0 +1,122 @@
+<!doctype html>
+<!-- Developer view of the third-person players (web/js/players.js) without a map or server:
+     python tools/serve.py 8510, then http://localhost:8510/players_view.html
+     Drag to turn the camera, wheel to zoom. Each figure is driven by fake snapshots. -->
+<html>
+<head>
+<meta charset="utf-8">
+<title>players view</title>
+<style>body { margin: 0; background: #333; color: #ddd; font: 13px sans-serif; } #info { position: fixed; left: 8px; top: 8px; }</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="info">loading…</div>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { createPlayers } from './js/players.js';
+
+const UNIT = 0.0254;
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(innerWidth, innerHeight);
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x56595e);
+const camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.05, 200);
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshBasicMaterial({ color: 0x6f6a62 }));
+floor.rotation.x = -Math.PI / 2;
+scene.add(floor);
+const grid = new THREE.GridHelper(40, 40 * 0.0254 * 64 | 0, 0x444444, 0x555555);
+grid.position.y = 0.001;
+scene.add(grid);
+
+const params = new URLSearchParams(location.search);
+const players = await createPlayers(THREE, GLTFLoader);
+// ?light=seek_house&at=x,y,z: light the figures with the map's light at that place (game units; the floor stays)
+const at = (params.get('at') ?? '0,0,0').split(',').map(Number);
+if (params.get('light')) await players.loadLight(params.get('light'));
+// [role, item, behaviour]
+const CAST = [
+  ['seeker', 'knife', 'idle'], ['hider', 'knife', 'idle'], ['seeker', 'taser', 'idle'], ['hider', 'healthshot', 'idle'],
+  ['hider', 'bumpmine', 'idle'], ['seeker', 'knife', 'run'], ['hider', 'knife', 'walk'], ['seeker', 'knife', 'crouchwalk'],
+  ['hider', 'knife', 'strafe'], ['seeker', 'knife', 'jump'], ['seeker', 'knife', 'look'], ['seeker', 'knife', 'slash'],
+  ['seeker', 'taser', 'run'], ['hider', 'bumpmine', 'fire'], ['hider', 'knife', 'crouch'], ['hider', 'knife', 'turn'],
+];
+const only = params.get('only');
+const figures = CAST.filter((_, i) => only === null || only.split(',').includes(String(i))).map(([role, item, act], i) => {
+  const f = players.make(role);
+  const home0 = only === null ? [(i % 8) * 64 - 224, 0, Math.floor(i / 8) * 128 - 64] : [i * 48, 0, 0];   // ?only: the first at the centre
+  const home = home0.map((v, a) => v + at[a]);
+  f.object3D.userData = { role, item, act, home, t: 0, o: [...home], fired: 0 };
+  scene.add(f.object3D);
+  return f;
+});
+document.getElementById('info').textContent = CAST.map((c, i) => `${i}: ${c.join(' ')}`).join(' | ');
+if (params.has('probe')) {   // material check: texture sizes and light, as text
+  const out = [];
+  figures[0].object3D.traverse(o => { if (o.isMesh) { const u = o.material.uniforms; out.push(`${o.material.name}: ${u.map.value?.image?.width}x${u.map.value?.image?.height} ${u.map.value?.constructor.name} cube0 ${u.cube.value[0].toArray()}`); } });
+  document.getElementById('info').textContent = out.join(' | ');
+}
+
+let az = 0.4, el = 0.25, dist = 9;
+let drag = null;
+addEventListener('pointerdown', e => drag = [e.clientX, e.clientY]);
+addEventListener('pointerup', () => drag = null);
+addEventListener('pointermove', e => {
+  if (!drag) return;
+  az -= (e.clientX - drag[0]) * 0.005; el = Math.max(-0.2, Math.min(1.4, el + (e.clientY - drag[1]) * 0.005));
+  drag = [e.clientX, e.clientY];
+});
+addEventListener('wheel', e => dist = Math.max(1, Math.min(40, dist * (e.deltaY > 0 ? 1.1 : 0.9))));
+if (params.get('cam')) [az, el, dist] = params.get('cam').split(',').map(Number);
+
+// fake snapshot movement per behaviour (game units, three axes; yaw 0 faces -z)
+function drive(u, dt) {
+  u.t += dt;
+  const t = u.t, p = { o: u.o, yaw: 0, pitch: 0, duck: 0, da: 0, g: true, item: u.item };
+  const speed = { run: 250, walk: 130, crouchwalk: 85, strafe: 250 }[u.act];
+  if (speed) {
+    const dir = u.act === 'strafe' ? [-1, 0] : [0, -1];
+    const back = Math.floor(t / 3) % 2 ? -1 : 1;
+    u.o[0] += dir[0] * speed * back * dt; u.o[2] += dir[1] * speed * back * dt;
+    if (u.act === 'crouchwalk') p.da = 1;
+    p.yaw = 0;
+  }
+  if (u.act === 'crouch') p.da = Math.floor(t / 2) % 2;
+  if (u.act === 'jump') {
+    const k = t % 1.6;
+    u.o[1] = u.home[1] + Math.max(0, k < 0.75 ? 301.99 * k - 400 * k * k : 0);
+    p.g = !(k > 0 && k < 0.75);
+  }
+  if (u.act === 'look') { p.pitch = Math.sin(t) * 89; p.yaw = Math.sin(t * 0.37) * 50; }
+  if (u.act === 'turn') p.yaw = (t * 40) % 360;
+  p.duck = p.da > 0.5;
+  return p;
+}
+
+let last = performance.now();
+renderer.setAnimationLoop(now => {
+  const dt = Math.min(0.1, (now - last) / 1000);
+  last = now;
+  for (const f of figures) {
+    const u = f.object3D.userData, p = drive(u, dt);
+    f.object3D.position.fromArray(p.o.map((v, a) => v - at[a])).multiplyScalar(UNIT);
+    f.object3D.rotation.y = THREE.MathUtils.degToRad(p.yaw);
+    f.update(dt, p);
+    if ((u.act === 'slash' || u.act === 'fire') && u.t - u.fired > 1.2) {
+      u.fired = u.t;
+      f.event('fire', { alt: u.act === 'slash' && Math.floor(u.t / 1.2) % 3 === 2 });
+    }
+  }
+  camera.position.set(Math.sin(az) * Math.cos(el) * dist, 1 + Math.sin(el) * dist, Math.cos(az) * Math.cos(el) * dist);
+  camera.lookAt(0, 0.9, 0);
+  renderer.render(scene, camera);
+});
+</script>
+</body>
+</html>

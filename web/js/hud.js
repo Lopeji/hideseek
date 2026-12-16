@@ -32,7 +32,13 @@ const SELECTION_FADE = 2.5;     // s after a switch until the other items fade (
 const CRITICAL_HEALTH = 20;     // hud-HA--critical below this (C++ value, not in the files)
 const AVATARS_LARGE = 5;        // more players on a side than this: small avatars
 
-const later = (fn, s) => { const t = setTimeout(fn, s * 1000); t?.unref?.(); return t; };
+// s: seconds; Infinity never fires (a message that stays)
+const later = (fn, s) => {
+  if (!Number.isFinite(s)) return 0;
+  const t = setTimeout(fn, s * 1000);
+  t?.unref?.();
+  return t;
+};
 
 // The crosshair rectangles in screen pixels, {x, y, w, h} with x, y the top left corner relative to the
 // centre, as CS:GO draws its classic crosshairs: YRES(v) = v * height / 480; the static styles keep the base
@@ -108,7 +114,12 @@ export function createHud(document, { fetchText = defaultFetch, settings = {}, b
   })();
 
   const has = (el, c, on) => { if (el) el.classList[on ? 'add' : 'remove'](c); };
-  const show = (el, on) => has(el, 'hidden', !on);
+  // panel.visible in Panorama: the visibility property itself, which beats any style sheet
+  const show = (el, on) => {
+    if (!el) return;
+    if (on) el.style.removeProperty('--vis');
+    else el.style.setProperty('--vis', 'none', 'important');
+  };
   const byClass = (el, c) => { for (const n of ui.walk(el)) if (n.classList?.contains(c)) return n; return null; };
   const text = (el, value) => { if (el) ui.setText(el, String(value)); };
 
@@ -167,6 +178,8 @@ export function createHud(document, { fetchText = defaultFetch, settings = {}, b
       for (const c of [`AvatarImage${t}__Color`, `${L}__Default--${t}`, `Avatar__PlayerBorder--${t}`]) has(bg, c, true);
       show(ui.find(a, 'HealthBar'), false);
       show(ui.find(a, 'ArsenalProgress'), false);
+      // no Steam avatars here: the team picture shows, as with cl_hide_avatar_images
+      show(ui.find(a, 'AvatarImage'), false);
       if (p.out) {
         // the C++ panel moves the skull from #Invisible into #Visible for a dead player
         const skull = ui.find(a, 'Skull');
@@ -310,11 +323,13 @@ export function createHud(document, { fetchText = defaultFetch, settings = {}, b
   function setupWinPanel() {
     const wp = panels.HudWinPanel;
     if (!wp) return;
-    for (const id of ['Funfact', 'Progress', 'Medals', 'RoundImpactScoreReport', 'id-survival-winpanel']) {
-      has(ui.find(wp, id), 'WinPanelRow--Hidden', true);
-      show(ui.find(wp, id), false);
+    // only the main row (team and title, MVP): no fun facts, medals, rank-ups, gun game or round report
+    for (const el of [...ui.walk(wp)]) {
+      if (el.classList?.contains('WinPanelRow') && el.id !== 'winpanelrow') has(el, 'WinPanelRow--Hidden', true);
     }
+    for (const id of ['RoundImpactScoreReport', 'id-survival-winpanel']) show(ui.find(wp, id), false);
     has(ui.find(wp, 'MVP'), 'MVP--Hidden', true);
+    has(wp, 'WinPanelRoot--HideAnim', true);   // the panel starts hidden
   }
 
   function winPanel(winner) {
@@ -393,13 +408,20 @@ export function createHud(document, { fetchText = defaultFetch, settings = {}, b
         const stat = cell.getAttribute?.('data-stat');
         if (!stat) continue;
         cell.classList.add('sb-row__cell', `sb-row__cell--${stat}`);
-        if (cell.getAttribute('data-set') === '1') show(cell, false);
+        // no money in hide and seek; set 1 is the second page of stats that the scoreboard cycles to
+        if (cell.getAttribute('data-set') === '1' || stat === 'money') show(cell, false);
         else if (i++ % 2) cell.classList.add('sb-row__cell--dark');
       }
       board.rows.set(p.id, row);
     }
     if (row.parentNode !== table) table.appendChild(row);
     for (const s of Object.values(SIDE)) has(row, `sb-team--${s}`, s === side);
+    // the team's picture in place of a Steam avatar (scoreboard.js: sb-row__cell--avatar--<team>)
+    const avatar = [...ui.walk(row)].find(c => c.getAttribute?.('data-stat') === 'avatar');
+    const image = avatar && ui.find(avatar, 'image');
+    for (const s of Object.values(SIDE)) has(image, `sb-row__cell--avatar--${s}`, s === side);
+    // Panorama squishes the 64 px avatar into the 24 px cell (overflow: squish); CSS has no such thing
+    if (image) { image.style.width = '100%'; image.style.height = '100%'; }
     has(row, 'sb-row--localplayer', p.id === myId);
     has(row, 'sb-row--dead', !!p.out);
     const label = stat => {

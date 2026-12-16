@@ -1,16 +1,14 @@
 // Hide and seek round rules. No DOM, no three.js, no clock: the caller passes in time and players,
 // so the same code serves local bots or a network host. `state` is plain JSON and can be sent as is.
-// Players: { id, origin: {x, y, z} (game units, Y up), yaw, map? }.
+// Players: { id }. Nobody is tagged by touch: a seeker tags a hider by bringing them down with the knife or
+// the zeus, which the caller reports with tag().
 // The caller enforces the hiding phase: check isFrozen(id) before moving or drawing a seeker's view.
 
 export function createRound({
-  los,                 // (seeker, hider) => boolean, required
   hideTime = 30,
   seekTime = 180,
-  tagRadius = 64,
   infect = true,       // false: tagged hiders are out
   seekers = 1,
-  touchTag = true,     // false: getting close does nothing, the caller reports kills with tag()
 } = {}) {
   const state = { phase: 'lobby', timeLeft: 0, round: 0, roles: {}, winner: null };
 
@@ -44,11 +42,6 @@ export function createRound({
   // Players who joined mid round have no role and are ignored until the next start.
   const withRole = (players, role) => players.filter(p => state.roles[p.id] === role);
 
-  const canTag = (s, h) =>
-    s.map === h.map &&
-    Math.hypot(s.origin.x - h.origin.x, s.origin.y - h.origin.y, s.origin.z - h.origin.z) <= tagRadius &&
-    los(s, h);
-
   function step(dt, players) {
     const events = [];
     if (state.phase !== 'hiding' && state.phase !== 'seeking') return events;
@@ -62,22 +55,7 @@ export function createRound({
       if (state.timeLeft > 0) return events;
       enter('seeking', seekTime + state.timeLeft, events);
     }
-
-    // both lists are taken before tagging, so a newly infected player cannot tag in the same step
-    const hunting = touchTag ? withRole(players, 'seeker') : [];
-    const hiding = withRole(players, 'hider');
-    let left = hiding.length;
-    for (const h of hiding) {
-      const s = hunting.find(s => canTag(s, h));
-      if (!s) continue;
-      state.roles[h.id] = infect ? 'seeker' : 'out';
-      left--;
-      events.push({ type: 'tag', seeker: s.id, hider: h.id });
-    }
-
-    // a tag in the last step beats the timeout
-    if (!left) finish('seekers', events);
-    else if (state.timeLeft <= 0) finish('hiders', events);
+    if (state.timeLeft <= 0) finish('hiders', events);
     return events;
   }
 

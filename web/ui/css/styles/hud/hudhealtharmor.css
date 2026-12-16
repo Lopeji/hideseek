@@ -20,6 +20,7 @@ p-csgohudhealtharmor p-label {
   --x: 110px;
   --y: 27px;
   background-color: #66666699;
+  --bggrad: none;
 }
 .hud-HA {
   width: auto;
@@ -29,7 +30,7 @@ p-csgohudhealtharmor p-label {
   transition-property: opacity;
   transition-timing-function: ease-in-out;
   transition-duration: 0.3s;
-  margin-left: 8px;
+  --ml: 8px;
 }
 .survival .hud-HA {
   width: 550px;
@@ -46,14 +47,16 @@ p-csgohudhealtharmor p-label {
   opacity: 1.0;
 }
 .hud-HA-bg-h {
-  background-image: linear-gradient(90deg, #00000000 0%, #000000BB 10%, #000000CC 100%);
+  background-color: transparent;
+  --bggrad: linear-gradient(90deg, #00000000 0%, #000000BB 10%, #000000CC 100%);
   width: 212px;
   height: 100%;
   opacity: 1.0;
   --ha: start;
 }
 .hud-HA-bg-a {
-  background-image: linear-gradient(90deg, #000000CC 0%, #000000CC 40%, #00000000 100%);
+  background-color: transparent;
+  --bggrad: linear-gradient(90deg, #000000CC 0%, #000000CC 40%, #00000000 100%);
   width: 48%;
   height: 100%;
   opacity: 1.0;
@@ -113,11 +116,12 @@ p-csgohudhealtharmor p-label {
   letter-spacing: 0px;
   --ha: center;
   text-shadow: 0px 0px 3px #000000DD;
-  margin-left: 5px;
+  --ml: 5px;
   text-overflow: clip;
 }
 .hud-HA--critical .hud-HA-bg-h {
-  background-image: linear-gradient(90deg, #77000000 0%, #770000EE 10%, #770000EE 100%);
+  background-color: transparent;
+  --bggrad: linear-gradient(90deg, #77000000 0%, #770000EE 10%, #770000EE 100%);
 }
 .hud-HA--critical  .hud-HA-text .hud-HA-health-label {
   text-shadow: 0px 0px 9px #DD0000;
@@ -127,12 +131,12 @@ p-progressbar {
   height: 12px;
   border: 1px solid #dddddd11;
   border-radius: 0px;
-  margin-left: 5px;
-  margin-top: -5px;
+  --ml: 5px;
+  --mt: -5px;
   box-shadow: -2px -2px 4px 3.0px #00000033;
   opacity: 0.99;
 }
-.hud-HA--critical #HealthBar {
+.hud-HA--critical #healthbar {
   box-shadow: -4px -4px 14px 9px #CC000099;
 }
 .hud-HA--small p-progressbar {
@@ -143,9 +147,11 @@ p-progressbar {
 }
 .ProgressBarLeft {
   background-color: #ffffff;
+  --bggrad: none;
 }
 .hud-HA--on-damage .hud-HA-bar--health .ProgressBarLeft, .hud-HA--critical  .hud-HA-bar--health .ProgressBarLeft {
   background-color: red;
+  --bggrad: none;
 }
 .hud-HA-armor--pickup .hud-HA-armor {
   animation-name: hud-HA-armor--pickup;

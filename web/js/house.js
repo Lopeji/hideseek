@@ -1,70 +1,10 @@
-// Mechanics of converted Source maps (tools/vbsp.py): doors and breakable walls, the seekers' gate, teleports,
-// and the CS game played on them: movement values, items, damage and the boost mine.
+// Mechanics of converted Source maps (tools/vbsp.py) and the CS game played on them: movement values, items,
+// damage and the boost mine. Doors, breakables, buttons and teleports are in doors.js (re-exported here).
 // Pure logic, shared by the game and the server. Game units, Y up.
-import { World, vec3, createTraceResult, DEFAULT_SETTINGS } from '../vendor/cs-movement/index.js';
+import { vec3, DEFAULT_SETTINGS } from '../vendor/cs-movement/index.js';
 
-export const HIDE_SECONDS = 60, REACH = 100;
-
-const asWorld = solids => {
-  const world = new World();
-  world.solids = solids.map(b => ({
-    planes: b.p.map(([x, y, z, dist]) => ({ normal: vec3(x, y, z), dist })),
-    min: vec3(...b.a), max: vec3(...b.b),
-  }));
-  return world;
-};
-
-// Adds the doors of `datas` to a world. doors[i] = {open, gate, breakable, centre, size}
-export function withDoors(world, datas) {
-  const doors = datas.flatMap(d => d.doors ?? []).map(d => ({
-    open: false, gate: d.seekerGate, breakable: d.breakable, centre: d.centre, size: d.size, world: asWorld(d.solids),
-  }));
-  if (!doors.length) return world;
-  const trace = world.trace.bind(world), free = world.isPositionFree.bind(world), tmp = createTraceResult();
-  world.doors = doors;
-  world.trace = (start, end, mins, maxs, out = createTraceResult()) => {
-    trace(start, end, mins, maxs, out);
-    const point = maxs.y - mins.y < 1;   // sight lines
-    for (const d of doors) {
-      if (d.open) continue;
-      const r = d.world.trace(start, end, point ? vec3() : mins, point ? vec3() : maxs, tmp);
-      if (r.fraction >= out.fraction) continue;
-      out.fraction = r.fraction; out.normal = r.normal; out.startSolid ||= r.startSolid; out.allSolid ||= r.allSolid;
-      out.endPos.x = r.endPos.x; out.endPos.y = r.endPos.y; out.endPos.z = r.endPos.z;
-    }
-    return out;
-  };
-  world.isPositionFree = (origin, mins, maxs) => free(origin, mins, maxs)
-    && (maxs.y === mins.y || doors.every(d => d.open || d.world.isPositionFree(origin, mins, maxs)));
-  return world;
-}
-
-// the door a player looking along `ahead` from `eye` would use; -1 if none
-export function aimedDoor(doors, eye, ahead) {
-  let best = -1, bestDist = REACH;
-  doors.forEach((d, i) => {
-    if (d.gate || (d.breakable && d.open)) return;
-    const half = [d.size[0] / 2, d.size[1] / 2, d.size[2] / 2];
-    // a few points along the view: the first one near the door box wins
-    for (let t = 0; t < bestDist; t += 8) {
-      const off = d.centre.map((c, k) => Math.max(Math.abs(eye[k] + ahead[k] * t - c) - half[k], 0));
-      if (Math.hypot(...off) < 6) { best = i; bestDist = t; break; }
-    }
-  });
-  return best;
-}
-
-// where a player with feet at o gets teleported to, or null
-export function teleportAt(datas, o) {
-  for (const data of datas) {
-    for (const { a, b, to, yaw } of data.teleports ?? []) {
-      if (o.x + 16 > a[0] && o.x - 16 < b[0] && o.y + 72 > a[1] && o.y < b[1] && o.z + 16 > a[2] && o.z - 16 < b[2]) {
-        return { pos: to, yaw };
-      }
-    }
-  }
-  return null;
-}
+export * from './doors.js';
+export const HIDE_SECONDS = 60;
 
 // ---------------------------------------------------------------- the CS game
 

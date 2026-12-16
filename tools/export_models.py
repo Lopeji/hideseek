@@ -112,7 +112,12 @@ def _vtf(game, name):
 def _cap(im):
     w, h = im.size
     k = TEXTURE_CAP / max(w, h)
-    return im.resize((max(1, int(w * k)), max(1, int(h * k))), Image.LANCZOS) if k < 1 else im
+    if k >= 1:
+        return im
+    size = (max(1, int(w * k)), max(1, int(h * k)))
+    # channel by channel: Pillow resizes RGBA premultiplied, which wipes the colour where alpha (a phong
+    # mask here, not opacity) is 0
+    return Image.merge(im.mode, [c.resize(size, Image.LANCZOS) for c in im.split()])
 
 
 def find_vmt(game, mdl, texture):

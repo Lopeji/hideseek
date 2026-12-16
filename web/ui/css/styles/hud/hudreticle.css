@@ -56,11 +56,11 @@ p-csgohudreticle p-label .InlineGlyph {
   --va: start;
   transform: translateY( 4px );
 }
-#VisiblePlayerIDs {
+#visibleplayerids {
   width: 100%;
   height: 100%;
 }
-#UnusedPlayerIDs {
+#unusedplayerids {
   --vis: none;
 }
 .playerid {
@@ -120,7 +120,10 @@ p-csgohudreticle p-label .InlineGlyph {
 }
 .playerid__weaponicon {
   color: white;
-  margin: 0px 2px;
+  --mt: 0px;
+  --mr: 2px;
+  --mb: 0px;
+  --ml: 2px;
   text-shadow: 1px 1px 0px #000000;
   mix-blend-mode: plus-lighter;
 }
@@ -142,9 +145,10 @@ p-csgohudreticle p-label .InlineGlyph {
   font-size: 24px;
   font-weight: 700;
   letter-spacing: 0px;
-  margin-bottom: 2px;
+  --mb: 2px;
   color: #00000000;
-  background-image: radial-gradient(ellipse 50% 50% at 50% 50%, #00000066 0%, #00000000 100%);
+  background-color: transparent;
+  --bggrad: radial-gradient(ellipse 50% 50% at 50% 50%, #00000066 0%, #00000000 100%);
 }
 .playerid__name--hidden {
   --vis: none;
@@ -214,11 +218,11 @@ p-csgohudreticle p-label .InlineGlyph {
   --wash: rgba(0, 100, 255, 1);
   --washtext: rgba(0, 100, 255, 1);
 }
-#VisiblePlayerPings {
+#visibleplayerpings {
   width: 100%;
   height: 100%;
 }
-#UnusedPlayerPings {
+#unusedplayerpings {
   --vis: none;
 }
 .playerping {
@@ -274,6 +278,7 @@ p-csgohudreticle p-label .InlineGlyph {
   --ha: start;
   --va: start;
   background-color: #FFFFFF;
+  --bggrad: none;
   mask-image: url("ui/images/masks/circle.png");
   mask-size: 100% 100%;
   mask-repeat: no-repeat;

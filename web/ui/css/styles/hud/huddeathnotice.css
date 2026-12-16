@@ -3,7 +3,7 @@ p-csgohuddeathnotice {
   --fpf-height: 1;
   height: 100%;
   min-height: 0;
-  margin-top: 72px;
+  --mt: 72px;
   padding-right: 10px;
   --ha: end;
 }
@@ -13,7 +13,7 @@ p-csgohuddeathnotice p-label {
 .Language_vietnamese p-csgohuddeathnotice p-label {
   font-family: Stratum2, "Noto Sans";
 }
-#VisibleNotices {
+#visiblenotices {
   height: 100%;
   --disp: flex;
   flex-direction: column;
@@ -22,8 +22,8 @@ p-csgohuddeathnotice p-label {
 }
 .DeathNotice {
   --ha: end;
-  margin-top: 3px;
-  transition-property: translate;
+  --mt: 3px;
+  transition-property: --x, --y;
   transition-timing-function: ease-out;
   transition-duration: .2s;
 }
@@ -46,6 +46,7 @@ p-csgohuddeathnotice p-label {
   width: 100%;
   height: 100%;
   background-color: black;
+  --bggrad: none;
   opacity: 0.65;
 }
 .DeathNoticeBGGradient {
@@ -56,6 +57,7 @@ p-csgohuddeathnotice p-label {
 .DeathNotice_Victim .DeathNoticeBG {
   --vis: initial;
   background-color: #a81313;
+  --bggrad: none;
   opacity: 0.7;
   box-shadow: inset #e10000e6 0px 0px 1px;
 }
@@ -68,6 +70,7 @@ p-csgohuddeathnotice p-label {
 .DeathNotice_Killer .DeathNoticeBG {
   --vis: initial;
   background-color: black;
+  --bggrad: none;
   opacity: 0.65;
 }
 .DeathNoticeContent {
@@ -83,9 +86,9 @@ p-csgohuddeathnotice p-label {
 .DeathNoticeContent p-label {
   font-size: 18px;
   font-weight: 700;
-  margin-left: 2px;
-  margin-right: 2px;
-  margin-bottom: 2px;
+  --ml: 2px;
+  --mr: 2px;
+  --mb: 2px;
   letter-spacing: 0.45px;
   text-shadow: 1px 1px 0px #000000;
   max-height: 30px;
@@ -107,15 +110,18 @@ p-csgohuddeathnotice p-label {
   height: 24px;
   --va: center;
   --vis: none;
-  margin: -2px 2px 0px 2px;
+  --mt: -2px;
+  --mr: 2px;
+  --mb: 0px;
+  --ml: 2px;
 }
-#Weapon {
+#weapon {
   --vis: initial;
 }
-.DeathNoticeSuicide #Weapon {
+.DeathNoticeSuicide #weapon {
   --vis: none;
 }
-#AssistParent {
+#assistparent {
   --vis: none;
   --va: center;
   --disp: flex;
@@ -128,21 +134,22 @@ p-csgohuddeathnotice p-label {
   --disp: flex;
   flex-direction: row-reverse;
   --flow: row-reverse;
-  margin-top: 30px;
+  --mt: 30px;
   padding: 0px 10px 0px 10px;
   mix-blend-mode: plus-lighter;
   transition-property: opacity;
   transition-timing-function: ease-out;
   transition-duration: 1.0s;
-  background-image: linear-gradient(315deg, #e10000e6 0%, #e10000e6 20%, #e1000066 40%, #e1000011 80%, #e1000000 100%);
+  background-color: transparent;
+  --bggrad: linear-gradient(315deg, #e10000e6 0%, #e10000e6 20%, #e1000066 40%, #e1000011 80%, #e1000000 100%);
   border-radius: 3px;
 }
 .DeathNoticeWipeContainer p-label {
   font-size: 16px;
   font-weight: 700;
-  margin-left: 2px;
-  margin-right: 2px;
-  margin-bottom: 2px;
+  --ml: 2px;
+  --mr: 2px;
+  --mb: 2px;
   letter-spacing: 0.45px;
   text-shadow: 1px 1px 0px #000000;
   max-height: 22px;
@@ -154,18 +161,21 @@ p-csgohuddeathnotice p-label {
 .DeathNoticeWipeIcon {
   height: 16px;
   --va: center;
-  margin: -2px 1px 0px 1px;
+  --mt: -2px;
+  --mr: 1px;
+  --mb: 0px;
+  --ml: 1px;
 }
-.DeathNoticeWipe .DeathNoticeWipeContainer, .DeathNoticeRevenge #Revenge, .DeathNoticeDomination #Domination, .DeathNoticePenetrate #Penetrate, .DeathNoticeHeadShot #HeadShot, .DeathNoticeFlashbang #Flashbang, .DeathNoticeSuicide #Suicide, .DeathNoticeAssist #AssistParent {
+.DeathNoticeWipe .DeathNoticeWipeContainer, .DeathNoticeRevenge #revenge, .DeathNoticeDomination #domination, .DeathNoticePenetrate #penetrate, .DeathNoticeHeadShot #headshot, .DeathNoticeFlashbang #flashbang, .DeathNoticeSuicide #suicide, .DeathNoticeAssist #assistparent {
   --vis: initial;
 }
-.noscope #NoScopeIcon {
+.noscope #noscopeicon {
   --vis: initial;
 }
-.through-smoke #ThroughSmokeIcon {
+.through-smoke #throughsmokeicon {
   --vis: initial;
 }
-.attacker-blind #AttackerBlindIcon {
+.attacker-blind #attackerblindicon {
   --vis: initial;
 }
 /*@keyframes*/

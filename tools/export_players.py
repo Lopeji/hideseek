@@ -15,6 +15,10 @@ Reads the game files in game/csgo (tools/extract_game.py puts them there). Write
                        Mine) groups), with every animation frame as the file stores it (decoded by tools/srcanim.py),
                        pose parameters, blend grids, pose keys, weight lists, autolayers and activity modifiers.
                        web/js/players.js blends them at run time the way Source's bone setup does.
+  light_<map>.json     the light a model receives in the map, as Source lights models: the leaf ambient cubes of
+                       the .bsp (with tools/vbsp.py's Light, as the map's props get it), sampled on a grid, six
+                       colours a cell in three.js axes (+x -x +y -y +z -z), stored like the map's light (gamma,
+                       half brightness: the shader doubles it).
   w_<item>.glb         the third-person item models (w_knife_default_ct/t, w_eq_taser, w_eq_healthshot,
                        w_eq_bumpmine): their mesh in the space of the bone they follow on the player (bonemerge),
                        scene.extras.bone names that bone.
@@ -35,6 +39,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import srcanim  # noqa: E402
 import srcmodel  # noqa: E402
 from glb import GLB  # noqa: E402
+import vbsp  # noqa: E402
 from vbsp import decode_vtf, parse_vmt  # noqa: E402
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
@@ -264,13 +269,13 @@ def cyclepose(f, seq):
 
 
 def movement(f, k):
-    """Ground distance (units) the animation covers in one cycle: the end of its last movement block."""
+    """Distance (units) the animation travels in one cycle: the end of its last movement block (ground moves
+    along x / y, ladder climbs along z)."""
     a = f.anims[k]
     if not a['nmovements']:
         return 0.0
     last = a['offset'] + a['movementindex'] + (a['nmovements'] - 1) * 44
-    x, y, _ = struct.unpack_from('<3f', f.d, last + 32)
-    return float(np.hypot(x, y))
+    return float(np.linalg.norm(struct.unpack_from('<3f', f.d, last + 32)))
 
 
 def export_animset(name):
@@ -359,6 +364,42 @@ def export_animset(name):
           (len(rot) + len(pos)) // 1024, 'KB data')
 
 
+# ------------------------------------------------------------------ light for models in the map
+
+LIGHT_STEP = (64, 64, 48)          # grid spacing in Source units (x, y, z)
+# three.js axes +x -x +y -y +z -z as Source directions: three (x, y, z) = Source (x, z, -y)
+THREE_AXES = np.array([[1, 0, 0], [-1, 0, 0], [0, 0, 1], [0, 0, -1], [0, -1, 0], [0, 1, 0]], float)
+
+
+def export_light(name):
+    import base64
+    bsp = vbsp.Bsp(os.path.join(GAME, 'maps', name + '.bsp'))
+    light = vbsp.Light(bsp)
+    lo = np.array(bsp.models[0][0:3], float)
+    hi = np.array(bsp.models[0][3:6], float)
+    step = np.array(LIGHT_STEP, float)
+    dims = np.ceil((hi - lo) / step).astype(int) + 1
+    cells = np.zeros((dims[2], dims[1], dims[0], 18), np.uint8)
+    have = np.zeros((dims[2], dims[1], dims[0]), np.uint8)
+    for k in range(dims[2]):
+        for j in range(dims[1]):
+            for i in range(dims[0]):
+                p = lo + step * (i, j, k)
+                if light.cube(p) is None:
+                    continue
+                cells[k, j, i] = np.round(light.at(p, THREE_AXES).reshape(-1) * 255).astype(np.uint8)
+                have[k, j, i] = 1
+    head = {'map': name, 'source': 'maps/%s.bsp' % name,
+            'origin': lo.tolist(), 'step': step.tolist(), 'dims': dims.tolist(),
+            'order': 'z, y, x (Source axes); per cell 6 colours x rgb, three.js axes +x -x +y -y +z -z',
+            'cells': base64.b64encode(cells.tobytes()).decode(), 'have': base64.b64encode(have.tobytes()).decode()}
+    path = os.path.join(OUT, 'light_%s.json' % name)
+    with open(path, 'w') as out:
+        json.dump(head, out, separators=(',', ':'))
+    print('wrote', os.path.relpath(path, ROOT), int(have.sum()), 'of', have.size, 'cells lit',
+          os.path.getsize(path) // 1024, 'KB')
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     player_bones = set()
@@ -369,6 +410,8 @@ def main():
         export_item(item, player_bones)
     for animset in sorted({a for _, a in AGENTS.values()}):
         export_animset(animset)
+    if os.path.exists(os.path.join(GAME, 'maps', 'seek_house.bsp')):
+        export_light('seek_house')
 
 
 if __name__ == '__main__':

@@ -1,28 +1,35 @@
 /* converted by tools/export_ui.py from panorama/styles/panorama_base.css */
-#PanoramaEngine {
+#panoramaengine {
   font-size: 32px;
   width: 50%;
   height: 50%;
   color: #FFFFFFFF;
   background-color: #FF000040;
+  --bggrad: none;
   --disp: flex;
   flex-direction: column;
   --flow: column;
   padding-top: 100px;
   --vis: none;
 }
-#PanelOne, #TextEntry {
+#panelone, #textentry {
   --ha: center;
   width: 50%;
   height: 50px;
-  margin: 10px;
+  --mt: 10px;
+  --mr: 10px;
+  --mb: 10px;
+  --ml: 10px;
   background-color: #FF0000FF;
+  --bggrad: none;
 }
-#TextEntry {
+#textentry {
   background-color: #00FF00FF;
+  --bggrad: none;
 }
 p-texttooltip {
-  background-image: linear-gradient(180deg, white 0%, #e4e5f0 100%);
+  background-color: transparent;
+  --bggrad: linear-gradient(180deg, white 0%, #e4e5f0 100%);
   border-radius: 2.5px;
   border: 1px solid #767676ff;
   box-shadow: #80808090 4px 4px 4px 0px;

@@ -287,6 +287,7 @@ def decode_vtf(data, frame=0):
     major, minor, header = struct.unpack_from('<3I', data, 4)
     w, h, flags, frames = struct.unpack_from('<HHIH', data, 16)
     fmt, mips, low_fmt, low_w, low_h = struct.unpack_from('<iBiBB', data, 52)
+    mips, frames = max(mips, 1), max(frames, 1)
     depth = struct.unpack_from('<H', data, 63)[0] if minor >= 2 else 1
     faces = (7 if minor < 5 else 6) if flags & 0x4000 else 1
     if flags & 0x4000 and minor >= 1 and struct.unpack_from('<H', data, 26)[0] == 0xFFFF:
@@ -1062,7 +1063,8 @@ def model_keyvalues(mdl):
         return []
     if not size or at <= 0 or at + size > len(d):
         return []
-    return parse_kv(d[at:at + size].split(b'\0')[0].decode('latin-1'))
+    kv = parse_kv(d[at:at + size].split(b'\0')[0].decode('latin-1'))
+    return kv_find(kv, 'mdlkeyvalue') or kv          # the blocks sit inside an 'mdlkeyvalue' block
 
 
 def kv_find(kv, *path):

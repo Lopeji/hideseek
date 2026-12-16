@@ -44,6 +44,7 @@ WANTED = [
     r'BaseEntity\.(EnterWater|ExitWater)', r'Physics\.WaterSplash',
     rf'Music\.(StartRound_0[123]|StartAction_01|TenSecCount|WonRound|LostRound|DeathCam|MVPAnthem_01)\.{MUSIC_KIT}',
     r'UI\.(CounterBeep|CounterDoneBeep|DeathNotice|PlayerPing)', r'Buttons\.snd\d+',
+    r'Breakable\.Mat\w+', r'Doors\.\w+(\.\w+)?', r'DoorHandles\.\w+',     # the map's doors and breakables
 ]
 WANTED_FILES = ['scripts/game_sounds_doors.txt']        # everything in these (the map's doors use them)
 

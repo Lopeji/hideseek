@@ -176,6 +176,23 @@ const step = (state, seconds, input, dt = 1 / 60) => {
   assert.equal(label(), 'knife_fire_front_crouch');
 }
 
+{ // ladder: the body faces the ladder, climbing up plays the N column, the cycle goes with the climb
+  const s = new PlayerAnimState(ct);
+  const input = { o: [0, 0, 0], yaw: 0, pitch: 0, duck: 0, ground: true, item: 'knife', ladder: 90, v: [0, 200, 0] };
+  step(s, 0.6, input);
+  assert.ok(Math.abs(s.feetYaw - 90) < 1 && s.ladderWeight > 0.99 && s.moveWeight === 0);
+  const up = s.params[ct.paramIndex.get('ladder_yaw')];
+  assert.ok(up > 0.99 || up < 0.01, `climbing up: N (${up})`);
+  assert.ok(s.params[ct.paramIndex.get('ladder_speed')] > 0.99);
+  const c0 = s.ladderCycle;
+  step(s, 0.1, input);
+  assert.notEqual(s.ladderCycle, c0);
+  assert.ok(world(rig, s.evaluate(rig)).every(p => p.every(Number.isFinite)));
+  input.ladder = null; input.v = [0, 0, 0];
+  step(s, 0.5, input);
+  assert.ok(s.ladderWeight === 0);
+}
+
 { // cost: ten running, aiming players
   const states = Array.from({ length: 10 }, (_, k) => new PlayerAnimState(k % 2 ? t : ct));
   const inputs = states.map((_, k) => ({ o: [k * 100, 0, 0], v: [0, 0, -250], yaw: k * 30, pitch: 10, duck: k % 3 ? 0 : 1,

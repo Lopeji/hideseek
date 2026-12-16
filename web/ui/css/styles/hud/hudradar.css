@@ -9,7 +9,7 @@
   transition-duration: 0.1s;
   width: auto;
   height: auto;
-  margin-top: 20px;
+  --mt: 20px;
 }
 .hud-radar.hud-radar__active {
   opacity: 1;
@@ -21,12 +21,15 @@ p-csgohudradar p-label {
   font-family: Stratum2, "Noto Sans";
   font-weight: 700;
   font-size: 24px;
-  margin: 8px 0px 0px 25px;
+  --mt: 8px;
+  --mr: 0px;
+  --mb: 0px;
+  --ml: 25px;
   mix-blend-mode: plus-lighter;
   opacity: 0.9;
   color: #ffffff;
 }
-#DashboardLabel {
+#dashboardlabel {
   mix-blend-mode: normal;
   opacity: 0.9;
   text-shadow: 0px 0px 3px #000000DD;
@@ -46,21 +49,22 @@ p-csgohudradar p-label {
   --vis: none;
   width: 125px;
   height: 1px;
-  background-image: linear-gradient(135deg, #ffffff4D 0%, #ffffff00 100%);
+  background-color: transparent;
+  --bggrad: linear-gradient(135deg, #ffffff4D 0%, #ffffff00 100%);
   --va: end;
-  margin-left: 25px;
+  --ml: 25px;
 }
 .Invisible {
   --vis: none;
 }
-#Radar {
+#radar {
   --disp: grid;
   --x: 0px;
   --y: 40px;
   width: 300px;
   height: 300px;
 }
-#Radar__Round {
+#radar__round {
   width: 260px;
   height: 260px;
   --ha: center;
@@ -78,24 +82,26 @@ p-csgohudradar p-label {
   opacity: 0.0;
   --vis: none;
 }
-#Radar__Round--Inner {
+#radar__round--inner {
   width: 250px;
   height: 250px;
   border-radius: 50% / 50%;
   --ha: center;
   --va: center;
   background-color: #000000;
+  --bggrad: none;
   --vis: initial;
 }
-#Radar__Square {
+#radar__square {
   width: 280px;
   height: 280px;
   --ha: center;
   --va: center;
   background-color: black;
+  --bggrad: none;
   opacity: 1.0;
 }
-#Radar__Square--Border {
+#radar__square--border {
   width: 280px;
   height: 280px;
   --ha: center;
@@ -106,12 +112,13 @@ p-csgohudradar p-label {
   opacity: 1.0;
   --vis: none;
 }
-#Radar__Square--Inner {
+#radar__square--inner {
   width: 290px;
   height: 290px;
   --ha: center;
   --va: center;
   background-color: #000000;
+  --bggrad: none;
   --vis: initial;
 }
 .Map {
@@ -133,12 +140,13 @@ p-csgohudradar p-label {
   animation-timing-function: linear;
   animation-iteration-count: 1;
 }
-#Radar__Round--Overlay {
+#radar__round--overlay {
   width: 254px;
   height: 254px;
   --ha: center;
   --va: center;
-  background-image: radial-gradient(ellipse 150px 150px at 50% 50%, #22222211 0%, #000000CC 90%) )to( #000000DD ) );
+  background-color: transparent;
+  --bggrad: radial-gradient(ellipse 150px 150px at 50% 50%, #22222211 0%, #000000CC 90%) )to( #000000DD ) );
 	border-radius: 50% / 50%;
 
 	opacity: 1.0;;
@@ -152,19 +160,20 @@ p-csgohudradar p-label {
   animation-timing-function: linear;
   animation-iteration-count: infinite;
 }
-#Radar__Square--Overlay {
+#radar__square--overlay {
   width: 274px;
   height: 274px;
   --ha: center;
   --va: center;
-  background-image: radial-gradient(ellipse 125px 125px at 50% 50%, #00000000 0%, #00000044 100%);
+  background-color: transparent;
+  --bggrad: radial-gradient(ellipse 125px 125px at 50% 50%, #00000000 0%, #00000044 100%);
   opacity: 1.0;
 }
 .PlayerIcons {
   width: 100%;
   height: 100%;
 }
-#PI_NonRotated {
+#pi_nonrotated {
   width: 100px;
   height: 100px;
   transform-origin: 50% 50%;
@@ -172,7 +181,7 @@ p-csgohudradar p-label {
   --y: -50px;
   --disp: grid;
 }
-#PI_FirstRotated {
+#pi_firstrotated {
   width: 100px;
   height: 100px;
   transform-origin: 50% 50%;
@@ -264,19 +273,19 @@ p-csgohudradar p-label {
   --ha: center;
   --va: center;
 }
-#HostageTransitOnMap {
+#hostagetransitonmap {
   width: 48px;
   height: 48px;
   --ha: center;
   --va: center;
 }
-#HostageTransitOffMap {
+#hostagetransitoffmap {
   width: 16px;
   height: 14px;
   --ha: center;
   --va: center;
 }
-#Selected {
+#selected {
   width: 42px;
   height: 36px;
   --x: -1px;
@@ -284,13 +293,13 @@ p-csgohudradar p-label {
   --ha: center;
   --va: center;
 }
-#Defuser {
+#defuser {
   width: 24px;
   height: 24px;
   --ha: center;
   --va: center;
 }
-#SpeakingOnMap {
+#speakingonmap {
   width: 18px;
   height: 18px;
   --ha: center;
@@ -299,7 +308,7 @@ p-csgohudradar p-label {
   --wash: rgba(120, 255, 0, 1.0);
   --washtext: rgba(120, 255, 0, 1);
 }
-#SpeakingOffMap {
+#speakingoffmap {
   width: 26px;
   height: 24px;
   --ha: center;
@@ -309,7 +318,7 @@ p-csgohudradar p-label {
   --wash: rgba(120, 255, 0, 1.0);
   --washtext: rgba(120, 255, 0, 1);
 }
-#PlayerPing {
+#playerping {
   width: 80px;
   height: 80px;
   opacity: 0.2;
@@ -326,7 +335,7 @@ p-csgohudradar p-label {
   animation-iteration-count: infinite;
   mix-blend-mode: screen;
 }
-#PlayerPingOffMap {
+#playerpingoffmap {
   width: 50px;
   height: 50px;
   opacity: 0.2;
@@ -343,20 +352,20 @@ p-csgohudradar p-label {
   animation-iteration-count: infinite;
   mix-blend-mode: screen;
 }
-#PlayerPingOffMapArrow {
+#playerpingoffmaparrow {
   --ha: center;
   --va: center;
   width: 20px;
   height: 20px;
 }
-#DirectionalIndicator {
+#directionalindicator {
   height: 20px;
   width: 11px;
   --ha: center;
   --y: 32px;
   --x: 0px;
 }
-#ViewFrustrum {
+#viewfrustrum {
   height: 64px;
   width: 128px;
   --ha: center;
@@ -364,7 +373,7 @@ p-csgohudradar p-label {
   opacity: 0.08;
   mix-blend-mode: normal;
 }
-#RI_BombDefuserPackage {
+#ri_bombdefuserpackage {
   width: 200px;
   height: 200px;
   transform-origin: 50% 50%;
@@ -372,25 +381,25 @@ p-csgohudradar p-label {
   --y: -100px;
   --disp: grid;
 }
-#BombPlantedIcon {
+#bombplantedicon {
   width: 24px;
   height: 24px;
   --ha: center;
   --va: center;
 }
-#BombPlantedIconMedium {
+#bombplantediconmedium {
   width: 24px;
   height: 24px;
   --ha: center;
   --va: center;
 }
-#BombPlantedIconFast {
+#bombplantediconfast {
   width: 24px;
   height: 24px;
   --ha: center;
   --va: center;
 }
-#PlantedBomb {
+#plantedbomb {
   width: 70px;
   height: 70px;
   opacity: 0.2;
@@ -407,7 +416,7 @@ p-csgohudradar p-label {
   animation-iteration-count: infinite;
   mix-blend-mode: screen;
 }
-#DroppedBomb {
+#droppedbomb {
   width: 110px;
   height: 110px;
   opacity: 0.2;
@@ -424,7 +433,7 @@ p-csgohudradar p-label {
   animation-iteration-count: infinite;
   mix-blend-mode: screen;
 }
-#RI_DefuserPackage {
+#ri_defuserpackage {
   width: 200px;
   height: 200px;
   transform-origin: 50% 50%;
@@ -432,7 +441,7 @@ p-csgohudradar p-label {
   --y: -100px;
   --disp: grid;
 }
-#DefuserIconDropped {
+#defusericondropped {
   width: 110px;
   height: 110px;
   transform: scale3d( 1, 1, 1 );
@@ -448,13 +457,13 @@ p-csgohudradar p-label {
   animation-iteration-count: infinite;
   mix-blend-mode: screen;
 }
-#DefuserIconPackage {
+#defusericonpackage {
   width: 64px;
   height: 64px;
   --ha: center;
   --va: center;
 }
-#CreateBombPack {
+#createbombpack {
   width: 16px;
   height: 12px;
   --ha: center;
@@ -490,7 +499,7 @@ p-csgohudradar p-label {
   --y: -12px;
   mix-blend-mode: screen;
 }
-#DirectionArrow {
+#directionarrow {
   --y: 2px;
   width: 10px;
   height: 14px;

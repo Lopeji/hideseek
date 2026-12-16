@@ -8,8 +8,9 @@ import { HullWorld } from './hullworld.js';
 import { createHud } from './hud.js';
 import { createSound, surfaceOf } from './sound.js';
 import {
-  withDoors, aimedDoor, teleportAt, HIDE_SECONDS, isCsGame, movementSettings, CS_MOVEMENT, ITEMS, itemById, allowed,
+  withDoors, aimedDoor, teleportAt, HIDE_SECONDS, movementSettings, CS_MOVEMENT, ITEMS, itemById, allowed,
   newKit, recharge, fill, spend, clearLine, throwMine, touchesMine, launch, KNIFE, SHOT, MINE, MAX_HEALTH,
+  draw as drawItem, knifeHit as knifeHitTiming, fallDamage,
 } from './house.js';
 import { connect, socketUrl, createInterpolator, restrictions, stateMessage, eventText } from './net.js';
 import { PlayerController, vec3, set } from '../vendor/cs-movement/index.js';
@@ -83,7 +84,7 @@ const typing = e => e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT
 addEventListener('keydown', e => {
   if (!player || play || e.repeat || typing(e)) return;
   if (e.code === 'KeyV') noclip = !noclip;
-  if (e.code === 'KeyF' && (!cs || noclip)) { bright = !bright; applyLighting(); }   // in the CS game F inspects
+  if (e.code === 'KeyF' && noclip) { bright = !bright; applyLighting(); }   // scouting only: in the game F inspects
   if (e.code === 'KeyR' && cs && !noclip) { resetKit(); clearMines(); }
 });
 // the library only reads Space while it is ticking, so noclip tracks it here
@@ -178,15 +179,17 @@ const myRole = () => !play || !me || (phase !== 'hiding' && phase !== 'seeking')
 // viewmodel.js; nothing in hand while that cannot be loaded
 async function createView() {
   try {
-    return await (await import('./viewmodel.js')).createViewModel(THREE, GLTFLoader);
+    // the first-person item sounds (draw, inject, inspect) come from the animation events
+    return await (await import('./viewmodel.js')).createViewModel(THREE, GLTFLoader, { sound: name => sound.play(name) });
   } catch (e) { console.warn('viewmodel', e.message); return null; }
 }
 
-const viewId = () => item !== 'knife' ? item : myRole() === 'hider' ? 'knife_t' : 'knife_ct';
+const viewTeam = () => myRole() === 'hider' ? 't' : 'ct';      // hiders are T (Phoenix), seekers CT (GIGN)
+const viewId = () => `${item}:${viewTeam()}`;
 function syncView() {
   if (!view || viewId() === shown) return;
   shown = viewId();
-  view.equip(shown);
+  view.equip(item, viewTeam());
 }
 
 function equip(id) {
@@ -194,11 +197,13 @@ function equip(id) {
   lastItem = item;
   item = id;
   held = null;
-  kit.ready = Math.max(kit.ready, now() + itemById(id).draw);
-  sound.play(id === 'knife' ? 'draw' : id === 'taser' ? 'zeusdraw' : 'mine', null, 0.6);
+  drawItem(kit, id, now());
 }
 
-const itemSound = (id, alt) => ({ knife: alt ? 'stab' : 'slash', taser: 'zeus', healthshot: 'shotprepare', bumpmine: 'mine' })[id];
+// what others hear when someone uses an item (sound script entries; the local player's draw and inject sounds
+// come from the view model's animation events). The knife's world and player hits have their own sounds
+const itemSound = id => ({ knife: 'Weapon_Knife.Slash', taser: 'Weapon_Taser.Single', healthshot: 'Healthshot.Prepare',
+  bumpmine: 'Survival.BumpMineThrow' })[id];
 
 function attack(alt) {
   if (!armedMap() || !player || blind || frozen || (alt && item !== 'knife')) return;
@@ -206,14 +211,17 @@ function attack(alt) {
   if (role === 'out' || !allowed(item, role) || !spend(kit, item, t, kind)) return;
   const { eye, ahead } = eyeRay();
   if (play) {
-    net?.send(stateMessage(player, epoch));   // the server judges from where we are now
+    net?.send(ownState());   // the server judges from where we are now
     net?.send({ t: 'act', item, alt, yaw: player.yaw, pitch: player.pitch });
   }
-  view?.play(item === 'knife' ? kind : item === 'taser' ? 'fire' : 'use');
-  sound.play(itemSound(item, alt));
+  // CS:GO plays the knife's hit sequences when its trace hits anything in reach, the miss ones otherwise
+  const knifeHit = item === 'knife' && !clearLine(player.world, eye, eye.map((v, i) => v + ahead[i] * (KNIFE[kind].reach + 24)));
+  view?.play(item === 'knife' ? kind : item === 'taser' ? 'fire' : 'use', { hit: knifeHit });
+  // CKnife: a miss swishes (Slash), a wall rings (HitWall); a player hit is the server's 'hit' event
+  if (item === 'knife') sound.play(knifeHit ? 'Weapon_Knife.HitWall' : 'Weapon_Knife.Slash');
+  else if (item !== 'healthshot') sound.play(itemSound(item));
+  if (knifeHit) knifeHitTiming(kit);
   if (item === 'knife') {
-    const reach = KNIFE[kind].reach + 24;
-    if (!clearLine(player.world, eye, eye.map((v, i) => v + ahead[i] * reach))) sound.play('knifewall', null, 0.6);
     // a swing breaks the breakable walls in reach
     const doors = player.world.doors, i = doors ? aimedDoor(doors, eye, ahead) : -1;
     if (i >= 0 && doors[i].breakable) {
@@ -221,7 +229,6 @@ function attack(alt) {
       else setDoor(i, true);
     }
   } else if (item === 'healthshot') {
-    thudAt = t + SHOT.delay / 2;
     if (!play) healAt = t + SHOT.delay;
   } else if (item === 'bumpmine' && !play) {
     const flight = throwMine(player.world, eye, ahead);
@@ -274,9 +281,14 @@ function stepOnMines() {
   const t = now(), a = player.prevPos, b = player.currPos;
   for (const [id, mine] of mines) {
     if (t < mine.armed || !touchesMine(mine.pos, [a.x, a.y, a.z], [b.x, b.y, b.z])) continue;
-    launch(player.velocity, player.yaw);
-    sound.play('boost');
+    // sv_bumpmine_detonate_delay: it clicks, then throws whoever is on it a moment later
+    sound.play('Survival.BumpMinePreDetonate', { pos: mine.pos });
+    const pos = mine.pos;
     removeMine(id);
+    setTimeout(() => {
+      launch(player.velocity, player.yaw);
+      sound.play('Survival.BumpMineDetonate', { pos });
+    }, MINE.detonate * 1000);
     return;
   }
 }
@@ -289,6 +301,19 @@ function resetKit() {
   shown = '';
 }
 
+// after each movement tick: a hard landing hurts (CS:GO fall damage). In a match the server applies it
+let landings = 0;
+function landed() {
+  if ((player.landCount ?? 0) === landings) return;
+  landings = player.landCount;
+  const hurt = fallDamage(player.landSpeed ?? 0);
+  if (!(hurt > 0) || noclip) return;
+  if (play) return void net?.send({ t: 'fall', speed: player.landSpeed });
+  kit.health = Math.max(1, Math.round(kit.health - hurt));   // as on the server: a fall never kills
+  sound.play('Player.FallDamage');
+  board.hurt?.();
+}
+
 // once a frame, before moving
 function csFrame() {
   const t = now();
@@ -298,10 +323,9 @@ function csFrame() {
       healAt = null;
       kit.health = Math.min(MAX_HEALTH, kit.health + SHOT.heal);
       boostUntil = t + SHOT.boost;
-      sound.play('shotsuccess');
+      sound.play('Healthshot.Success');
     }
   }
-  if (thudAt !== null && t >= thudAt) { thudAt = null; sound.play('shotthud'); }
   // used up, or not for this role: back to the knife
   if (item !== 'knife' && ((kit.stock[item] === 0 && t >= kit.ready) || !allowed(item, myRole()))) equip('knife');
   if (held !== null && item === 'knife' && locked()) attack(held);   // the knife repeats while held
@@ -311,7 +335,7 @@ function csFrame() {
   board.status({ health: kit.health, boost: t < boostUntil });
   const role = myRole(), filled = play ? serverFill : fill(kit, t);
   board.slots(ITEMS.map(i => ({ id: i.id, name: i.name, count: i.max ? kit.stock[i.id] : undefined,
-    fill: filled?.[i.id], locked: !allowed(i.id, role) })), item);
+    fill: filled?.[i.id], locked: !allowed(i.id, role) })), item, viewTeam() === 't' ? 'hider' : 'seeker');
 }
 
 addEventListener('keydown', e => {
@@ -380,7 +404,6 @@ function startCsGame() {
   camera.updateProjectionMatrix();
   applyInput();
   buildFloors();
-  sound.loop('rain', 0.16);
   createView().then(v => { view = v; shown = ''; });
 }
 
@@ -466,11 +489,12 @@ async function openMap(name) {
     }).catch(() => console.warn('sky image missing:', picture));
     scene.add(root);
     applyLighting();
-    cs = isCsGame([data]);
-    player = new PlayerController(withDoors(new HullWorld(data), [data]), movementSettings(cs), vec3());
-    if (cs) startCsGame();
+    cs = true;   // the only game: CS:GO on a converted Source map
+    player = new PlayerController(withDoors(new HullWorld(data), [data]), movementSettings(), vec3());
+    startCsGame();
     player.bindInput(canvas);
     mapName = name;
+    bodies?.loadLight(name);
     const first = spawns[0];
     if (first) place(first.pos, first.yaw);
     else {   // no spawn: the middle of the map, flying
@@ -512,8 +536,10 @@ const LOOKS = {
   seeker: figureParts(0xc02a1e, 0x6e160f, 0xffd040),
 };
 let bodies = null;   // players.js: animated models; the figures above stand in until (unless) it loads
-import('./players.js').then(m => m.createPlayers(THREE, GLTFLoader)).then(b => bodies = b)
-  .catch(e => console.warn('players', e.message));
+import('./players.js').then(m => m.createPlayers(THREE, GLTFLoader)).then(b => {
+  bodies = b;
+  if (mapName) bodies.loadLight(mapName);   // the map's light for the models (light_<map>.json), if exported
+}).catch(e => console.warn('players', e.message));
 
 // no name tags: a seeker must not get help finding hiders
 function updateFigures(now, dt) {
@@ -540,22 +566,18 @@ function updateFigures(now, dt) {
       if (body) figure.add(body.object3D);
       else figure.add(...(LOOKS[p.role] ?? LOOKS.hider).map(l => new THREE.Mesh(l.geometry, l.material)));
     }
-    const last = figure.userData.o ?? p.o, body = figure.userData.body;
+    const body = figure.userData.body;
     figure.userData.o = p.o;
     figure.position.fromArray(p.o).multiplyScalar(UNIT);
     figure.rotation.y = THREE.MathUtils.degToRad(p.yaw);
     figure.scale.y = body ? 1 : 1 - p.duck / 2;
-    if (body && dt > 0) {
-      const speed = Math.hypot(p.o[0] - last[0], p.o[2] - last[2]) / dt;   // a jump this far is a teleport
-      body.update(dt, { speed: speed < 1000 ? speed : 0, duck: p.duck, onGround: Math.abs(p.o[1] - last[1]) < 100 * dt });
-    }
+    if (body && dt > 0) body.update(dt, p);   // velocity, feet and the CS:GO layers come from p over time
   }
 }
 
+// a line of news: CS:GO's hint text panel
 function flash(text) {
-  $('flash').textContent = text;
-  clearTimeout(flashTimer);
-  flashTimer = setTimeout(() => $('flash').textContent = '', 4000);
+  board.hint(text, 4);
 }
 
 addEventListener('keydown', () => sound.unlock());
@@ -572,13 +594,9 @@ function hear(players) {
     heard.set(p.id, p.o);
     if (p.id === myId || p.out || !last) continue;
     const speed = Math.hypot(p.o[0] - last[0], p.o[2] - last[2]) * 20;
-    // someone went through a teleport: heard at both ends
-    if (cs && phase === 'seeking' && Math.hypot(...p.o.map((v, i) => v - last[i])) > 192) {
-      sound.play('teleport', last);
-      sound.play('teleport', p.o);
-    }
-    if (speed < 600) sound.player(p.id, p.o, Math.abs(p.o[1] - last[1]) < 3, speed, p.duck || speed < 140,
-      cs ? () => surfaceAt(p.o) : undefined);
+    // seekers are CT, hiders T: each team has its own footsteps (CT_ / T_ sound entries)
+    if (speed < 600) sound.player(p.id, p.o, p.g ?? Math.abs(p.o[1] - last[1]) < 3, speed, !!p.duck,
+      () => surfaceAt(p.o), { team: p.role === 'hider' ? 't' : 'ct', ducked: !!p.duck });
   }
 }
 
@@ -586,18 +604,27 @@ function hear(players) {
 function onCsEvent(m) {
   const nameOf = id => playerNames.get(id) ?? 'someone';
   if (m.type === 'act') {
-    if (m.id !== myId) sound.play(itemSound(m.item, m.alt), m.pos);
+    if (m.id !== myId) sound.play(itemSound(m.item), { pos: m.pos, entity: m.id });
+    byId.get(m.id)?.userData.body?.event('fire', { alt: m.alt });
   } else if (m.type === 'hit') {
     if (m.hider === myId) board.hurt();
-    sound.play(m.item === 'taser' ? 'zeushit' : 'knifehit', m.hider === myId ? null : heard.get(m.hider) ?? null);
-  } else if (m.type === 'heal') sound.play('shotsuccess', m.id === myId ? null : m.pos);
+    byId.get(m.hider)?.userData.body?.event('hurt');
+    const at = m.hider === myId ? {} : { pos: heard.get(m.hider), entity: m.seeker };
+    sound.play(m.item === 'taser' ? 'Weapon_Taser.Hit' : m.alt ? 'Weapon_Knife.Stab' : 'Weapon_Knife.Hit', at);
+    if (m.seeker === myId && m.item === 'knife') knifeHitTiming(kit);
+  } else if (m.type === 'heal') sound.play('Healthshot.Success', m.id === myId ? {} : { pos: m.pos, entity: m.id });
+  else if (m.type === 'fall') {
+    if (m.id === myId) board.hurt();
+    sound.play('Player.FallDamage', m.id === myId ? {} : { pos: heard.get(m.id), entity: m.id });
+  } else if (m.type === 'trip') sound.play('Survival.BumpMinePreDetonate', { pos: m.pos });
   else if (m.type === 'mine') addMine(m.mine.id, m.mine.pos, m.mine.path, m.mine.time);
   else if (m.type === 'boom') {
     removeMine(m.mine);
-    if (m.pos && m.who !== myId) sound.play('boost', m.pos);
+    if (m.pos && m.who !== myId) sound.play('Survival.BumpMineDetonate', { pos: m.pos });
   } else if (m.type === 'clear') clearMines();
   else if (m.type === 'tag') {
-    board.kill(nameOf(m.seeker), m.item ?? 'knife', nameOf(m.hider), m.seeker === myId || m.hider === myId);
+    board.kill(nameOf(m.seeker), m.item ?? 'knife', nameOf(m.hider),
+      { killer: m.seeker === myId, died: m.hider === myId, attackerSide: 'seeker', victimSide: 'hider' });
     if (m.hider === myId) flash('you were tagged: now you seek');
     sound.event('tag');
   } else return false;
@@ -616,7 +643,7 @@ function onMessage(m) {
   } else if (m.t === 'launch') {
     if (!player || frozen) return;
     launch(player.velocity, player.yaw);
-    sound.play('boost');
+    sound.play('Survival.BumpMineDetonate');
   } else if (m.t === 'snap') {
     others.push(m.players, performance.now());
     for (const p of m.players) playerNames.set(p.id, p.name);
@@ -632,7 +659,9 @@ function onMessage(m) {
     hear(m.players);
   } else if (m.t === 'event') {
     if (cs && onCsEvent(m)) return;
-    const text = eventText(m, myId, id => playerNames.get(id) ?? 'someone');
+    // the round's end shows CS:GO's win panel; other news goes to the hint text
+    if (m.type === 'over') board.win(m.winner);
+    const text = m.type === 'over' ? '' : eventText(m, myId, id => playerNames.get(id) ?? 'someone');
     if (text) board.feed(text);
     if (m.type === 'tag') sound.event('tag');
     else if (m.type === 'over') sound.event('end');
@@ -646,7 +675,7 @@ function onClose() {
   phase = 'lobby';
   others.clear();
   clearMines();
-  $('hud').textContent = 'disconnected, reload to rejoin';
+  board.alert('disconnected, reload to rejoin', Infinity);
 }
 
 // one frame of networking, before moving: apply a pending spawn, report where we are
@@ -660,9 +689,16 @@ function netFrame(dt) {
   sendIn -= dt;
   if (myId !== null && sendIn <= 0) {
     sendIn = Math.max(0, sendIn + SEND);
-    net.send(stateMessage(player, epoch));
+    net.send(ownState());
   }
 }
+
+// what I report: where I am, and for my third-person model the held item, duck amount and ground contact
+// (l: on a ladder, the yaw that faces it)
+const ownState = () => ({
+  ...stateMessage(player, epoch), item, da: player.duckFrac, g: !!player.onGround,
+  l: player.onLadder ? Math.atan2(player.onLadder.facing.x, player.onLadder.facing.z) * 180 / Math.PI : null,
+});
 
 async function startPlay(name) {
   play = true;
@@ -719,7 +755,8 @@ renderer.setAnimationLoop(() => {
       while (acc >= TICK) {
         if (play) player.input.reset = false;   // R: the library would respawn
         player.tick(TICK);
-        if (cs && !play && mines.size) stepOnMines();
+        landed();
+        if (!play && mines.size) stepOnMines();
         acc -= TICK;
       }
       const a = acc / TICK, p = player.prevPos, c = player.currPos;
@@ -731,10 +768,11 @@ renderer.setAnimationLoop(() => {
     {
       const o = player.origin, speed = player.horizontalSpeed;
       sound.listener([o.x, o.y + player.eyeHeight, o.z], player.yaw);
-      if (!frozen) sound.player(myId ?? 0, [o.x, o.y, o.z], player.onGround, speed, player.ducked || !!player.input.walk,
-        cs && !noclip ? () => surfaceAt([o.x, o.y, o.z]) : undefined);
+      if (!frozen && !noclip) sound.player(myId ?? 0, [o.x, o.y, o.z], player.onGround, speed,
+        player.ducked || !!player.input.walk, () => surfaceAt([o.x, o.y, o.z]),
+        { team: viewTeam(), local: true, ducked: player.ducked, ladder: !!player.onLadder });
     }
-    $('speed').textContent = noclip ? 'noclip' : cs ? '' : `${Math.round(player.horizontalSpeed)} u/s`;
+    $('speed').textContent = noclip ? 'noclip' : '';
   }
   // the CS game has its own crosshair and HUD; the menu only shows while the mouse is free
   board.game(armedMap() && !!player && !loading);
@@ -749,7 +787,7 @@ renderer.setAnimationLoop(() => {
   const step = Math.min(viewClock.getDelta(), 0.1);
   if (player && !loading && armedMap() && !me?.out) {
     syncView();
-    view?.render(renderer, camera.aspect, step, player.horizontalSpeed, player.onGround);
+    view?.render(renderer, camera.aspect, step, player.horizontalSpeed, player.onGround, { pitch: player.pitch, yaw: player.yaw });
   }
 });
 

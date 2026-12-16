@@ -5,6 +5,7 @@ p-csgohudteamcounter {
   transition-timing-function: linear;
   transition-duration: 0.1s;
   background-color: #ffffff00;
+  --bggrad: none;
 }
 p-csgohudteamcounter p-label {
   font-family: "Stratum2 Bold Monodigit", "Noto Sans";
@@ -25,50 +26,50 @@ p-csgohudteamcounter p-label {
 .TeamCounter__Align--Bottom {
   --va: end;
 }
-.TeamCounter__Align--Top #TeamCounterBG, .TeamCounter__Align--Top #ArsenalProgress {
+.TeamCounter__Align--Top #teamcounterbg, .TeamCounter__Align--Top #arsenalprogress {
   --disp: flex;
   flex-direction: column;
   --flow: column;
-  margin-top: 2px;
+  --mt: 2px;
 }
-.TeamCounter__Align--Bottom #TeamCounterBG, .TeamCounter__Align--Bottom #ArsenalProgress {
+.TeamCounter__Align--Bottom #teamcounterbg, .TeamCounter__Align--Bottom #arsenalprogress {
   --disp: flex;
   flex-direction: column-reverse;
   --flow: column-reverse;
-  margin-bottom: 2px;
+  --mb: 2px;
 }
-.TeamCounter__Align--Top #TeamLargeCT, .TeamCounter__Align--Top #TeamLargeT, .TeamCounter__Align--Top #ScoreAndTime, .TeamCounter__Align--Top #AliveBackgroundCT, .TeamCounter__Align--Top #AliveBackgroundT {
+.TeamCounter__Align--Top #teamlargect, .TeamCounter__Align--Top #teamlarget, .TeamCounter__Align--Top #scoreandtime, .TeamCounter__Align--Top #alivebackgroundct, .TeamCounter__Align--Top #alivebackgroundt {
   --va: start;
 }
-#TeamLargeCT, #TeamSmallContainerCT {
+#teamlargect, #teamsmallcontainerct {
   --ha: end;
 }
-#TeamLargeT, #TeamSmallContainerT {
+#teamlarget, #teamsmallcontainert {
   --ha: start;
 }
-#TeamSmallContainerCT, #TeamSmallContainerT {
+#teamsmallcontainerct, #teamsmallcontainert {
   width: 400px;
 }
-.TeamCounter__Align--Top #TeamSmallContainerCT, .TeamCounter__Align--Top #TeamSmallContainerT {
+.TeamCounter__Align--Top #teamsmallcontainerct, .TeamCounter__Align--Top #teamsmallcontainert {
   --disp: flex;
   flex-direction: column;
   --flow: column;
   --va: start;
 }
-.TeamCounter__Align--Top #TeamSmallCT__Row2, .TeamCounter__Align--Top #TeamSmallT__Row2 {
-  margin-top: 1px;
+.TeamCounter__Align--Top #teamsmallct__row2, .TeamCounter__Align--Top #teamsmallt__row2 {
+  --mt: 1px;
 }
-.TeamCounter__Align--Bottom #TeamLargeCT, .TeamCounter__Align--Bottom #TeamLargeT, .TeamCounter__Align--Bottom #ScoreAndTime, .TeamCounter__Align--Bottom #AliveBackgroundCT, .TeamCounter__Align--Bottom #AliveBackgroundT {
+.TeamCounter__Align--Bottom #teamlargect, .TeamCounter__Align--Bottom #teamlarget, .TeamCounter__Align--Bottom #scoreandtime, .TeamCounter__Align--Bottom #alivebackgroundct, .TeamCounter__Align--Bottom #alivebackgroundt {
   --va: end;
 }
-.TeamCounter__Align--Bottom #TeamSmallContainerCT, .TeamCounter__Align--Bottom #TeamSmallContainerT {
+.TeamCounter__Align--Bottom #teamsmallcontainerct, .TeamCounter__Align--Bottom #teamsmallcontainert {
   --disp: flex;
   flex-direction: column-reverse;
   --flow: column-reverse;
   --va: end;
 }
-.TeamCounter__Align--Bottom #TeamSmallCT__Row2, .TeamCounter__Align--Bottom #TeamSmallT__Row2 {
-  margin-bottom: 2px;
+.TeamCounter__Align--Bottom #teamsmallct__row2, .TeamCounter__Align--Bottom #teamsmallt__row2 {
+  --mb: 2px;
 }
 .team__large_container--left {
   --ha: end;
@@ -88,17 +89,17 @@ p-csgohudteamcounter p-label {
 .TeamCounter__Align--Top .team__large_container--left, .TeamCounter__Align--Top .team__large_container--right {
   --va: start;
 }
-#TeamCounterBG {
+#teamcounterbg {
   width: 1920px;
   height: 256px;
   --ha: center;
   opacity: 1.0;
 }
-#Visible {
+#visible {
   --vis: initial;
   --disp: grid;
 }
-#Invisible {
+#invisible {
   --vis: none;
 }
 .preserveSize.AvatarL__Skull {
@@ -112,29 +113,36 @@ p-csgohudteamcounter p-label {
   flex-direction: column;
   --flow: column;
 }
-#AvatarL__ImageBG.AvatarImageT__Color.AvatarL__Default--T.Avatar__PlayerBorder--T {
+#avatarl__imagebg.AvatarImageT__Color.AvatarL__Default--T.Avatar__PlayerBorder--T {
   --vis: initial;
 }
-#Avatar__Image.Avatar__CommonMargin.AvatarL__Internal {
+#avatar__image.Avatar__CommonMargin.AvatarL__Internal {
   --vis: initial;
 }
 .Avatar__CommonMargin {
-  margin: 1px;
+  --mt: 1px;
+  --mr: 1px;
+  --mb: 1px;
+  --ml: 1px;
 }
 .Avatar__HealthMargin {
-  margin-bottom: 0px;
+  --mb: 0px;
 }
 .AvatarImageCT__Color {
   background-color: #7289A3;
+  --bggrad: none;
 }
 .AvatarImageCT__InternalColor {
   background-color: #7C858F;
+  --bggrad: none;
 }
 .AvatarImageT__Color {
   background-color: #916D41;
+  --bggrad: none;
 }
 .AvatarImageT__InternalColor {
   background-color: #756337;
+  --bggrad: none;
 }
 .Avatar__PlayerOutline--None {
   border: 0px solid #00000000;
@@ -152,10 +160,16 @@ p-csgohudteamcounter p-label {
   border: 2.5px solid #FFD46D;
 }
 .Avatar__PlayerOutline--White .Avatar__CommonMargin, .Avatar__PlayerOutline--Spectate .Avatar__CommonMargin, .Avatar__PlayerOutline--CT .Avatar__CommonMargin, .Avatar__PlayerOutline--T .Avatar__CommonMargin {
-  margin: 0px;
+  --mt: 0px;
+  --mr: 0px;
+  --mb: 0px;
+  --ml: 0px;
 }
 .Avatar__PlayerOutline--White .Avatar__HealthMargin, .Avatar__PlayerOutline--Spectate .Avatar__HealthMargin, .Avatar__PlayerOutline--CT .Avatar__HealthMargin, .Avatar__PlayerOutline--T .Avatar__HealthMargin {
-  margin: 0px;
+  --mt: 0px;
+  --mr: 0px;
+  --mb: 0px;
+  --ml: 0px;
 }
 .Avatar__PlayerBorder--CT {
   border: 2.5px solid #B5D4EE;
@@ -210,15 +224,17 @@ p-csgohudteamcounter p-label {
   animation-timing-function: linear;
   animation-iteration-count: infinite;
 }
-#ArsenalProgress {
+#arsenalprogress {
   --ha: center;
   height: auto;
 }
 .Avatar__HealthBar--Red {
   background-color: #EA5151;
+  --bggrad: none;
 }
 .Avatar__HealthBar--Normal {
   background-color: #cacaca;
+  --bggrad: none;
 }
 .Avatar__BG--Hidden.AvatarS__Default--CT, .Avatar__BG--Hidden.AvatarS__Default--T, .Avatar__BG--Hidden.AvatarL__Default--CT, .Avatar__BG--Hidden.AvatarL__Default--T {
   background-image: none;
@@ -229,11 +245,11 @@ p-csgohudteamcounter p-label {
 .AvatarL {
   width: 60px;
   height: 60px;
-  margin-left: 1px;
-  margin-right: 1px;
+  --ml: 1px;
+  --mr: 1px;
   overflow: visible;
 }
-#AvatarL__ImageBG {
+#avatarl__imagebg {
   width: 100%;
   height: 62px;
 }
@@ -244,6 +260,7 @@ p-csgohudteamcounter p-label {
   --ha: center;
   --va: start;
   background-color: #7f7f7f;
+  --bggrad: none;
 }
 .AvatarL__HealthBar {
   --va: end;
@@ -275,7 +292,10 @@ p-csgohudteamcounter p-label {
   --x: 7px;
   --y: 6px;
   text-shadow: 0px 1px 0px #00000026;
-  margin: 2px 0px 8px 2px;
+  --mt: 2px;
+  --mr: 0px;
+  --mb: 8px;
+  --ml: 2px;
 }
 .AvatarL__PlayerColor {
   --y: -4px;
@@ -293,8 +313,8 @@ p-csgohudteamcounter p-label {
   --wash: rgba(221, 221, 221, 1);
   --washtext: rgba(221, 221, 221, 1);
   padding-left: 0px;
-  margin-left: 0px;
-  margin-bottom: 2px;
+  --ml: 0px;
+  --mb: 2px;
 }
 .avatar-s-speaking {
   width: 20px;
@@ -316,16 +336,16 @@ p-csgohudteamcounter p-label {
   opacity: .8;
 }
 .AvatarL__Sound--2 {
-  margin-top: 3px;
-  margin-right: 2px;
+  --mt: 3px;
+  --mr: 2px;
 }
 .AvatarL__Sound--1 {
-  margin-top: 6px;
-  margin-right: 2px;
+  --mt: 6px;
+  --mr: 2px;
 }
 .AvatarL__SoundShadow--2 {
-  margin-top: 3px;
-  margin-right: 2px;
+  --mt: 3px;
+  --mr: 2px;
   --blur: 2px;
   transform: translate3d( 2px, 2px, 0px );
   --wash: rgba(0, 0, 0, 1);
@@ -333,8 +353,8 @@ p-csgohudteamcounter p-label {
   --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur));
 }
 .AvatarL__SoundShadow--1 {
-  margin-top: 6px;
-  margin-right: 2px;
+  --mt: 6px;
+  --mr: 2px;
   --blur: 2px;
   transform: translate3d( 2px, 2px, 0px );
   --wash: rgba(0, 0, 0, 1);
@@ -371,6 +391,7 @@ p-csgohudteamcounter p-label {
   height: 24px;
   --ha: center;
   background-color: #0000006f;
+  --bggrad: none;
   border-radius: 0px;
 }
 .AvatarL__GGText {
@@ -387,7 +408,7 @@ p-csgohudteamcounter p-label {
 }
 .AvatarL__GGIconBG {
   width: 60px;
-  margin-top: 4px;
+  --mt: 4px;
   padding: 2px;
 }
 .AvatarL__GGIcon {
@@ -400,10 +421,10 @@ p-csgohudteamcounter p-label {
 .AvatarS {
   width: 27px;
   height: 27px;
-  margin-left: 1px;
-  margin-right: 1px;
+  --ml: 1px;
+  --mr: 1px;
 }
-#AvatarS__ImageBG {
+#avatars__imagebg {
   width: 100%;
   height: 100%;
 }
@@ -413,12 +434,14 @@ p-csgohudteamcounter p-label {
   --ha: center;
   --va: start;
   background-color: #7f7f7f;
+  --bggrad: none;
 }
 .AvatarS__PlayerImage {
   --va: center;
   width: 100%;
   height: 100%;
   background-color: black;
+  --bggrad: none;
 }
 .AvatarS__PlayerImage .AvatarImage {
   width: 100%;
@@ -503,8 +526,8 @@ p-csgohudteamcounter p-label {
   --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur));
 }
 .AvatarS__SoundShadow--2 {
-  margin-top: 3px;
-  margin-right: 2px;
+  --mt: 3px;
+  --mr: 2px;
   --blur: 2px;
   transform: translate3d( 2px, 2px, 0px );
   --wash: rgba(0, 0, 0, 1);
@@ -512,8 +535,8 @@ p-csgohudteamcounter p-label {
   --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur));
 }
 .AvatarS__SoundShadow--1 {
-  margin-top: 6px;
-  margin-right: 2px;
+  --mt: 6px;
+  --mr: 2px;
   --blur: 2px;
   transform: translate3d( 2px, 2px, 0px );
   --wash: rgba(0, 0, 0, 1);
@@ -527,7 +550,7 @@ p-csgohudteamcounter p-label {
   --washtext: rgba(0, 0, 0, 1);
   --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur));
 }
-#TeamCounter {
+#teamcounter {
   --disp: flex;
   flex-direction: row;
   --flow: row;
@@ -548,8 +571,8 @@ p-csgohudteamcounter p-label {
   --flow: row;
   width: auto;
   height: auto;
-  margin-left: 1px;
-  margin-right: 1px;
+  --ml: 1px;
+  --mr: 1px;
 }
 .Team__SmallCT {
   --disp: flex;
@@ -559,7 +582,7 @@ p-csgohudteamcounter p-label {
   --ha: end;
   width: auto;
   height: auto;
-  margin-right: 1px;
+  --mr: 1px;
 }
 .Team__SmallT {
   --disp: flex;
@@ -568,12 +591,12 @@ p-csgohudteamcounter p-label {
   flex-wrap: wrap;
   width: auto;
   height: auto;
-  margin-left: 1px;
+  --ml: 1px;
 }
 .TeamCounter__AliveCT {
   width: 51px;
   height: 55px;
-  margin-right: 3px;
+  --mr: 3px;
   --disp: flex;
   flex-direction: column;
   --flow: column;
@@ -585,7 +608,7 @@ p-csgohudteamcounter p-label {
 .TeamCounter__AliveT {
   width: 51px;
   height: 55px;
-  margin-left: 3px;
+  --ml: 3px;
   --disp: flex;
   flex-direction: column;
   --flow: column;
@@ -597,8 +620,8 @@ p-csgohudteamcounter p-label {
 .TeamCounter__AliveCount {
   --ha: center;
   text-align: center;
-  margin-top: 0px;
-  margin-bottom: -8px;
+  --mt: 0px;
+  --mb: -8px;
   font-weight: 700;
   font-size: 40px;
   text-shadow: 0px 0px 2px #000000;
@@ -609,21 +632,21 @@ p-csgohudteamcounter p-label {
   text-align: center;
   font-size: 12px;
   text-shadow: 1px 1px 1px #000000;
-  margin-bottom: 4px;
+  --mb: 4px;
   color: white;
 }
 .TeamCounter__AliveSkull {
   --ha: center;
   --va: center;
-  margin-top: 10px;
+  --mt: 10px;
 }
-#ScoreAndTimeAndBomb {
+#scoreandtimeandbomb {
   --disp: grid;
   --ha: center;
   width: 84px;
   height: auto;
 }
-#ScoreAndTime {
+#scoreandtime {
   --disp: flex;
   flex-direction: column;
   --flow: column;
@@ -631,19 +654,20 @@ p-csgohudteamcounter p-label {
   width: 100%;
   height: auto;
 }
-#GameTime {
+#gametime {
   width: 100%;
   height: 27px;
 }
-#Timer {
+#timer {
   width: 100%;
   height: 100%;
   --disp: grid;
   background-color: #00000099;
+  --bggrad: none;
 }
 .teamcounter_timer {
-  margin-left: 2px;
-  margin-bottom: 4px;
+  --ml: 2px;
+  --mb: 4px;
   --ha: center;
   --va: center;
   text-align: center;
@@ -654,16 +678,16 @@ p-csgohudteamcounter p-label {
   mix-blend-mode: screen;
 }
 .teamcounter_timer.teamcounter_red_timer {
-  margin-left: 0px;
+  --ml: 0px;
   color: red;
 }
-.TeamCounter__Align--Top #BombStatus {
+.TeamCounter__Align--Top #bombstatus {
   --y: -16px;
   width: 100%;
   height: 84px;
   --ha: center;
 }
-.TeamCounter__Align--Bottom #BombStatus {
+.TeamCounter__Align--Bottom #bombstatus {
   --y: -9px;
   width: 100%;
   height: 84px;
@@ -736,8 +760,8 @@ p-csgohudteamcounter p-label {
   animation-timing-function: linear;
   animation-iteration-count: infinite;
 }
-#GameScore {
-  margin-top: 1px;
+#gamescore {
+  --mt: 1px;
   width: 100%;
   height: 27px;
   --disp: flex;
@@ -746,22 +770,24 @@ p-csgohudteamcounter p-label {
 }
 .GameScore__BGL {
   width: 42px;
-  margin-right: 1px;
+  --mr: 1px;
   background-color: #00000099;
+  --bggrad: none;
   height: 27px;
 }
 .GameScore__BGR {
   width: 42px;
   background-color: #00000099;
+  --bggrad: none;
   height: 27px;
 }
 .TeamScoreL {
-  margin-top: -1px;
+  --mt: -1px;
   color: #B5D4EE;
   mix-blend-mode: plus-lighter;
 }
 .TeamScoreR {
-  margin-top: -1px;
+  --mt: -1px;
   color: #EAD18A;
   mix-blend-mode: plus-lighter;
 }
@@ -776,7 +802,8 @@ p-csgohudteamcounter p-label {
 .hrTop {
   width: 100%;
   height: 1px;
-  background-image: linear-gradient(270deg, #ffffff00 0%, #ffffff00 20%, #ffffff45 50%, #ffffff00 80%, #ffffff00 100%);
+  background-color: transparent;
+  --bggrad: linear-gradient(270deg, #ffffff00 0%, #ffffff00 20%, #ffffff45 50%, #ffffff00 80%, #ffffff00 100%);
   --va: start;
 }
 .JoinPanel--Animate-FadeIn {
@@ -813,37 +840,37 @@ p-csgohudteamcounter p-label {
 .Language_vietnamese p-csgohudteamcounter .JoinPanel p-label {
   font-family: Arial, "Noto Sans";
 }
-#JoinTextCT {
+#jointextct {
   font-size: 18px;
   font-weight: 700;
   --ha: center;
   --va: start;
   letter-spacing: 0.5px;
   color: #B5D4EE;
-  margin-top: 2px;
+  --mt: 2px;
   text-shadow: 1px 1px 0px #000000cc;
 }
-#JoinTextT {
+#jointextt {
   font-size: 18px;
   font-weight: 700;
   --ha: center;
   --va: start;
   letter-spacing: 0.5px;
   color: #EAD18A;
-  margin-top: 2px;
+  --mt: 2px;
   text-shadow: 1px 1px 0px #000000cc;
 }
-#JoinTextBot {
+#jointextbot {
   font-size: 18px;
   font-weight: 700;
   --ha: center;
   --va: start;
   letter-spacing: 0.5px;
   color: white;
-  margin-top: 2px;
+  --mt: 2px;
   text-shadow: 1px 1px 0px #000000cc;
 }
-.GameModeGunGameProgressive #TeamCounter {
+.GameModeGunGameProgressive #teamcounter {
   --disp: flex;
   flex-direction: column;
   --flow: column;

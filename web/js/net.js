@@ -37,6 +37,11 @@ export function createInterpolator({ delay = DELAY, snapDist = SNAP_DIST } = {})
         yaw: mixYaw(a.yaw, b.yaw, t),
         pitch: mix(a.pitch, b.pitch, t),
         duck: mix(+!!a.duck, +!!b.duck, t),
+        // for the third-person model (players.js): held item, duck amount 0..1, on the ground
+        item: latest.item,
+        da: typeof a.da === 'number' ? mix(a.da, typeof b.da === 'number' ? b.da : a.da, t) : undefined,
+        g: t < 0.5 ? a.g : b.g,
+        l: (t < 0.5 ? a.l : b.l) ?? null,                   // on a ladder: the yaw that faces it
       };
     });
   }

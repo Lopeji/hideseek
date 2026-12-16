@@ -87,7 +87,8 @@ export function createPanorama({ document, fetchText, base = 'ui/', loadImage = 
     let sheet = sheets.get(path);
     if (!sheet) {
       const text = await fetchText(`${base}css/${path}`).catch(() => '');
-      const [rules, frames = ''] = text.split('/*@keyframes*/');
+      const [withNotes, frames = ''] = text.split('/*@keyframes*/');
+      const rules = withNotes.replace(/\/\*[\s\S]*?\*\//g, '');
       sheet = { rules, frames, scopes: new Set(), style: null, global: GLOBAL_SHEETS.has(path) };
       sheets.set(path, sheet);
     }
@@ -97,8 +98,11 @@ export function createPanorama({ document, fetchText, base = 'ui/', loadImage = 
     }
     if (sheet.scopes.has(scope)) return;
     sheet.scopes.add(scope);
-    const scopes = [...sheet.scopes].map(s => `.l-${s}`).join(', ');
-    const text = `@scope (${scopes}) {\n${sheet.rules}\n}\n${sheet.frames}`;
+    // each selector also has to sit in (or be) a panel of one of those layouts; :where adds no specificity
+    // (CSS @scope would not let a rule match the layout's own top panel)
+    const within = `:where(${[...sheet.scopes].map(s => `.l-${s}, .l-${s} *`).join(', ')})`;
+    const text = sheet.rules.replace(/(^|\})\s*([^{}]+?)\s*\{/g, (_, end, sel) => `${end}\n:is(${sel})${within} {`)
+      + '\n' + sheet.frames;
     if (sheet.style) sheet.style.textContent = text;
     else sheet.style = addStyle(path, text);
   }
@@ -159,7 +163,7 @@ export function createPanorama({ document, fetchText, base = 'ui/', loadImage = 
     const el = into ?? create(node.tag);
     el._layout = el._layout ?? owner;
     const a = node.attrs;
-    if (a.id && !el.id) el.id = a.id;
+    if (a.id && !el.id) el.id = a.id.toLowerCase();   // ids are matched without case, as Panorama does
     if (a.class) for (const c of a.class.split(/\s+/).filter(Boolean)) el.classList.add(c);
     const tag = node.tag.toLowerCase();
     if (tag === 'label' || a.text !== undefined) {
@@ -223,7 +227,7 @@ export function createPanorama({ document, fetchText, base = 'ui/', loadImage = 
     if (!node) throw new Error(`no snippet ${name}`);
     const pending = [];
     const el = build(node, parent, parent._layout, pending);
-    if (id) el.id = id;
+    if (id) el.id = id.toLowerCase();
     return el;
   }
 
@@ -279,6 +283,7 @@ export function createPanorama({ document, fetchText, base = 'ui/', loadImage = 
   }
 
   function find(el, id) {
+    id = id.toLowerCase();
     for (const node of walk(el)) if (node.id === id && node !== el) return node;
     return null;
   }

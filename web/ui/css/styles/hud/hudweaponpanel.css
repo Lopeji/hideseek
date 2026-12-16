@@ -10,7 +10,7 @@ p-csgohudweaponpanel p-label {
 .Language_vietnamese p-csgohudweaponpanel p-label {
   font-family: Stratum2, "Noto Sans";
 }
-#WeaponPanelBottom {
+#weaponpanelbottom {
   height: 54px;
 }
 .WeaponPanel {
@@ -136,7 +136,7 @@ p-csgohudweaponpanel p-label {
 .WeaponPanelTop__Icon--Show {
   --vis: initial;
 }
-#WeaponPanelBottomBG {
+#weaponpanelbottombg {
   height: 100%;
   width: 100%;
   opacity: 1.0;
@@ -144,17 +144,18 @@ p-csgohudweaponpanel p-label {
   flex-direction: row;
   --flow: row;
   --ha: end;
-  background-image: linear-gradient(270deg, #00000000 0%, #000000BB 10%, #000000CC 40%, #000000CC 70%, #00000000 100%);
+  background-color: transparent;
+  --bggrad: linear-gradient(270deg, #00000000 0%, #000000BB 10%, #000000CC 40%, #000000CC 70%, #00000000 100%);
 }
-#WeaponPanelBottomBGGradient {
+#weaponpanelbottombggradient {
   height: 100%;
   width: 40%;
 }
-#WeaponPanelBottomBGSolid {
+#weaponpanelbottombgsolid {
   height: 100%;
   width: 60%;
 }
-#WeaponPanelBottomContent {
+#weaponpanelbottomcontent {
   height: 100%;
   --disp: flex;
   flex-direction: row;
@@ -184,7 +185,7 @@ p-csgohudweaponpanel p-label {
   background-size: 100% 100%;
   width: 24px;
   height: 24px;
-  margin-left: 1px;
+  --ml: 1px;
 }
 .Kills__Icon--Headshot {
   background-image: url("ui/images/hud/weaponpanel/kill_icon_headshot.png");
@@ -257,7 +258,7 @@ p-csgohudweaponpanel p-label {
   --x: 74px;
   --y: 8px;
   --vis: none;
-  margin-left: 4px;
+  --ml: 4px;
 }
 .Ammo__Burst--Burst, .Ammo__Burst--Single {
   --vis: initial;
@@ -268,7 +269,7 @@ p-csgohudweaponpanel p-label {
   background-repeat: no-repeat;
   width: 18px;
   height: 18px;
-  margin-right: 2px;
+  --mr: 2px;
   padding: 22px;
   --ish: 0px 0px 1px #00000044;
   --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur));
@@ -286,7 +287,7 @@ p-csgohudweaponpanel p-label {
 }
 .WeaponPanel--Simple .AmmoAnim {
   opacity: 0;
-  margin-right: -60px;
+  --mr: -60px;
 }
 .AmmoAnim__Bullets {
   width: 100%;
@@ -367,7 +368,7 @@ p-csgohudweaponpanel p-label {
 }
 .AmmoAnim_GrenadeIcon {
   width: 20px;
-  margin-left: 5px;
+  --ml: 5px;
   transform: rotate( 20deg );
   --wash: rgba(255, 255, 255, 1);
   --washtext: rgba(255, 255, 255, 1);

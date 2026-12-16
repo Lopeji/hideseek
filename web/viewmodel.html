@@ -1,0 +1,92 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>viewmodel viewer</title>
+<style>
+  body { margin: 0; background: #333a40; color: #ddd; font: 13px sans-serif; overflow: hidden; }
+  #ui { position: fixed; left: 8px; top: 8px; background: rgba(0,0,0,.6); padding: 8px; max-width: 360px; }
+  #ui button { margin: 2px; }
+  #log { white-space: pre; font-family: monospace; font-size: 11px; max-height: 200px; overflow: auto; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head><body>
+<div id="ui">
+  <div>Viewmodel viewer: the real CS:GO viewmodels and sequences (tools/export_models.py), placed by js/viewmodel.js.</div>
+  <div id="items"></div><div id="seqs"></div>
+  <label>speed <input id="speed" type="range" min="0" max="250" value="0"></label>
+  <label><input id="team" type="checkbox"> T arms</label>
+  <div id="log"></div>
+</div>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { createViewModel } from './js/viewmodel.js';
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(innerWidth, innerHeight);
+document.body.appendChild(renderer.domElement);
+const world = new THREE.Scene(), camera = new THREE.PerspectiveCamera(73.74, innerWidth / innerHeight, 0.05, 100);
+world.background = new THREE.Color(0x4a535c);
+const grid = new THREE.GridHelper(20, 40, 0x888888, 0x666666);
+grid.position.y = -1.63;
+world.add(grid);
+const log = t => { const el = document.getElementById('log'); el.textContent = (t + '\n' + el.textContent).slice(0, 4000); };
+const view = await createViewModel(THREE, GLTFLoader, { sound: name => log('sound ' + name) });
+view.onEvent = (name, options, seq) => log(`${seq}: ${name} ${options}`);
+window.__view = view;
+let item = 'knife', team = 'ct', pitch = 0, yaw = 0;
+const items = { knife: ['slash', 'stab', 'inspect'], taser: ['fire', 'inspect'], healthshot: ['use'], bumpmine: ['use'] };
+function buttons() {
+  const box = document.getElementById('items');
+  box.innerHTML = '';
+  for (const id of Object.keys(items)) {
+    const b = document.createElement('button');
+    b.textContent = id;
+    b.onclick = () => { item = id; view.equip(item, team); buttons(); };
+    box.append(b);
+  }
+  const seqs = document.getElementById('seqs');
+  seqs.innerHTML = '';
+  for (const a of items[item]) {
+    const b = document.createElement('button');
+    b.textContent = a;
+    b.onclick = () => view.play(a, { hit: a === 'stab' });
+    seqs.append(b);
+  }
+}
+document.getElementById('team').onchange = e => { team = e.target.checked ? 't' : 'ct'; view.equip(item, team); };
+addEventListener('mousemove', e => { if (e.buttons & 2) { yaw -= e.movementX * 0.1; pitch = Math.max(-89, Math.min(89, pitch - e.movementY * 0.1)); } });
+addEventListener('contextmenu', e => e.preventDefault());
+addEventListener('resize', () => { renderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); });
+// ?item=knife&team=t&act=stab&at=0.4&speed=250&pitch=0 : play an action and stop the clock `at` seconds into it
+const q = new URLSearchParams(location.search);
+if (q.get('item')) item = q.get('item');
+if (q.get('team')) team = q.get('team');
+if (q.get('speed')) document.getElementById('speed').value = q.get('speed');
+if (q.get('pitch')) pitch = +q.get('pitch');
+if (q.get('ui') === '0') document.getElementById('ui').hidden = true;
+view.equip(item, team);
+buttons();
+let pending = q.has('at');
+const clock = new THREE.Clock();
+camera.rotation.order = 'YXZ';
+renderer.setAnimationLoop(() => {
+  let dt = Math.min(clock.getDelta(), 0.1);
+  if (pending) {
+    // test mode: run the draw out in fixed steps, play the action, step to `at`, then hold still
+    pending = false;
+    const step = 1 / 60, speed = +document.getElementById('speed').value;
+    for (let t = 0; t < 1.2; t += step) view.render(renderer, camera.aspect, step, speed, true, { pitch, yaw });
+    if (q.get('act')) view.play(q.get('act'), { hit: q.get('hit') === '1' });
+    for (let t = 0; t < +q.get('at'); t += step) view.render(renderer, camera.aspect, step, speed, true, { pitch, yaw });
+  }
+  if (q.has('at')) dt = 0;
+  camera.rotation.set(pitch * Math.PI / 180, yaw * Math.PI / 180, 0);
+  renderer.render(world, camera);
+  view.render(renderer, camera.aspect, dt, +document.getElementById('speed').value, true, { pitch, yaw });
+});
+</script>
+</body></html>

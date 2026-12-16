@@ -91,6 +91,8 @@ STRINGS = [
     'SFUI_Settings_Sensitivity', 'SFUI_Settings_Master_Volume', 'SFUI_Settings_Crosshair',
     'SFUI_Settings_FOV', 'SFUI_PauseMenu_ResumeGame', 'SFUI_PauseMenu_ExitGame',
     'SFUI_Notice_Bomb_Defused', 'SFUI_Scoreboard_Title', 'GameUI_Disconnect',
+    'Scoreboard_kills', 'Scoreboard_assists', 'Scoreboard_deaths', 'Scoreboard_mvps', 'Scoreboard_score',
+    'Scoreboard_money', 'Scoreboard_hsp', 'Scoreboard_kdr', 'Scoreboard_adr',
 ]
 
 EMPTY = ''
@@ -100,7 +102,7 @@ EMPTY = ''
 NAMED = {'white': (255, 255, 255, 1), 'black': (0, 0, 0, 1), 'red': (255, 0, 0, 1), 'green': (0, 128, 0, 1),
          'blue': (0, 0, 255, 1), 'yellow': (255, 255, 0, 1), 'transparent': (0, 0, 0, 0),
          'lightgreen': (144, 238, 144, 1), 'gray': (128, 128, 128, 1), 'grey': (128, 128, 128, 1),
-         'orange': (255, 165, 0, 1), 'lime': (0, 255, 0, 1)}
+         'orange': (255, 165, 0, 1), 'lime': (0, 255, 0, 1), 'none': (0, 0, 0, 0)}
 
 
 def parse_color(text):
@@ -253,7 +255,9 @@ ALIGN = {'left': 'start', 'top': 'start', 'center': 'center', 'middle': 'center'
          'bottom': 'end'}
 BLEND = {'additive': 'plus-lighter', 'srgbadditive': 'plus-lighter', 'screen': 'screen',
          'multiply': 'multiply', 'normal': 'normal', 'opaque': 'normal'}
-TRANSITION = {'position': 'translate', 'x': 'translate', 'y': 'translate', 'brightness': '--br',
+TRANSITION = {'position': '--x, --y', 'x': '--x', 'y': '--y', 'brightness': '--br',
+              'margin': '--mt, --mr, --mb, --ml', 'margin-top': '--mt', 'margin-right': '--mr',
+              'margin-bottom': '--mb', 'margin-left': '--ml',
               'saturation': '--sat', 'contrast': '--con', 'blur': '--blur', 'wash-color': '--wash',
               'wash-color-fast': '--wash', 'pre-transform-scale2d': 'scale',
               'pre-transform-rotate2d': 'rotate', 'img-shadow': '--ish', 'visibility': None}
@@ -337,7 +341,9 @@ class Converter:
                 continue
             if ch in '.#[':
                 m = re.match(r'[.#][\w-]+|\[[^\]]*\]', sel[i:])
-                out += m.group(0)
+                # Panorama ids do not care about case (scoreboard.css styles #scoreboard for id="Scoreboard");
+                # panorama.js lower-cases ids in the page as well
+                out += m.group(0).lower() if ch == '#' else m.group(0)
                 i += m.end()
                 start = False
                 continue
@@ -401,6 +407,15 @@ class Converter:
             return [f'--va: {ALIGN.get(low, "start")}']
         if prop in ('x', 'y'):
             return [f'--{prop}: {v}']
+        # margins and x, y are added up by web/ui/engine.css (x, y count in the parent's fit-children size)
+        if prop in ('margin-top', 'margin-right', 'margin-bottom', 'margin-left'):
+            return [f'--m{prop[7]}: {v}']
+        if prop == 'margin':
+            parts = v.split()
+            t, r, b, l = (parts * 4)[:4] if len(parts) == 1 else \
+                (parts[0], parts[1], parts[0], parts[1]) if len(parts) == 2 else \
+                (parts[0], parts[1], parts[2], parts[1]) if len(parts) == 3 else parts[:4]
+            return [f'--mt: {t}', f'--mr: {r}', f'--mb: {b}', f'--ml: {l}']
         if prop == 'position':
             parts = v.split()
             return [f'--x: {parts[0]}', f'--y: {parts[1] if len(parts) > 1 else "0px"}']
@@ -437,9 +452,11 @@ class Converter:
             v = ' '.join(p + 'px' if re.fullmatch(r'-?[\d.]+', p) else p for p in parts)
             return [f'box-shadow: {v}'] if nums or 'none' in v else []
         if prop == 'background-color':
+            # a Panorama gradient is a colour: it replaces a plain one and the other way round, and lies
+            # under any background-image (web/ui/engine.css draws --bggrad)
             if 'gradient(' in low:
-                return ['background-image: ' + replace_calls(v, 'gradient', gradient)]
-            return [f'background-color: {v}']
+                return ['background-color: transparent', '--bggrad: ' + replace_calls(v, 'gradient', gradient)]
+            return [f'background-color: {v}', '--bggrad: none']
         if prop in ('background-image', 'background'):
             v = replace_calls(self.urls(v), 'gradient', gradient)
             return [f'{prop}: {v}']
@@ -486,6 +503,7 @@ class Converter:
                 mapped = TRANSITION.get(name, name)
                 if mapped:
                     names.append(mapped)
+            names = [n.strip() for name in names for n in name.split(',')]
             return [f'transition-property: {", ".join(dict.fromkeys(names)) or "none"}']
         if prop == 'animation-name':
             return ['animation-name: ' + ', '.join(n.strip().strip('"\'') for n in split_args(v))]
@@ -660,6 +678,12 @@ class Exporter:
             self.images.update(i.replace('file://{images}/', '') for i in re.findall(r'file://\{images\}/[^"\')\s]+', xml))
             self.econ.update(i.replace('file://{images_econ}/', '') for i in re.findall(r'file://\{images_econ\}/[^"\')\s]+', xml))
             self.tokens.update(t.lower() for t in re.findall(r'"#([A-Za-z0-9_\-]+)"', xml))
+        # strings the scripts name ('#Token')
+        for script in ('hud.js', 'menu.js'):
+            path = os.path.join(ROOT, 'web', 'js', script)
+            if os.path.isfile(path):
+                with open(path, encoding='utf-8') as f:
+                    self.tokens.update(t.lower() for t in re.findall(r"#([A-Za-z][A-Za-z0-9_\-]+)", f.read()))
         self.styles = list(dict.fromkeys(STYLES + self.styles))
         self.scripts = list(dict.fromkeys(self.scripts + SCRIPTS))
 

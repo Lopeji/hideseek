@@ -46,14 +46,14 @@ p-csgohudweaponselection p-label, p-csgoweaponselectionview p-label {
   --flow: column;
   opacity: 1;
   transform: translateX(125%);
-  margin-bottom: 0px;
+  --mb: 0px;
 }
 .weapon-selection-item--selected.weapon-selection-item {
   padding-left: 400px;
-  margin-left: -400px;
+  --ml: -400px;
 }
 .weapon-selection--animation-enable .weapon-selection-item {
-  transition-property: translate, transform, opacity;
+  transition-property: --x, --y, transform, opacity;
   transition-duration: 0.2s,0.2s,0.2s;
   transition-timing-function: linear;
 }
@@ -67,9 +67,9 @@ p-csgohudweaponselection p-label, p-csgoweaponselectionview p-label {
 .weapon-selection-item-name {
   --ha: end;
   width: 1px;
-  margin-right: 12px;
-  margin-top: -6px;
-  margin-bottom: 4px;
+  --mr: 12px;
+  --mt: -6px;
+  --mb: 4px;
   overflow: visible;
   opacity: 0;
 }
@@ -107,8 +107,8 @@ p-csgohudweaponselection p-label, p-csgoweaponselectionview p-label {
   --vis: none;
   --va: end;
   --ha: end;
-  margin-bottom: 8px;
-  margin-right: 4px;
+  --mb: 8px;
+  --mr: 4px;
   font-size: 16px;
   color: #a0a0a0;
 }
@@ -134,7 +134,7 @@ p-csgohudweaponselection p-label, p-csgoweaponselectionview p-label {
   animation-iteration-count: 8;
 }
 .weapon-selection-item-icon-main {
-  margin-right: 10px;
+  --mr: 10px;
   padding: 7px;
   transform: scaleX(-1);
   --wash: rgba(42, 42, 42, 1.0);
@@ -142,7 +142,7 @@ p-csgohudweaponselection p-label, p-csgoweaponselectionview p-label {
   opacity: 0.98;
 }
 .weapon-selection-item--bomb .weapon-selection-item-icon-main {
-  margin-left: 14px;
+  --ml: 14px;
 }
 .csgo-hud--cl-hud-color-0  .weapon-selection-item-icon-main {
   --wash: rgba(42, 42, 42, 1.0);
@@ -240,7 +240,7 @@ p-csgohudweaponselection p-label, p-csgoweaponselectionview p-label {
   --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur));
 }
 .weapon-selection-item-icon-bombzone {
-  margin-top: 18px;
+  --mt: 18px;
   mix-blend-mode: plus-lighter;
   opacity: 0;
 }
@@ -263,7 +263,7 @@ p-csgohudweaponselection p-label, p-csgoweaponselectionview p-label {
   opacity: 1;
 }
 .weapon-selection--animation-enable .weapon-row {
-  transition-property: translate, opacity;
+  transition-property: --x, --y, opacity;
   transition-duration: 0.2s;
   transition-timing-function: ease-in-out;
 }
@@ -291,10 +291,10 @@ p-csgohudweaponselection p-label, p-csgoweaponselectionview p-label {
   font-size: 16px;
   font-weight: 500;
   text-align: center;
-  margin-top: -20px;
+  --mt: -20px;
   padding-left: 2px;
   padding-right: 2px;
-  margin-right: 2px;
+  --mr: 2px;
   opacity: 1;
 }
 .SteamInputGlyphsActive .weapon-row-number {
@@ -312,7 +312,7 @@ p-csgohudweaponselection p-label, p-csgoweaponselectionview p-label {
 }
 .weapon-selection-progression {
   height: 100%;
-  margin-bottom: 210px;
+  --mb: 210px;
   --vis: none;
   --disp: flex;
   flex-direction: row;
@@ -382,7 +382,7 @@ p-csgohudweaponselection p-label, p-csgoweaponselectionview p-label {
 }
 .weapon-selection-progression-item-level {
   font-size: 14px;
-  margin-top: 30px;
+  --mt: 30px;
   --va: start;
   width: 20px;
   --ha: end;
@@ -390,7 +390,7 @@ p-csgohudweaponselection p-label, p-csgoweaponselectionview p-label {
 }
 .weapon-selection-progression-item-icon-main {
   transform: scaleX(-1);
-  margin-top: 20px;
+  --mt: 20px;
   overflow: visible;
 }
 .progression-pip {
@@ -398,10 +398,15 @@ p-csgohudweaponselection p-label, p-csgoweaponselectionview p-label {
   height: 10px;
   width: 6px;
   background-color: #80808080;
-  margin: 1px;
+  --bggrad: none;
+  --mt: 1px;
+  --mr: 1px;
+  --mb: 1px;
+  --ml: 1px;
 }
 .progression-pip.progression-pip--current {
   background-color: #ffffffff;
+  --bggrad: none;
   height: 12px;
   width: 10px;
 }
@@ -413,6 +418,7 @@ p-csgohudweaponselection p-label, p-csgoweaponselectionview p-label {
 }
 .progression-pip.progression-pip--earned {
   background-color: #00ff00ff;
+  --bggrad: none;
 }
 .weapon-selection--animation-enable .progression-pip.progression-pip--earned {
   animation-name: armsrace-earn-pip;
@@ -421,7 +427,7 @@ p-csgohudweaponselection p-label, p-csgoweaponselectionview p-label {
   animation-iteration-count: 1;
 }
 .weapon-selection-demolition {
-  margin-bottom: 370px;
+  --mb: 370px;
   --disp: flex;
   flex-direction: column;
   --flow: column;
@@ -443,11 +449,11 @@ p-csgohudweaponselection p-label, p-csgoweaponselectionview p-label {
   width: 800px;
 }
 .weapon-selection-demolition-item {
-  transition-property: translate, transform;
+  transition-property: --x, --y, transform;
   transition-duration: 0.4s;
   transition-timing-function: ease-in-out;
-  margin-left: 10px;
-  margin-right: 10px;
+  --ml: 10px;
+  --mr: 10px;
   transform: translateX(100%);
 }
 .weapon-selection-demolition-item.weapon-selection-demolition-item--active {
@@ -461,7 +467,8 @@ p-csgohudweaponselection p-label, p-csgoweaponselectionview p-label {
   --vis: none;
   width: 500px;
   color: white;
-  background-image: linear-gradient(270deg, #00000000 0%, #00000090 10%, #000000ED 50%, #00000090 90%, #00000000 100%);
+  background-color: transparent;
+  --bggrad: linear-gradient(270deg, #00000000 0%, #00000090 10%, #000000ED 50%, #00000090 90%, #00000000 100%);
 }
 .weapon-selection-demolition-reward-text {
   --ha: center;
@@ -558,16 +565,16 @@ p-csgohudweaponselection p-label.steam-button-name {
   100% { --wash: rgba(255, 177, 54, 1); --washtext: rgba(255, 177, 54, 1); }
 }
 @keyframes armsrace-earn-pip {
-  0% { background-color: #ffffffff; transform: scaleX(1.1) scaleY(1.1); animation-timing-function: ease-in-out; }
-  30% { background-color: #ffffffff; transform: scaleX(1.5) scaleY(1.3); animation-timing-function: ease-in-out; }
-  50% { background-color: #ffffffff; transform: scaleX(0.9) scaleY(0.9); animation-timing-function: ease-in-out; }
-  75% { background-color: #00ff00ff; transform: scaleX(1.1) scaleY(1.1); animation-timing-function: ease-in-out; }
-  100% { background-color: #00ff00ff; transform: scaleX(1.0) scaleY(1.0); animation-timing-function: ease-in-out; }
+  0% { background-color: #ffffffff; --bggrad: none; transform: scaleX(1.1) scaleY(1.1); animation-timing-function: ease-in-out; }
+  30% { background-color: #ffffffff; --bggrad: none; transform: scaleX(1.5) scaleY(1.3); animation-timing-function: ease-in-out; }
+  50% { background-color: #ffffffff; --bggrad: none; transform: scaleX(0.9) scaleY(0.9); animation-timing-function: ease-in-out; }
+  75% { background-color: #00ff00ff; --bggrad: none; transform: scaleX(1.1) scaleY(1.1); animation-timing-function: ease-in-out; }
+  100% { background-color: #00ff00ff; --bggrad: none; transform: scaleX(1.0) scaleY(1.0); animation-timing-function: ease-in-out; }
 }
 @keyframes armsrace-current-pip {
-  0% { background-color: #80808080; transform: scaleX(0.8) scaleY(0.8); animation-timing-function: ease-in-out; }
-  90% { background-color: #ffffffff; transform: scaleX(1.1) scaleY(1.1); animation-timing-function: ease-in-out; }
-  100% { background-color: #ffffffff; transform: scaleX(1.0) scaleY(1.0); animation-timing-function: ease-in-out; }
+  0% { background-color: #80808080; --bggrad: none; transform: scaleX(0.8) scaleY(0.8); animation-timing-function: ease-in-out; }
+  90% { background-color: #ffffffff; --bggrad: none; transform: scaleX(1.1) scaleY(1.1); animation-timing-function: ease-in-out; }
+  100% { background-color: #ffffffff; --bggrad: none; transform: scaleX(1.0) scaleY(1.0); animation-timing-function: ease-in-out; }
 }
 @keyframes weapon-selection-demolition-reward-anim {
   0% { transform: translateX(100%); opacity: 0; }

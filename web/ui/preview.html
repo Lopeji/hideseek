@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HUD preview</title>
+<!-- The HUD alone over a grey picture, with made-up state, to check it against CS:GO: open /ui/preview.html
+     from tools/serve.py. ?board shows the scoreboard, ?win the win panel. -->
+<base href="../">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: linear-gradient(#556, #998 60%, #664); }
+</style>
+</head>
+<body>
+<script type="module">
+import { createHud } from './js/hud.js';
+const hud = createHud(document);
+window.hud = hud;
+const q = new URLSearchParams(location.search);
+const players = [
+  { id: 1, name: 'seeker one', role: 'seeker', out: false, tags: 3, deaths: 0 },
+  { id: 2, name: 'you', role: 'hider', out: false, tags: 0, deaths: 1 },
+  { id: 3, name: 'hider two', role: 'hider', out: true, tags: 0, deaths: 2 },
+  { id: 4, name: 'hider three', role: 'hider', out: false, tags: 1, deaths: 0 },
+];
+hud.game(true);
+hud.status({ health: Number(q.get('hp') ?? 100) });
+hud.round({ phase: 'seeking', timeLeft: 134 }, players, 2);
+hud.slots([
+  { id: 'knife', name: 'Knife' }, { id: 'taser', name: 'Zeus', count: 1, locked: true },
+  { id: 'healthshot', name: 'Health shot', count: 1 }, { id: 'bumpmine', name: 'Boost mine', count: 2 },
+], q.get('item') ?? 'knife', 'hider');
+hud.kill('seeker one', 'knife', 'hider two', { killer: false, died: false });
+hud.kill('seeker one', 'taser', 'you', { killer: false, died: true });
+if (q.has('board')) hud.scoreboard(true);
+if (q.has('win')) hud.win('hiders');
+if (q.has('hint')) hud.hint('The seekers are coming in 10 seconds', 60);
+if (q.has('alert')) hud.alert('HIDE!', 60);
+// ?debug: boxes and a few computed values of the named panels, written into the page (for headless checks)
+if (q.has('debug')) {
+  await hud.ready;
+  await new Promise(r => setTimeout(r, 1500));
+  const out = document.createElement('pre');
+  out.id = 'debug';
+  for (const id of (q.get('debug') || 'HudBottomRight,HudWeaponPanel,HudTeamCounter,HudLowerLeft,HudTopRight').split(',')) {
+    const el = document.getElementById(id.toLowerCase());
+    if (!el) { out.textContent += `${id}: missing\n`; continue; }
+    const r = el.getBoundingClientRect(), s = getComputedStyle(el);
+    out.textContent += `${id} <${el.tagName.toLowerCase()} class="${el.className}"> ${Math.round(r.x)},${Math.round(r.y)} ${Math.round(r.width)}x${Math.round(r.height)}`
+      + ` display=${s.display} jself=${s.justifySelf} aself=${s.alignSelf} ha=${s.getPropertyValue('--ha')} opacity=${s.opacity} w=${s.width}\n`;
+  }
+  // ?at=x,y;x,y: the panels under those screen points
+  for (const pt of (q.get('at') || '').split(';').filter(Boolean)) {
+    const [x, y] = pt.split(',').map(Number);
+    const hits = [...document.querySelectorAll('[p]')].filter(e => {
+      const r = e.getBoundingClientRect();
+      const st = getComputedStyle(e);
+      const paints = (!e.children.length && e.textContent) || st.backgroundImage !== 'none' || !/rgba\(0, 0, 0, 0\)/.test(st.backgroundColor);
+      return paints && r.left <= x && x <= r.right && r.top <= y && y <= r.bottom && e.checkVisibility({ opacityProperty: true });
+    }).slice(-6);
+    out.textContent += `at ${pt}: ` + hits.map(e => `${e.tagName.toLowerCase()}#${e.id}.${String(e.className).replace(/ /g, '.')}"${(e.children.length ? '' : e.textContent).slice(0, 20)}"`).join(' > ') + '\n';
+  }
+  out.textContent += `scope:${CSS.supports('selector(:scope)')} ua=${navigator.userAgent}\n`;
+  document.body.appendChild(out);
+}
+</script>
+</body>
+</html>

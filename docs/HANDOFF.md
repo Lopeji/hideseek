@@ -42,7 +42,12 @@ Open questions). If you are picking up after an interruption: read this file, th
 - `tools/vbsp.py` map converter. `tools/srcmodel.py` MDL/VVD/VTX reader. `tools/srcanim.py` Source animation
   decoder (API at the top: `srcanim.load(mdl)`, sequences, activities, `pose()`, deltas, events; `python
   tools/srcanim.py <mdl>` lists bones/sequences/events). `tools/export_models.py` items and viewmodels.
-  `tools/export_players.py` agents. `tools/glb.py` writer. `tools/serve.py` static server.
+  `tools/export_players.py` agents. `tools/export_sounds.py` game_sounds -> `web/data/sounds.json` + `web/sounds`
+  (replaces copy_assets.py). `tools/glb.py` writer. `tools/serve.py` static server.
+- Sound API (`web/js/sound.js`, by the rules stream): `createSound()`; `play(nameOrEntry, { pos, entity, local,
+  volume, loop })`; `listener(eyePos, yawDeg)` per frame; `player(id, feetPos, onGround, horizSpeed, quiet, surface,
+  { team, local, ducked, ladder })` per player per frame (footsteps, jump/land); `event('countdown'|'start'|
+  'tenseconds'|'won'|'lost'|'end'|'tag')`; `volume`, `setConvar`, `loop`/`stop`, `unlock()` on a user gesture.
 - Web: `web/js/game.js` main loop, `house.js` doors/teleports + `CS_MOVEMENT`, `viewmodel.js`, `players.js`,
   `materials.js`, `hud.js`, `sound.js`, `net.js`, `round.js`, `hullworld.js`. Movement: `web/vendor/cs-movement`
   (Apache-2.0; list changes in its MODIFICATIONS.txt). Server: `server/server.js` + `round.js`.
@@ -70,8 +75,10 @@ Server ports per stream: cleanup 81xx, map 82xx, viewmodel 83xx, rules 84xx, pla
   cl_righthand 1, cl_bob_lower_amt 21, cl_bobamt_lat 0.1, cl_bobamt_vert 0.14, cl_bobcycle 0.98, crosshair style 4
   size 1 gap -4 thickness 1 white alpha 255 no dot no T, volume 0.416, music volumes 0. (Game defaults:
   viewmodel_fov 54, offsets 0/0/0, presetpos 1, sensitivity 2.5.)
-- Sound API: `sound.play(name, opts)` takes **game_sounds soundscript names unchanged** (e.g. `Weapon_Knife.Deploy`,
-  `Healthshot.Thud`); wave, volume, pitch, attenuation come from the scripts via `web/data/sounds.json`.
+- Sound API (one function): `sound.play(nameOrEntry, { pos })` takes **game_sounds soundscript names unchanged**
+  (e.g. `Weapon_Knife.Deploy`, `Healthshot.Thud`) or an entry object `{name, waves, volume, soundlevel, pitch}` (as the
+  map writes for doors/breakables in `web/data/seek_house.json`); wave, volume, pitch, attenuation come from the
+  scripts via `web/data/sounds.json`; `pos` gives Source falloff, none = local 2D.
 - The local player's first-person item sounds come from viewmodel animation events
   (`createViewModel(THREE, GLTFLoader, { sound })`); the old timed equip/thud sounds in `game.js` go. Sounds other
   players hear come from network events (rules stream). Doors call the same API (map stream).

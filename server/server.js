@@ -13,11 +13,13 @@ import { WebSocketServer } from 'ws';
 import { createRound, formatHud } from '../web/js/round.js';
 import { HullWorld } from '../web/js/hullworld.js';
 import {
-  withDoors, HIDE_SECONDS, isCsGame, CS_MOVEMENT, itemById, allowed, newKit, recharge, fill, spend,
+  withDoors, useDoor, doorInput, breakDoor, blockDoor, pressButton, stepDoors, doorState, setDoorState,
+  teleportStates, setTeleportStates, doorCentre, HIDE_SECONDS, CS_MOVEMENT, itemById, allowed, newKit, recharge, fill, spend,
   aimDir, findVictim, isBackstab, throwMine, touchesMine, KNIFE, ZEUS, SHOT, MINE, MAX_HEALTH,
+  knifeHit, knifeDamage, zeusDamage, fallDamage,
 } from '../web/js/house.js';
 import { vec3 } from '../web/vendor/cs-movement/index.js';
-import { HULL_STAND_HEIGHT, HULL_DUCK_HEIGHT, EYE_STAND, EYE_DUCK } from '../web/vendor/cs-movement/player/Duck/Duck.config.js';
+import { HULL_STAND_HEIGHT, EYE_STAND } from '../web/vendor/cs-movement/player/Duck/Duck.config.js';
 
 const WEB = fileURLToPath(new URL('../web', import.meta.url));
 const TICK_MS = 50, MAX_PLAYERS = 16, MAX_SOCKETS = 64, MAX_MESSAGE = 1024, RATE = 150, BURST = 300;
@@ -31,23 +33,23 @@ const REWIND = 0.2, MAX_MINES = 32;   // seconds of past positions a hit may use
 const readJson = (...path) => JSON.parse(readFileSync(join(WEB, ...path), 'utf8'));
 const NAME = /^[a-z0-9_-]+$/;
 
-// The map from tools/vbsp.py: web/data/<map>.json (collision, doors, seeker spawns) and the hider
-// spawns, which it writes to web/arenas/<map>.json
+// The map from tools/vbsp.py: web/data/<map>.json (collision, doors, buttons, teleports, hider `spawns`
+// and `seekerSpawns`)
 export function loadMap(name) {
   if (!NAME.test(name)) throw new Error('map name: use a-z 0-9 _ -');
   const data = readJson('data', `${name}.json`);
-  const spawns = readJson('arenas', `${name}.json`).spawns ?? [];
+  const spawns = data.spawns ?? [];
   if (!spawns.length) throw new Error(`${name}: no spawns`);
   const world = withDoors(new HullWorld(data), [data]);
-  return { world, spawns, seekerSpawns: data.seekerSpawns ?? [], cs: isCsGame([data]) };
+  return { world, spawns, seekerSpawns: data.seekerSpawns ?? [] };
 }
 
 // Sight from player to player, as { origin: {x, y, z} (feet), duck }. Only the standing and ducked
 // hulls are exported, so the ray is a 32x36x32 box through the duck hull: nothing is seen through
 // grates or narrow gaps. The eye is pulled down far enough for that box to stay inside its own player.
-function sightline(world, cs) {
+function sightline(world) {
   const mins = vec3(0, -18, 0), maxs = vec3(0, -17.99, 0);   // traces exactly at the given points
-  const duckHeight = cs ? CS_MOVEMENT.duckHeight : HULL_DUCK_HEIGHT, eyeDuck = cs ? CS_MOVEMENT.eyeDuck : EYE_DUCK;
+  const duckHeight = CS_MOVEMENT.duckHeight, eyeDuck = CS_MOVEMENT.eyeDuck;
   const eye = p => {
     const up = p.duck ? Math.min(eyeDuck, duckHeight - 18) : Math.min(EYE_STAND, HULL_STAND_HEIGHT - 18);
     return vec3(p.origin.x, p.origin.y + up, p.origin.z);
@@ -90,13 +92,13 @@ const finite = (v, max = 1e6) => typeof v === 'number' && Number.isFinite(v) && 
 export async function createServer({
   map = 'seek_house', port = 8000, host = '127.0.0.1', hideTime, seekTime = 180, lobbyTime = 5, overTime = 8,
 }) {
-  const { world, spawns, seekerSpawns, cs } = loadMap(map);
+  const { world, spawns, seekerSpawns } = loadMap(map);
   const doors = world.doors ?? [];
   hideTime ??= seekerSpawns.length ? HIDE_SECONDS : 30;
-  const los = sightline(world, cs);
-  const round = createRound({ los, hideTime, seekTime, touchTag: !cs });
+  const los = sightline(world);   // not a rule any more (no tagging by touch); kept for tests and tools
+  const round = createRound({ hideTime, seekTime });   // the knife and zeus tag, through damage()
   const players = new Map();     // socket -> player
-  let mines = [], nextMine = 1;
+  let mines = [], trips = [], nextMine = 1;   // trips: mines stepped on, going off soon
   const clock = () => performance.now() / 1000;
   let nextId = 1, wait = null;   // wait: seconds until the next start, in lobby or over
 
@@ -113,21 +115,41 @@ export async function createServer({
     p.epoch++;
     p.trail = [];
     p.origin = { x: at.pos[0], y: at.pos[1], z: at.pos[2] };
-    p.yaw = at.yaw; p.pitch = 0; p.duck = false;
+    p.yaw = at.yaw; p.pitch = 0; p.duck = false; p.item = 'knife'; p.da = 0; p.g = true; p.l = null;
     send(ws, { t: 'spawn', pos: at.pos, yaw: at.yaw, epoch: p.epoch });
   }
 
-  // seekers together at one random spawn, hiders spread over the others
-  function setDoor(i, open) {
-    doors[i].open = open;
-    broadcast({ t: 'door', i, open });
+  // Doors, buttons and teleports run here as in every client (web/js/doors.js); a door whose state or goal
+  // changed, and the teleports when one is switched, are sent out after each tick (sendWorld)
+  const startTeleports = teleportStates(world), sent = doors.map(() => 'closed|0');
+  let sentTeleports = JSON.stringify(startTeleports);
+  const doorKey = d => `${d.state}|${d.goal}`;
+  function sendWorld(now, ws = null) {
+    doors.forEach((d, i) => {
+      if (!ws && sent[i] === doorKey(d)) return;
+      if (ws && d.state === 'closed' && d.pos === 0) return;
+      if (!ws) sent[i] = doorKey(d);
+      const message = { t: 'door', i, ...doorState(d, now) };
+      if (ws) send(ws, message); else broadcast(message);
+    });
+    const teleports = JSON.stringify(teleportStates(world));
+    if (ws) send(ws, { t: 'teleports', on: teleportStates(world) });
+    else if (teleports !== sentTeleports) { sentTeleports = teleports; broadcast({ t: 'teleports', on: teleportStates(world) }); }
   }
+  const userOf = p => ({ o: [p.origin.x, p.origin.y, p.origin.z], yaw: p.yaw });
+  const near = (p, centre) => Math.hypot(centre[0] - p.origin.x, centre[1] - p.origin.y, centre[2] - p.origin.z) <= 250;
 
   function spawnAll() {
-    // a new round: every door shut, the seekers' gate included
-    doors.forEach((d, i) => { if (d.open) setDoor(i, false); });
+    // a new round: the map as it starts, every door shut (the seekers' gate included), breakables whole
+    doors.forEach((d, i) => setDoorState(world, i, { s: 'closed', p: 0, g: 0, c: null }, clock()));
+    setTeleportStates(world, startTeleports);
+    for (const b of world.buttons ?? []) b.readyAt = 0;
+    world.pending = [];
+    world.doorEvents.length = 0;
+    sendWorld(clock());
     mines = [];
-    if (cs) broadcast({ t: 'event', type: 'clear' });
+    trips = [];
+    broadcast({ t: 'event', type: 'clear' });
     for (const p of players.values()) reset(p);
     const order = [...spawns];
     for (let i = order.length - 1; i > 0; i--) {
@@ -148,10 +170,12 @@ export async function createServer({
     return role === 'out' || (!role && round.state.phase !== 'lobby');
   };
 
-  // knife or zeus damage from a seeker; at no health the hider is tagged
-  function damage(attacker, victim, amount, item) {
-    victim.kit.health = Math.max(0, victim.kit.health - amount);
-    broadcast({ t: 'event', type: 'hit', seeker: attacker.id, hider: victim.id, item });
+  // knife or zeus damage from a seeker; at no health the hider is tagged. A health shot's boost lowers it
+  // (healthshot_healthboost_damage_multiplier 0.9 in Danger Zone)
+  function damage(attacker, victim, amount, item, alt = false) {
+    const taken = clock() < victim.boostUntil ? amount * SHOT.damageTaken : amount;
+    victim.kit.health = Math.max(0, Math.round(victim.kit.health - taken));
+    broadcast({ t: 'event', type: 'hit', seeker: attacker.id, hider: victim.id, item, alt });
     if (victim.kit.health) return;
     const events = round.tag(attacker.id, victim.id);
     if (events.length) { attacker.tags++; victim.deaths++; }
@@ -171,12 +195,14 @@ export async function createServer({
     const hit = findVictim(world, eye, dir, targets, zeus ? ZEUS.range : KNIFE[kind].reach, zeus ? ZEUS.margin : undefined);
     if (!hit) return;
     const victim = hit.player;
-    const back = !zeus && isBackstab([p.origin.x, p.origin.y, p.origin.z], hit.o, victim.yaw);
-    damage(p, victim, zeus ? ZEUS.damage : back ? KNIFE[kind].back : KNIFE[kind].damage, item);
+    if (zeus) return damage(p, victim, zeusDamage(Math.hypot(...eye.map((v, i) => v - hit.o[i] - (i === 1 ? 36 : 0)))), item);
+    const back = isBackstab([p.origin.x, p.origin.y, p.origin.z], hit.o, victim.yaw);
+    knifeHit(p.kit);   // a hit makes the knife's next attack wait longer (CKnife)
+    damage(p, victim, knifeDamage(p.kit, back), item, kind === 'stab');
   }
 
   function act(ws, p, { item, alt, yaw, pitch }) {
-    if (!cs || !itemById(item) || !finite(yaw, 1e9) || !finite(pitch, 1e9) || out(p) || round.isFrozen(p.id)) return;
+    if (!itemById(item) || !finite(yaw, 1e9) || !finite(pitch, 1e9) || out(p) || round.isFrozen(p.id)) return;
     if (!allowed(item, active() ? round.state.roles[p.id] : null)) return;
     const now = clock(), kind = alt ? 'stab' : 'slash';
     if (!spend(p.kit, item, now, kind, 0.1)) return;
@@ -202,8 +228,27 @@ export async function createServer({
     const mine = mines.find(m => now >= m.armed && touchesMine(m.pos, from, to));
     if (!mine) return;
     mines = mines.filter(m => m !== mine);
-    send(ws, { t: 'launch', id: mine.id });
-    broadcast({ t: 'event', type: 'boom', mine: mine.id, pos: mine.pos, who: p.id });
+    // it clicks, and throws whoever is on it sv_bumpmine_detonate_delay later
+    broadcast({ t: 'event', type: 'trip', mine: mine.id, pos: mine.pos, who: p.id });
+    trips.push({ ws, p, mine, at: now + MINE.detonate });
+  }
+  function detonate(now) {
+    for (const trip of trips.filter(t => now >= t.at)) {
+      const { ws, p, mine } = trip;
+      if (players.get(ws) === p && !out(p)) send(ws, { t: 'launch', id: mine.id });
+      broadcast({ t: 'event', type: 'boom', mine: mine.id, pos: mine.pos, who: p.id });
+    }
+    trips = trips.filter(t => now < t.at);
+  }
+
+  // a hard landing, reported by the player (positions are the clients' anyway): CS:GO fall damage.
+  // It never kills: a fall cannot tag anyone in hide and seek
+  function fall(p, speed) {
+    if (!finite(speed, 1e4) || out(p) || round.isFrozen(p.id)) return;
+    const hurt = Math.round(fallDamage(Math.min(speed, 3500)));
+    if (hurt <= 0) return;
+    p.kit.health = Math.max(1, p.kit.health - hurt);
+    broadcast({ t: 'event', type: 'fall', id: p.id, damage: hurt });
   }
 
   function receive(ws, m) {
@@ -218,15 +263,28 @@ export async function createServer({
       players.set(ws, joined);
       send(ws, { t: 'welcome', id: joined.id });
       spawn(ws, joined, spawns[Math.floor(Math.random() * spawns.length)]);
-      doors.forEach((d, i) => { if (d.open) send(ws, { t: 'door', i, open: true }); });
+      sendWorld(clock(), ws);
       for (const { id, pos } of mines) send(ws, { t: 'event', type: 'mine', mine: { id, pos, path: [pos], time: 0 } });
     } else if (m?.t === 'act' && p) {
       act(ws, p, m);
-    } else if (m?.t === 'use' && p) {
-      const d = Number.isInteger(m.i) ? doors[m.i] : null;
-      if (!d || d.gate || typeof m.open !== 'boolean' || (d.breakable && !m.open) || round.isFrozen(p.id)) return;
-      if (Math.hypot(d.centre[0] - p.origin.x, d.centre[1] - p.origin.y, d.centre[2] - p.origin.z) > 250) return;
-      setDoor(m.i, m.open);
+    } else if (m?.t === 'fall' && p) {
+      fall(p, m.speed);
+    } else if ((m?.t === 'use' || m?.t === 'break' || m?.t === 'blocked') && p) {
+      // +use on a door ({door: i}) or a button ({button: i}); a breakable broken ({t: 'break', i}); a moving
+      // door that could not push this player ({t: 'blocked', i})
+      if (round.isFrozen(p.id) || out(p)) return;
+      const now = clock();
+      if (m.t === 'use' && Number.isInteger(m.button)) {
+        const b = world.buttons?.[m.button];
+        if (b && near(p, b.centre)) pressButton(world, m.button, userOf(p), now);
+        return;
+      }
+      const i = m.t === 'use' ? m.door ?? m.i : m.i, d = Number.isInteger(i) ? doors[i] : null;
+      if (!d || d.gate || !near(p, doorCentre(d))) return;
+      if (m.t === 'blocked') blockDoor(world, i);
+      else if (m.t === 'break' || (d.breakable && m.open)) breakDoor(world, i);
+      else useDoor(world, i, userOf(p), now);
+      sendWorld(now);
     } else if (m?.t === 'state' && p) {
       if (m.epoch !== p.epoch) return;
       const { o, yaw, pitch, duck } = m;
@@ -235,10 +293,14 @@ export async function createServer({
       p.yaw = yaw % 360;
       p.pitch = Math.max(-90, Math.min(90, pitch));
       p.duck = duck;
+      // only drawn by others (players.js): the held item, duck amount, on the ground
+      if (itemById(m.item)) p.item = m.item;
+      p.da = finite(m.da) ? Math.max(0, Math.min(1, m.da)) : +duck;
+      p.g = typeof m.g === 'boolean' ? m.g : true;
+      p.l = finite(m.l, 1e4) ? m.l : null;
       if (round.isFrozen(p.id)) return;
       const from = [p.origin.x, p.origin.y, p.origin.z], now = clock();
       p.origin = { x: o[0], y: o[1], z: o[2] };
-      if (!cs) return;
       p.trail = [...p.trail.filter(s => now - s.t <= REWIND), { t: now, o: [...o], duck }];
       trigger(ws, p, from);
     }
@@ -249,11 +311,7 @@ export async function createServer({
     let events = [];
     if (active()) {
       wait = null;
-      events = round.step(dt, list);
-      for (const e of events) {   // touch tags; knife and zeus tags are counted in damage()
-        if (e.type !== 'tag') continue;
-        for (const p of list) { if (p.id === e.seeker) p.tags++; if (p.id === e.hider) p.deaths++; }
-      }
+      events = round.step(dt, list);   // phases and the timeout; tags are counted in damage()
     } else if (list.length >= 2) {
       wait ??= round.state.phase === 'over' ? overTime : lobbyTime;
       wait -= dt;
@@ -270,11 +328,20 @@ export async function createServer({
         Object.assign(round.state, { phase: 'lobby', timeLeft: 0, roles: {}, winner: null });
       }
     }
-    const gate = doors.findIndex(d => d.gate);
-    if (gate >= 0 && doors[gate].open === (round.state.phase === 'hiding')) setDoor(gate, round.state.phase !== 'hiding');
-    for (const e of events) broadcast({ t: 'event', ...e });
     const now = clock();
-    if (cs) for (const [ws, p] of players) {
+    // the seekers' gate (func_door "PorteT", opened only by input) is shut while the hiders hide
+    const gate = doors.findIndex(d => d.gate);
+    if (gate >= 0) {
+      const shut = round.state.phase === 'hiding', state = doors[gate].state;
+      if (shut && (state === 'open' || state === 'opening')) doorInput(world, gate, 'Close', null, now);
+      if (!shut && (state === 'closed' || state === 'closing')) doorInput(world, gate, 'Open', null, now);
+    }
+    stepDoors(world, now, dt);
+    world.doorEvents.length = 0;   // sounds are the clients' business
+    sendWorld(now);
+    for (const e of events) broadcast({ t: 'event', ...e });
+    detonate(now);
+    for (const [ws, p] of players) {
       recharge(p.kit, now);
       if (p.healAt !== null && now >= p.healAt) {
         p.healAt = null;
@@ -288,8 +355,10 @@ export async function createServer({
     const { phase, roles } = round.state;
     const snap = {
       t: 'snap',
-      players: [...players.values()].map(({ id, name, origin, yaw, pitch, duck, tags, deaths }) => ({
-        id, name, o: [origin.x, origin.y, origin.z], yaw, pitch, duck, tags, deaths,
+      players: [...players.values()].map(({ id, name, origin, yaw, pitch, duck, item, da, g, l, tags, deaths }) => ({
+        id, name, o: [origin.x, origin.y, origin.z], yaw, pitch, duck, item: item ?? 'knife', da: da ?? +duck, g: g ?? true,
+        l: l ?? null,
+        tags, deaths,
         role: roles[id] === 'seeker' ? 'seeker' : 'hider',
         out: roles[id] === 'out' || (!roles[id] && phase !== 'lobby'),   // out, or joined mid round
       })),
@@ -297,7 +366,7 @@ export async function createServer({
     };
     for (const [ws, p] of players) {
       // health and items only go to their owner
-      const you = cs ? { hp: p.kit.health, stock: p.kit.stock, fill: fill(p.kit, now), boost: Math.max(0, p.boostUntil - now) } : undefined;
+      const you = { hp: p.kit.health, stock: p.kit.stock, fill: fill(p.kit, now), boost: Math.max(0, p.boostUntil - now) };
       send(ws, { ...snap, you, hud: formatHud(round.state, p.id) });
     }
   }

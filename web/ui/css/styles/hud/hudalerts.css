@@ -7,24 +7,27 @@ p-csgohudalerts {
 .round-end-report-visible p-csgohudalerts {
   transform: translateY(100px);
 }
-#AlertBg {
+#alertbg {
   width: 100%;
   height: 100%;
-  background-image: linear-gradient(90deg, #77777700 0%, #00000000 20%, #00000033 40%, #00000033 60%, #00000000 80%, #00000000 100%);
+  background-color: transparent;
+  --bggrad: linear-gradient(90deg, #77777700 0%, #00000000 20%, #00000033 40%, #00000033 60%, #00000000 80%, #00000000 100%);
 }
 .hrTop {
   width: 100%;
   height: 1px;
-  background-image: linear-gradient(270deg, #00000000 0%, #00000000 20%, #00000045 50%, #00000000 80%, #00000000 100%);
+  background-color: transparent;
+  --bggrad: linear-gradient(270deg, #00000000 0%, #00000000 20%, #00000045 50%, #00000000 80%, #00000000 100%);
   --va: start;
 }
 .hrBot {
   width: 100%;
   height: 1px;
-  background-image: linear-gradient(270deg, #00000000 0%, #00000000 20%, #00000045 50%, #00000000 80%, #00000000 100%);
+  background-color: transparent;
+  --bggrad: linear-gradient(270deg, #00000000 0%, #00000000 20%, #00000045 50%, #00000000 80%, #00000000 100%);
   --va: end;
 }
-#AlertText {
+#alerttext {
   width: 100%;
   text-align: center;
   --va: center;
@@ -34,7 +37,7 @@ p-csgohudalerts {
   font-weight: 700;
   text-shadow: 1px 1px 0px #00000088;
 }
-.Language_vietnamese #AlertText {
+.Language_vietnamese #alerttext {
   font-family: Arial, "Noto Sans";
 }
 .MatchStartAlert {
@@ -73,19 +76,19 @@ p-csgohudalerts.FlashAnim {
   100% { opacity: 1.0; }
 }
 @keyframes HideFlash {
-  0% { opacity: 0.65; --wash: none; }
+  0% { opacity: 0.65; --wash: rgba(0, 0, 0, 0); --washtext: initial; }
   21% { opacity: 1.0; --wash: rgba(255, 255, 255, 0.902); --washtext: rgba(255, 255, 255, 1); }
-  42% { opacity: 0.65; --wash: none; }
-  100% { opacity: 0.0; --wash: none; }
+  42% { opacity: 0.65; --wash: rgba(0, 0, 0, 0); --washtext: initial; }
+  100% { opacity: 0.0; --wash: rgba(0, 0, 0, 0); --washtext: initial; }
 }
 @keyframes FlashAnim {
-  0% { opacity: 0.0; --wash: none; }
+  0% { opacity: 0.0; --wash: rgba(0, 0, 0, 0); --washtext: initial; }
   3% { opacity: 0.85; --wash: rgba(255, 255, 255, 1); --washtext: rgba(255, 255, 255, 1); }
-  6% { opacity: 0.85; --wash: none; }
-  14% { opacity: 0.8; --wash: none; }
-  57% { opacity: 0.65; --wash: none; }
-  86% { opacity: 0.65; --wash: none; }
+  6% { opacity: 0.85; --wash: rgba(0, 0, 0, 0); --washtext: initial; }
+  14% { opacity: 0.8; --wash: rgba(0, 0, 0, 0); --washtext: initial; }
+  57% { opacity: 0.65; --wash: rgba(0, 0, 0, 0); --washtext: initial; }
+  86% { opacity: 0.65; --wash: rgba(0, 0, 0, 0); --washtext: initial; }
   89% { opacity: 1.0; --wash: rgba(255, 255, 255, 0.902); --washtext: rgba(255, 255, 255, 1); }
-  92% { opacity: 0.65; --wash: none; }
-  100% { opacity: 0.0; --wash: none; }
+  92% { opacity: 0.65; --wash: rgba(0, 0, 0, 0); --washtext: initial; }
+  100% { opacity: 0.0; --wash: rgba(0, 0, 0, 0); --washtext: initial; }
 }

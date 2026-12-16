@@ -7,10 +7,12 @@
    flow-children right display flex (row); down: column; left/up: reversed
    horizontal-align    --ha (justify-self in a stack, align-self in a column)
    vertical-align      --va (align-self in a stack or a row)
-   x, y, position      --x, --y (translate)
+   x, y, position      --x, --y, added to the top and left margins: they count in the parent's size
+   margin-*            --mt, --mr, --mb, --ml
    visibility collapse --vis: none (display none)
    wash-color          --wash (painted over images, masked by them), --washtext (label colour)
    brightness, blur... --br, --sat, --con, --hue, --blur, --ish -> filter
+   background-color: gradient(...)  --bggrad (drawn as the bottom background-image)
    fill-parent-flow(n) --fpf-width / --fpf-height (flex-grow inside a flow)
    1 px                1/1080 of the screen height (the root is laid out 1080 px tall and scaled) */
 
@@ -21,6 +23,10 @@
 @property --flow { syntax: '*'; inherits: false; }
 @property --x { syntax: '<length-percentage>'; inherits: false; initial-value: 0px; }
 @property --y { syntax: '<length-percentage>'; inherits: false; initial-value: 0px; }
+@property --mt { syntax: '<length-percentage>'; inherits: false; initial-value: 0px; }
+@property --mr { syntax: '<length-percentage>'; inherits: false; initial-value: 0px; }
+@property --mb { syntax: '<length-percentage>'; inherits: false; initial-value: 0px; }
+@property --ml { syntax: '<length-percentage>'; inherits: false; initial-value: 0px; }
 @property --fpf-width { syntax: '<number>'; inherits: false; initial-value: 0; }
 @property --fpf-height { syntax: '<number>'; inherits: false; initial-value: 0; }
 @property --br { syntax: '<number>'; inherits: false; initial-value: 1; }
@@ -31,6 +37,7 @@
 @property --ish { syntax: '*'; inherits: false; initial-value: 0 0 0 transparent; }
 @property --filt { syntax: '*'; inherits: false; initial-value: none; }
 @property --wash { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --bggrad { syntax: '*'; inherits: false; initial-value: none; }
 @property --iw { syntax: '*'; inherits: false; initial-value: auto; }
 @property --ih { syntax: '*'; inherits: false; initial-value: auto; }
 
@@ -56,15 +63,17 @@
   grid-template-rows: auto;
   grid-area: 1 / 1;
   position: relative;
+  isolation: isolate;          /* z-index orders siblings only, as in Panorama */
   box-sizing: border-box;
   min-width: 0;
   min-height: 0;
   flex-shrink: 1;
-  translate: var(--x) var(--y);
+  margin: calc(var(--y) + var(--mt)) var(--mr) var(--mb) calc(var(--x) + var(--ml));
   filter: var(--filt);
   justify-self: var(--ha, start);
   align-self: var(--va, start);
   -webkit-text-fill-color: var(--washtext, currentColor);
+  background-image: var(--bggrad);
 }
 
 /* in a flow the cross axis takes the alignment */
@@ -83,7 +92,7 @@
   display: var(--vis, block);
   width: var(--iw);
   height: var(--ih);
-  background-image: linear-gradient(var(--wash), var(--wash)), var(--src, none);
+  background-image: linear-gradient(var(--wash), var(--wash)), var(--src, none), var(--bggrad);
   background-position: center;
   background-size: var(--fit, contain);
   background-repeat: no-repeat;
