@@ -1,0 +1,38 @@
+/* converted by tools/export_ui.py from panorama/styles/settings/settings_enum.css */
+p-csgosettingsenum {
+  --disp: flex;
+  flex-direction: row;
+  --flow: row;
+  padding: 4px 4px;
+}
+p-csgosettingsenum p-label {
+  font-size: 18px;
+  color: #7d8688;
+  margin: 0px;
+  padding-top: 0px;
+  padding-left: 5px;
+  letter-spacing: 1px;
+  font-weight: 100;
+  margin-bottom: 6px;
+}
+p-csgosettingsenum #title {
+  margin-right: 8px;
+}
+p-csgosettingsenum #values {
+  --disp: flex;
+  flex-direction: column;
+  --flow: column;
+}
+p-csgosettingsenum.HorizontalEnum #values {
+  --disp: flex;
+  flex-direction: row;
+  --flow: row;
+}
+p-csgosettingsenum.HorizontalEnum #values p-radiobutton {
+  margin-right: 5px;
+}
+p-csgosettingsenum[disabled] p-label {
+  color: #333333;
+}
+/*@keyframes*/
+

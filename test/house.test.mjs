@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
-import { loadArena } from '../server/server.js';
+import { loadMap } from '../server/server.js';
 import { PlayerController, DEFAULT_SETTINGS, vec3 } from '../web/vendor/cs-movement/index.js';
 
-const { world, spawns, seekerSpawns } = loadArena('seek_house');
+const { world, spawns, seekerSpawns } = loadMap('seek_house');
 let bad = 0;
 for (const [i, s] of [...spawns, ...seekerSpawns].entries()) {
   const p = new PlayerController(world, structuredClone(DEFAULT_SETTINGS), vec3(s.pos[0], s.pos[1] + 2, s.pos[2]));

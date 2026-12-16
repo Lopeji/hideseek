@@ -1,0 +1,91 @@
+/* converted by tools/export_ui.py from panorama/styles/hud/hudalerts.css */
+p-csgohudalerts {
+  width: 883px;
+  height: 64px;
+  --ha: center;
+}
+.round-end-report-visible p-csgohudalerts {
+  transform: translateY(100px);
+}
+#AlertBg {
+  width: 100%;
+  height: 100%;
+  background-image: linear-gradient(90deg, #77777700 0%, #00000000 20%, #00000033 40%, #00000033 60%, #00000000 80%, #00000000 100%);
+}
+.hrTop {
+  width: 100%;
+  height: 1px;
+  background-image: linear-gradient(270deg, #00000000 0%, #00000000 20%, #00000045 50%, #00000000 80%, #00000000 100%);
+  --va: start;
+}
+.hrBot {
+  width: 100%;
+  height: 1px;
+  background-image: linear-gradient(270deg, #00000000 0%, #00000000 20%, #00000045 50%, #00000000 80%, #00000000 100%);
+  --va: end;
+}
+#AlertText {
+  width: 100%;
+  text-align: center;
+  --va: center;
+  color: #f3f3f3;
+  font-family: "Stratum2 Bold Monodigit", "Noto Sans";
+  font-size: 30px;
+  font-weight: 700;
+  text-shadow: 1px 1px 0px #00000088;
+}
+.Language_vietnamese #AlertText {
+  font-family: Arial, "Noto Sans";
+}
+.MatchStartAlert {
+  color: #e10000;
+}
+.ReplayAlert {
+  color: #c9c9c9;
+}
+p-csgohudalerts.AlertHidden {
+  opacity: 0.0;
+}
+p-csgohudalerts.AlertVisible {
+  opacity: 1.0;
+  animation-name: AlertVisible;
+  animation-duration: 0.3s;
+  animation-timing-function: linear;
+  animation-iteration-count: 1;
+}
+p-csgohudalerts.HideFlash {
+  opacity: 0.0;
+  animation-name: HideFlash;
+  animation-duration: 1.0s;
+  animation-timing-function: linear;
+  animation-iteration-count: 1;
+}
+p-csgohudalerts.FlashAnim {
+  opacity: 0.0;
+  animation-name: FlashAnim;
+  animation-duration: 3.7s;
+  animation-timing-function: linear;
+  animation-iteration-count: 1;
+}
+/*@keyframes*/
+@keyframes AlertVisible {
+  0% { opacity: 0.0; }
+  100% { opacity: 1.0; }
+}
+@keyframes HideFlash {
+  0% { opacity: 0.65; --wash: none; }
+  21% { opacity: 1.0; --wash: rgba(255, 255, 255, 0.902); --washtext: rgba(255, 255, 255, 1); }
+  42% { opacity: 0.65; --wash: none; }
+  100% { opacity: 0.0; --wash: none; }
+}
+@keyframes FlashAnim {
+  0% { opacity: 0.0; --wash: none; }
+  3% { opacity: 0.85; --wash: rgba(255, 255, 255, 1); --washtext: rgba(255, 255, 255, 1); }
+  6% { opacity: 0.85; --wash: none; }
+  14% { opacity: 0.8; --wash: none; }
+  57% { opacity: 0.65; --wash: none; }
+  86% { opacity: 0.65; --wash: none; }
+  89% { opacity: 1.0; --wash: rgba(255, 255, 255, 0.902); --washtext: rgba(255, 255, 255, 1); }
+  92% { opacity: 0.65; --wash: none; }
+  100% { opacity: 0.0; --wash: none; }
+}

@@ -1,0 +1,881 @@
+/* converted by tools/export_ui.py from panorama/styles/hud/hudteamcounter.css */
+p-csgohudteamcounter {
+  opacity: 1.0;
+  transition-property: opacity;
+  transition-timing-function: linear;
+  transition-duration: 0.1s;
+  background-color: #ffffff00;
+}
+p-csgohudteamcounter p-label {
+  font-family: "Stratum2 Bold Monodigit", "Noto Sans";
+}
+.TeamCounter__Flow--Up {
+  --disp: flex;
+  flex-direction: column-reverse;
+  --flow: column-reverse;
+}
+.TeamCounter__Flow--Down {
+  --disp: flex;
+  flex-direction: column;
+  --flow: column;
+}
+.TeamCounter__Align--Top {
+  --va: start;
+}
+.TeamCounter__Align--Bottom {
+  --va: end;
+}
+.TeamCounter__Align--Top #TeamCounterBG, .TeamCounter__Align--Top #ArsenalProgress {
+  --disp: flex;
+  flex-direction: column;
+  --flow: column;
+  margin-top: 2px;
+}
+.TeamCounter__Align--Bottom #TeamCounterBG, .TeamCounter__Align--Bottom #ArsenalProgress {
+  --disp: flex;
+  flex-direction: column-reverse;
+  --flow: column-reverse;
+  margin-bottom: 2px;
+}
+.TeamCounter__Align--Top #TeamLargeCT, .TeamCounter__Align--Top #TeamLargeT, .TeamCounter__Align--Top #ScoreAndTime, .TeamCounter__Align--Top #AliveBackgroundCT, .TeamCounter__Align--Top #AliveBackgroundT {
+  --va: start;
+}
+#TeamLargeCT, #TeamSmallContainerCT {
+  --ha: end;
+}
+#TeamLargeT, #TeamSmallContainerT {
+  --ha: start;
+}
+#TeamSmallContainerCT, #TeamSmallContainerT {
+  width: 400px;
+}
+.TeamCounter__Align--Top #TeamSmallContainerCT, .TeamCounter__Align--Top #TeamSmallContainerT {
+  --disp: flex;
+  flex-direction: column;
+  --flow: column;
+  --va: start;
+}
+.TeamCounter__Align--Top #TeamSmallCT__Row2, .TeamCounter__Align--Top #TeamSmallT__Row2 {
+  margin-top: 1px;
+}
+.TeamCounter__Align--Bottom #TeamLargeCT, .TeamCounter__Align--Bottom #TeamLargeT, .TeamCounter__Align--Bottom #ScoreAndTime, .TeamCounter__Align--Bottom #AliveBackgroundCT, .TeamCounter__Align--Bottom #AliveBackgroundT {
+  --va: end;
+}
+.TeamCounter__Align--Bottom #TeamSmallContainerCT, .TeamCounter__Align--Bottom #TeamSmallContainerT {
+  --disp: flex;
+  flex-direction: column-reverse;
+  --flow: column-reverse;
+  --va: end;
+}
+.TeamCounter__Align--Bottom #TeamSmallCT__Row2, .TeamCounter__Align--Bottom #TeamSmallT__Row2 {
+  margin-bottom: 2px;
+}
+.team__large_container--left {
+  --ha: end;
+  --fpf-width: 1.0;
+  width: 100%;
+  min-width: 0;
+}
+.team__large_container--right {
+  --ha: start;
+  --fpf-width: 1.0;
+  width: 100%;
+  min-width: 0;
+}
+.TeamCounter__Align--Bottom .team__large_container--left, .TeamCounter__Align--Bottom .team__large_container--right {
+  --va: end;
+}
+.TeamCounter__Align--Top .team__large_container--left, .TeamCounter__Align--Top .team__large_container--right {
+  --va: start;
+}
+#TeamCounterBG {
+  width: 1920px;
+  height: 256px;
+  --ha: center;
+  opacity: 1.0;
+}
+#Visible {
+  --vis: initial;
+  --disp: grid;
+}
+#Invisible {
+  --vis: none;
+}
+.preserveSize.AvatarL__Skull {
+  background-size: 92% 92%;
+}
+.hidden {
+  --vis: none;
+}
+.Avatar {
+  --disp: flex;
+  flex-direction: column;
+  --flow: column;
+}
+#AvatarL__ImageBG.AvatarImageT__Color.AvatarL__Default--T.Avatar__PlayerBorder--T {
+  --vis: initial;
+}
+#Avatar__Image.Avatar__CommonMargin.AvatarL__Internal {
+  --vis: initial;
+}
+.Avatar__CommonMargin {
+  margin: 1px;
+}
+.Avatar__HealthMargin {
+  margin-bottom: 0px;
+}
+.AvatarImageCT__Color {
+  background-color: #7289A3;
+}
+.AvatarImageCT__InternalColor {
+  background-color: #7C858F;
+}
+.AvatarImageT__Color {
+  background-color: #916D41;
+}
+.AvatarImageT__InternalColor {
+  background-color: #756337;
+}
+.Avatar__PlayerOutline--None {
+  border: 0px solid #00000000;
+}
+.Avatar__PlayerOutline--White {
+  border: 2.5px solid white;
+}
+.Avatar__PlayerOutline--Spectate {
+  border: 3px solid #D8D8D8D8;
+}
+.Avatar__PlayerOutline--CT {
+  border: 2.5px solid #7ED9FF;
+}
+.Avatar__PlayerOutline--T {
+  border: 2.5px solid #FFD46D;
+}
+.Avatar__PlayerOutline--White .Avatar__CommonMargin, .Avatar__PlayerOutline--Spectate .Avatar__CommonMargin, .Avatar__PlayerOutline--CT .Avatar__CommonMargin, .Avatar__PlayerOutline--T .Avatar__CommonMargin {
+  margin: 0px;
+}
+.Avatar__PlayerOutline--White .Avatar__HealthMargin, .Avatar__PlayerOutline--Spectate .Avatar__HealthMargin, .Avatar__PlayerOutline--CT .Avatar__HealthMargin, .Avatar__PlayerOutline--T .Avatar__HealthMargin {
+  margin: 0px;
+}
+.Avatar__PlayerBorder--CT {
+  border: 2.5px solid #B5D4EE;
+}
+.Avatar__PlayerBorder--T {
+  border: 2.5px solid #EAD18A;
+}
+.Avatar__Skull--White {
+  --wash: rgba(255, 255, 255, 1);
+  --washtext: rgba(255, 255, 255, 1);
+  opacity: 0.7;
+}
+.Avatar__Skull--Red {
+  --wash: rgba(204, 0, 51, 1);
+  --washtext: rgba(204, 0, 51, 1);
+  opacity: 0.7;
+}
+.Avatar__Skull--CT {
+  --wash: rgba(71, 84, 95, 1);
+  --washtext: rgba(71, 84, 95, 1);
+  opacity: 0.7;
+}
+.Avatar__Skull--T {
+  --wash: rgba(78, 66, 39, 1);
+  --washtext: rgba(78, 66, 39, 1);
+  opacity: 0.7;
+}
+.Avatar__Bot--CT {
+  --wash: rgba(208, 240, 255, 0.867);
+  --washtext: rgba(208, 240, 255, 1);
+}
+.Avatar__Bot--T {
+  --wash: rgba(255, 241, 207, 0.867);
+  --washtext: rgba(255, 241, 207, 1);
+}
+.Avatar__SoundWithShadow {
+  width: auto;
+  height: auto;
+  --disp: grid;
+}
+.Avatar__Sound--1Animate {
+  opacity: 0.0;
+  animation-name: Avatar__Sound--1Animate;
+  animation-duration: 0.25s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+.Avatar__Sound--2Animate {
+  opacity: 0.0;
+  animation-name: Avatar__Sound--2Animate;
+  animation-duration: 0.25s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+#ArsenalProgress {
+  --ha: center;
+  height: auto;
+}
+.Avatar__HealthBar--Red {
+  background-color: #EA5151;
+}
+.Avatar__HealthBar--Normal {
+  background-color: #cacaca;
+}
+.Avatar__BG--Hidden.AvatarS__Default--CT, .Avatar__BG--Hidden.AvatarS__Default--T, .Avatar__BG--Hidden.AvatarL__Default--CT, .Avatar__BG--Hidden.AvatarL__Default--T {
+  background-image: none;
+}
+.AvatarLargeSnippet--ScaleSmaller {
+  zoom: 0.88;
+}
+.AvatarL {
+  width: 60px;
+  height: 60px;
+  margin-left: 1px;
+  margin-right: 1px;
+  overflow: visible;
+}
+#AvatarL__ImageBG {
+  width: 100%;
+  height: 62px;
+}
+.AvatarL__Internal {
+  --y: 0px;
+  width: 100%;
+  height: 100%;
+  --ha: center;
+  --va: start;
+  background-color: #7f7f7f;
+}
+.AvatarL__HealthBar {
+  --va: end;
+  height: 4px;
+}
+.AvatarL__Default--CT {
+  background-image: url("ui/images/hud/teamcounter/teamcounter_alivebgCT.png");
+  background-size: 92% 92%;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.AvatarL__Default--T {
+  background-image: url("ui/images/hud/teamcounter/teamcounter_alivebgT.png");
+  background-size: 92% 92%;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.AvatarL__Bot {
+  width: 42px;
+  height: 42px;
+  --x: 0px;
+  --y: 9px;
+  --ha: center;
+  mix-blend-mode: screen;
+}
+.AvatarL__Skull {
+  width: 42px;
+  height: 42px;
+  --x: 7px;
+  --y: 6px;
+  text-shadow: 0px 1px 0px #00000026;
+  margin: 2px 0px 8px 2px;
+}
+.AvatarL__PlayerColor {
+  --y: -4px;
+  width: 32px;
+  height: 16px;
+  --ha: center;
+  --ish: 0px 0px 1px #000000CC;
+  --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur));
+}
+.avatar-speaking {
+  width: 34px;
+  height: 34px;
+  --ha: start;
+  --va: end;
+  --wash: rgba(221, 221, 221, 1);
+  --washtext: rgba(221, 221, 221, 1);
+  padding-left: 0px;
+  margin-left: 0px;
+  margin-bottom: 2px;
+}
+.avatar-s-speaking {
+  width: 20px;
+  height: 20px;
+  --ha: center;
+  --va: center;
+  --wash: rgba(187, 187, 187, 1);
+  --washtext: rgba(187, 187, 187, 1);
+  padding-left: -5px;
+  padding-bottom: 2px;
+  opacity: 0.8;
+}
+.AvatarL__Sound {
+  --x: 20px;
+  --y: 36px;
+  --disp: flex;
+  flex-direction: row;
+  --flow: row;
+  opacity: .8;
+}
+.AvatarL__Sound--2 {
+  margin-top: 3px;
+  margin-right: 2px;
+}
+.AvatarL__Sound--1 {
+  margin-top: 6px;
+  margin-right: 2px;
+}
+.AvatarL__SoundShadow--2 {
+  margin-top: 3px;
+  margin-right: 2px;
+  --blur: 2px;
+  transform: translate3d( 2px, 2px, 0px );
+  --wash: rgba(0, 0, 0, 1);
+  --washtext: rgba(0, 0, 0, 1);
+  --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur));
+}
+.AvatarL__SoundShadow--1 {
+  margin-top: 6px;
+  margin-right: 2px;
+  --blur: 2px;
+  transform: translate3d( 2px, 2px, 0px );
+  --wash: rgba(0, 0, 0, 1);
+  --washtext: rgba(0, 0, 0, 1);
+  --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur));
+}
+.AvatarL__SoundShadow--Off {
+  --blur: 2px;
+  transform: translate3d( 2px, 2px, 0px );
+  --wash: rgba(0, 0, 0, 1);
+  --washtext: rgba(0, 0, 0, 1);
+  --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur));
+}
+.AvatarL__PlayerLetter {
+  --y: -26px;
+  --ha: center;
+  text-shadow: 2px 2px 2px black;
+}
+.AvatarL__Dominated {
+  width: 54px;
+  height: 54px;
+  --y: 5px;
+  --x: 3px;
+}
+.AvatarL__Nemesis {
+  width: 42px;
+  height: 42px;
+  --x: 10px;
+  --y: 8px;
+  opacity: 0.7;
+}
+.AvatarL__GGTextBG {
+  width: 60px;
+  height: 24px;
+  --ha: center;
+  background-color: #0000006f;
+  border-radius: 0px;
+}
+.AvatarL__GGText {
+  font-weight: 700;
+  font-size: 22px;
+  --ha: center;
+  --va: center;
+}
+.AvatarL__GGText--Player {
+  color: #FFFFFF;
+}
+.AvatarL__GGText--Bot {
+  color: #ffffff33;
+}
+.AvatarL__GGIconBG {
+  width: 60px;
+  margin-top: 4px;
+  padding: 2px;
+}
+.AvatarL__GGIcon {
+  height: 20px;
+  --ha: center;
+  --ish: 0px 0px 1px #00000099;
+  overflow: hidden;
+  --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur));
+}
+.AvatarS {
+  width: 27px;
+  height: 27px;
+  margin-left: 1px;
+  margin-right: 1px;
+}
+#AvatarS__ImageBG {
+  width: 100%;
+  height: 100%;
+}
+.AvatarS__Internal {
+  width: 40px;
+  height: 22px;
+  --ha: center;
+  --va: start;
+  background-color: #7f7f7f;
+}
+.AvatarS__PlayerImage {
+  --va: center;
+  width: 100%;
+  height: 100%;
+  background-color: black;
+}
+.AvatarS__PlayerImage .AvatarImage {
+  width: 100%;
+  height: 100%;
+}
+.AvatarS__HealthBar {
+  --va: end;
+  height: 3px;
+}
+.AvatarS__Default--CT {
+  background-image: url("ui/images/hud/teamcounter/teamcounter_alivebgCT.png");
+  background-size: 92% 92%;
+  background-position: center;
+  background-repeat: no-repeat;
+  border: 1.5px solid #B5D4EE;
+}
+.AvatarS__Default--T {
+  background-image: url("ui/images/hud/teamcounter/teamcounter_alivebgT.png");
+  background-size: 92% 92%;
+  background-position: center;
+  background-repeat: no-repeat;
+  border: 1.5px solid #EAD18A;
+}
+.AvatarS__Overlay--Empty {
+  opacity: 0.5;
+  width: 27px;
+  height: 27px;
+  background-image: url("ui/images/hud/teamcounter/teamcounter_skull-teammate.png");
+  background-size: 60% 80%;
+  background-repeat: no-repeat;
+  background-position: left 10px top 3px;
+}
+.AvatarS__Skull {
+  width: 20px;
+  height: 20px;
+  --ha: center;
+  --va: center;
+  text-shadow: 0px 1px 0px #00000026;
+}
+.AvatarS__Bot {
+  width: 26px;
+  height: 26px;
+  --x: 0px;
+  --y: 2px;
+  --ha: center;
+}
+.AvatarS__Dominated {
+  width: 30px;
+  height: 30px;
+  --x: 1px;
+  --y: -2px;
+}
+.AvatarS__Nemesis {
+  width: 16px;
+  height: 28px;
+  --x: 13px;
+  --y: -1px;
+}
+.AvatarS__Sound {
+  --x: 2px;
+  --y: 6px;
+  --disp: flex;
+  flex-direction: row;
+  --flow: row;
+  --va: center;
+  --ish: 1px 1px 1px #0000003b;
+  opacity: .5;
+  --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur));
+}
+.AvatarS__Sound--2 {
+  --x: 20px;
+  --y: 0px;
+  --va: center;
+  --ish: 1px 1px 1px #0000003b;
+  --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur));
+}
+.AvatarS__Sound--1 {
+  --x: 15px;
+  --y: 0px;
+  --va: center;
+  --ish: 1px 1px 1px #0000003b;
+  --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur));
+}
+.AvatarS__SoundShadow--2 {
+  margin-top: 3px;
+  margin-right: 2px;
+  --blur: 2px;
+  transform: translate3d( 2px, 2px, 0px );
+  --wash: rgba(0, 0, 0, 1);
+  --washtext: rgba(0, 0, 0, 1);
+  --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur));
+}
+.AvatarS__SoundShadow--1 {
+  margin-top: 6px;
+  margin-right: 2px;
+  --blur: 2px;
+  transform: translate3d( 2px, 2px, 0px );
+  --wash: rgba(0, 0, 0, 1);
+  --washtext: rgba(0, 0, 0, 1);
+  --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur));
+}
+.AvatarS__SoundShadow--Off {
+  --blur: 2px;
+  transform: translate3d( 2px, 2px, 0px );
+  --wash: rgba(0, 0, 0, 1);
+  --washtext: rgba(0, 0, 0, 1);
+  --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur));
+}
+#TeamCounter {
+  --disp: flex;
+  flex-direction: row;
+  --flow: row;
+  --ha: center;
+  width: 100%;
+}
+.Team__All {
+  --disp: flex;
+  flex-direction: row;
+  --flow: row;
+  width: auto;
+  height: auto;
+  --ha: center;
+}
+.Team__Large {
+  --disp: flex;
+  flex-direction: row;
+  --flow: row;
+  width: auto;
+  height: auto;
+  margin-left: 1px;
+  margin-right: 1px;
+}
+.Team__SmallCT {
+  --disp: flex;
+  flex-direction: row;
+  --flow: row;
+  flex-wrap: wrap;
+  --ha: end;
+  width: auto;
+  height: auto;
+  margin-right: 1px;
+}
+.Team__SmallT {
+  --disp: flex;
+  flex-direction: row;
+  --flow: row;
+  flex-wrap: wrap;
+  width: auto;
+  height: auto;
+  margin-left: 1px;
+}
+.TeamCounter__AliveCT {
+  width: 51px;
+  height: 55px;
+  margin-right: 3px;
+  --disp: flex;
+  flex-direction: column;
+  --flow: column;
+  background-image: url("ui/images/hud/teamcounter/teamcounter_alivebgCT.png");
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  --ha: end;
+}
+.TeamCounter__AliveT {
+  width: 51px;
+  height: 55px;
+  margin-left: 3px;
+  --disp: flex;
+  flex-direction: column;
+  --flow: column;
+  background-image: url("ui/images/hud/teamcounter/teamcounter_alivebgT.png");
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  --ha: start;
+}
+.TeamCounter__AliveCount {
+  --ha: center;
+  text-align: center;
+  margin-top: 0px;
+  margin-bottom: -8px;
+  font-weight: 700;
+  font-size: 40px;
+  text-shadow: 0px 0px 2px #000000;
+  color: white;
+}
+.TeamCounter__AliveText {
+  --ha: center;
+  text-align: center;
+  font-size: 12px;
+  text-shadow: 1px 1px 1px #000000;
+  margin-bottom: 4px;
+  color: white;
+}
+.TeamCounter__AliveSkull {
+  --ha: center;
+  --va: center;
+  margin-top: 10px;
+}
+#ScoreAndTimeAndBomb {
+  --disp: grid;
+  --ha: center;
+  width: 84px;
+  height: auto;
+}
+#ScoreAndTime {
+  --disp: flex;
+  flex-direction: column;
+  --flow: column;
+  --ha: center;
+  width: 100%;
+  height: auto;
+}
+#GameTime {
+  width: 100%;
+  height: 27px;
+}
+#Timer {
+  width: 100%;
+  height: 100%;
+  --disp: grid;
+  background-color: #00000099;
+}
+.teamcounter_timer {
+  margin-left: 2px;
+  margin-bottom: 4px;
+  --ha: center;
+  --va: center;
+  text-align: center;
+  font-weight: 700;
+  font-size: 24px;
+  letter-spacing: 0.5px;
+  color: white;
+  mix-blend-mode: screen;
+}
+.teamcounter_timer.teamcounter_red_timer {
+  margin-left: 0px;
+  color: red;
+}
+.TeamCounter__Align--Top #BombStatus {
+  --y: -16px;
+  width: 100%;
+  height: 84px;
+  --ha: center;
+}
+.TeamCounter__Align--Bottom #BombStatus {
+  --y: -9px;
+  width: 100%;
+  height: 84px;
+  --ha: center;
+}
+.bomb_planted {
+  width: 50%;
+  height: 60%;
+  --x: 30%;
+  --va: center;
+  mix-blend-mode: plus-lighter;
+  --wash: rgba(184, 0, 0, 1);
+  --washtext: rgba(184, 0, 0, 1);
+}
+.bomb_planted.bomb_line {
+  --x: 30%;
+  width: 50%;
+  height: 60%;
+  --va: center;
+  mix-blend-mode: plus-lighter;
+  --wash: rgba(184, 0, 0, 1);
+  --washtext: rgba(184, 0, 0, 1);
+}
+.bomb_defused {
+  --ha: center;
+  --va: center;
+  width: 80%;
+  --x: 7px;
+  padding: 2px;
+  mix-blend-mode: plus-lighter;
+  --wash: rgba(69, 170, 46, 1);
+  --washtext: rgba(69, 170, 46, 1);
+}
+.BombPlantedPulse__Slow {
+  opacity: 1.0;
+  animation-name: bombDet;
+  animation-duration: 0.8s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+.BombPlantedPulse__Medium {
+  opacity: 1.0;
+  animation-name: bombDet;
+  animation-duration: 0.5s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+.BombPlantedPulse__Fast {
+  opacity: 1.0;
+  animation-name: bombDet;
+  animation-duration: 0.3s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+.BombPlantedLines__Slow {
+  animation-name: bombLines;
+  animation-duration: 0.8s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+.BombPlantedLines__Medium {
+  animation-name: bombLines;
+  animation-duration: 0.5s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+.BombPlantedLines__Fast {
+  animation-name: bombLines;
+  animation-duration: 0.3s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+#GameScore {
+  margin-top: 1px;
+  width: 100%;
+  height: 27px;
+  --disp: flex;
+  flex-direction: row;
+  --flow: row;
+}
+.GameScore__BGL {
+  width: 42px;
+  margin-right: 1px;
+  background-color: #00000099;
+  height: 27px;
+}
+.GameScore__BGR {
+  width: 42px;
+  background-color: #00000099;
+  height: 27px;
+}
+.TeamScoreL {
+  margin-top: -1px;
+  color: #B5D4EE;
+  mix-blend-mode: plus-lighter;
+}
+.TeamScoreR {
+  margin-top: -1px;
+  color: #EAD18A;
+  mix-blend-mode: plus-lighter;
+}
+.TeamScore {
+  --ha: center;
+  --va: center;
+  text-align: center;
+  font-size: 24px;
+  font-weight: 700;
+  padding-top: 1px;
+}
+.hrTop {
+  width: 100%;
+  height: 1px;
+  background-image: linear-gradient(270deg, #ffffff00 0%, #ffffff00 20%, #ffffff45 50%, #ffffff00 80%, #ffffff00 100%);
+  --va: start;
+}
+.JoinPanel--Animate-FadeIn {
+  opacity: 1.0;
+  animation-name: JoinPanel--Animate-FadeIn;
+  animation-duration: 0.6s;
+  animation-timing-function: linear;
+  animation-iteration-count: 1;
+}
+.JoinPanel--Animate-FadeOut {
+  opacity: 0.0;
+  animation-name: JoinPanel--Animate-FadeOut;
+  animation-duration: 0.6s;
+  animation-timing-function: linear;
+  animation-iteration-count: 1;
+}
+.JoinPanelRoot {
+  --disp: grid;
+  --ha: center;
+  transform: translatez(-10px);
+}
+.JoinPanel {
+  --disp: grid;
+  --ha: center;
+  width: 626px;
+  height: 60px;
+}
+.JoinPanelInner {
+  --x: 2px;
+  --y: 2px;
+  width: 622px;
+  height: 66px;
+}
+.Language_vietnamese p-csgohudteamcounter .JoinPanel p-label {
+  font-family: Arial, "Noto Sans";
+}
+#JoinTextCT {
+  font-size: 18px;
+  font-weight: 700;
+  --ha: center;
+  --va: start;
+  letter-spacing: 0.5px;
+  color: #B5D4EE;
+  margin-top: 2px;
+  text-shadow: 1px 1px 0px #000000cc;
+}
+#JoinTextT {
+  font-size: 18px;
+  font-weight: 700;
+  --ha: center;
+  --va: start;
+  letter-spacing: 0.5px;
+  color: #EAD18A;
+  margin-top: 2px;
+  text-shadow: 1px 1px 0px #000000cc;
+}
+#JoinTextBot {
+  font-size: 18px;
+  font-weight: 700;
+  --ha: center;
+  --va: start;
+  letter-spacing: 0.5px;
+  color: white;
+  margin-top: 2px;
+  text-shadow: 1px 1px 0px #000000cc;
+}
+.GameModeGunGameProgressive #TeamCounter {
+  --disp: flex;
+  flex-direction: column;
+  --flow: column;
+}
+/*@keyframes*/
+@keyframes Avatar__Sound--1Animate {
+  0% { opacity: 0.0; }
+  20% { opacity: 1.0; }
+  80% { opacity: 1.0; }
+  100% { opacity: 0.0; }
+}
+@keyframes Avatar__Sound--2Animate {
+  0% { opacity: 0.0; }
+  40% { opacity: 1.0; }
+  60% { opacity: 1.0; }
+  100% { opacity: 0.0; }
+}
+@keyframes bombDet {
+  0% { opacity: 0.5; }
+  50% { opacity: 1.0; }
+  100% { opacity: 0.5; }
+}
+@keyframes bombLines {
+  0% { opacity: 0.0; transform: scale3d( 1, 1, 1 ); }
+  50% { opacity: 1.0; transform: scale3d( 1.2, 1.2, 1 ); }
+  100% { opacity: 0.0; transform: scale3d( 1.4, 1.4, 1 ); }
+}
+@keyframes JoinPanel--Animate-FadeIn {
+  0% { opacity: 0.0; transform: translateY( -26px ); }
+  100% { opacity: 1.0; transform: translateY( 0px ); }
+}
+@keyframes JoinPanel--Animate-FadeOut {
+  0% { opacity: 1.0; transform: translateY( 0px ); }
+  100% { opacity: 0.0; transform: translateY( -26px ); }
+}

@@ -1,0 +1,406 @@
+/* converted by tools/export_ui.py from panorama/styles/hud/hudweaponpanel.css */
+p-csgohudweaponpanel {
+  --disp: flex;
+  flex-direction: column;
+  --flow: column;
+}
+p-csgohudweaponpanel p-label {
+  font-family: Stratum2, "Noto Sans";
+}
+.Language_vietnamese p-csgohudweaponpanel p-label {
+  font-family: Stratum2, "Noto Sans";
+}
+#WeaponPanelBottom {
+  height: 54px;
+}
+.WeaponPanel {
+  opacity: 1.0;
+  transform: translatey( 0px );
+  transition-property: opacity, transform;
+  transition-duration: .25s;
+  transition-timing-function: ease-in-out;
+}
+.WeaponPanel--Hidden {
+  opacity: 0;
+  transform: translatey( 10px );
+}
+.csgo-hud--cl-hud-color-0  .WeaponPanel-apply-hud-color {
+  --wash: rgba(232, 232, 232, 1);
+  --washtext: rgba(232, 232, 232, 1);
+}
+.csgo-hud--cl-hud-color-1  .WeaponPanel-apply-hud-color {
+  --wash: rgba(255, 255, 255, 1);
+  --washtext: rgba(255, 255, 255, 1);
+}
+.csgo-hud--cl-hud-color-2  .WeaponPanel-apply-hud-color {
+  --wash: rgba(150, 200, 255, 1);
+  --washtext: rgba(150, 200, 255, 1);
+}
+.csgo-hud--cl-hud-color-3  .WeaponPanel-apply-hud-color {
+  --wash: rgba(53, 110, 255, 1);
+  --washtext: rgba(53, 110, 255, 1);
+}
+.csgo-hud--cl-hud-color-4  .WeaponPanel-apply-hud-color {
+  --wash: rgba(200, 100, 255, 1);
+  --washtext: rgba(200, 100, 255, 1);
+}
+.csgo-hud--cl-hud-color-5  .WeaponPanel-apply-hud-color {
+  --wash: rgba(255, 41, 36, 1);
+  --washtext: rgba(255, 41, 36, 1);
+}
+.csgo-hud--cl-hud-color-6  .WeaponPanel-apply-hud-color {
+  --wash: rgba(255, 113, 36, 1);
+  --washtext: rgba(255, 113, 36, 1);
+}
+.csgo-hud--cl-hud-color-7  .WeaponPanel-apply-hud-color {
+  --wash: rgba(255, 247, 36, 1);
+  --washtext: rgba(255, 247, 36, 1);
+}
+.csgo-hud--cl-hud-color-8  .WeaponPanel-apply-hud-color {
+  --wash: rgba(62, 255, 36, 1);
+  --washtext: rgba(62, 255, 36, 1);
+}
+.csgo-hud--cl-hud-color-9  .WeaponPanel-apply-hud-color {
+  --wash: rgba(36, 255, 144, 1);
+  --washtext: rgba(36, 255, 144, 1);
+}
+.csgo-hud--cl-hud-color-10 .WeaponPanel-apply-hud-color {
+  --wash: rgba(255, 121, 153, 1);
+  --washtext: rgba(255, 121, 153, 1);
+}
+.csgo-hud--cl-hud-color-11 .WeaponPanel-apply-hud-color {
+  --wash: rgba(213, 226, 134, 1);
+  --washtext: rgba(213, 226, 134, 1);
+}
+.csgo-hud--cl-hud-color-0  .WeaponPanel-apply-hud-color-bg {
+  --wash: rgba(174, 174, 174, 1.0);
+  --washtext: rgba(174, 174, 174, 1);
+}
+.csgo-hud--cl-hud-color-1  .WeaponPanel-apply-hud-color-bg {
+  --wash: rgba(191, 191, 191, 1.0);
+  --washtext: rgba(191, 191, 191, 1);
+}
+.csgo-hud--cl-hud-color-2  .WeaponPanel-apply-hud-color-bg {
+  --wash: rgba(124, 156, 191, 1.0);
+  --washtext: rgba(124, 156, 191, 1);
+}
+.csgo-hud--cl-hud-color-3  .WeaponPanel-apply-hud-color-bg {
+  --wash: rgba(62, 99, 191, 1.0);
+  --washtext: rgba(62, 99, 191, 1);
+}
+.csgo-hud--cl-hud-color-4  .WeaponPanel-apply-hud-color-bg {
+  --wash: rgba(156, 92, 191, 1.0);
+  --washtext: rgba(156, 92, 191, 1);
+}
+.csgo-hud--cl-hud-color-5  .WeaponPanel-apply-hud-color-bg {
+  --wash: rgba(191, 55, 52, 1.0);
+  --washtext: rgba(191, 55, 52, 1);
+}
+.csgo-hud--cl-hud-color-6  .WeaponPanel-apply-hud-color-bg {
+  --wash: rgba(191, 101, 52, 1.0);
+  --washtext: rgba(191, 101, 52, 1);
+}
+.csgo-hud--cl-hud-color-7  .WeaponPanel-apply-hud-color-bg {
+  --wash: rgba(191, 186, 52, 1.0);
+  --washtext: rgba(191, 186, 52, 1);
+}
+.csgo-hud--cl-hud-color-8  .WeaponPanel-apply-hud-color-bg {
+  --wash: rgba(68, 191, 52, 1.0);
+  --washtext: rgba(68, 191, 52, 1);
+}
+.csgo-hud--cl-hud-color-9  .WeaponPanel-apply-hud-color-bg {
+  --wash: rgba(52, 191, 120, 1.0);
+  --washtext: rgba(52, 191, 120, 1);
+}
+.csgo-hud--cl-hud-color-10 .WeaponPanel-apply-hud-color-bg {
+  --wash: rgba(191, 106, 126, 1.0);
+  --washtext: rgba(191, 106, 126, 1);
+}
+.csgo-hud--cl-hud-color-11 .WeaponPanel-apply-hud-color-bg {
+  --wash: rgba(161, 170, 111, 1.0);
+  --washtext: rgba(161, 170, 111, 1);
+}
+.WeaponPanelTop {
+  --ha: end;
+  width: 100px;
+}
+.WeaponPanelTop__Icon {
+  --vis: none;
+  mix-blend-mode: plus-lighter;
+}
+.WeaponPanelTop__Icon--Defuse {
+  --x: 20px;
+  --y: -3px;
+  height: 45px;
+}
+.WeaponPanelTop__Icon--Show {
+  --vis: initial;
+}
+#WeaponPanelBottomBG {
+  height: 100%;
+  width: 100%;
+  opacity: 1.0;
+  --disp: flex;
+  flex-direction: row;
+  --flow: row;
+  --ha: end;
+  background-image: linear-gradient(270deg, #00000000 0%, #000000BB 10%, #000000CC 40%, #000000CC 70%, #00000000 100%);
+}
+#WeaponPanelBottomBGGradient {
+  height: 100%;
+  width: 40%;
+}
+#WeaponPanelBottomBGSolid {
+  height: 100%;
+  width: 60%;
+}
+#WeaponPanelBottomContent {
+  height: 100%;
+  --disp: flex;
+  flex-direction: row;
+  --flow: row;
+  --ha: end;
+}
+.Kills {
+  height: 100%;
+}
+.Kills__Count {
+  --disp: flex;
+  flex-direction: row;
+  --flow: row;
+  --ha: end;
+  padding-top: 4px;
+}
+.Kills__Count--RightLeftFlow {
+  --disp: flex;
+  flex-direction: row-reverse;
+  --flow: row-reverse;
+}
+.Kills__Count--Hidden {
+  --vis: none;
+}
+.Kills__Icon {
+  background-image: url("ui/images/hud/weaponpanel/kill_icon.png");
+  background-size: 100% 100%;
+  width: 24px;
+  height: 24px;
+  margin-left: 1px;
+}
+.Kills__Icon--Headshot {
+  background-image: url("ui/images/hud/weaponpanel/kill_icon_headshot.png");
+}
+.Kills__Icon--Outline {
+  background-image: url("ui/images/hud/weaponpanel/kill_icon_outline.png");
+}
+.Kills__Icon--Hidden {
+  opacity: 0.0;
+}
+.Kills__Icon--Animate {
+  animation-name: KillIconShowAnim;
+  animation-duration: .33s;
+  animation-delay: 0s;
+  animation-timing-function: linear;
+  animation-iteration-count: 1;
+}
+.Kills__Text {
+  font-weight: 700;
+  font-size: 24px;
+  color: white;
+  letter-spacing: 0px;
+}
+.Kills__KillEater {
+  --disp: flex;
+  flex-direction: row;
+  --flow: row;
+  --va: end;
+  --ha: end;
+}
+.Kills__KillEater--Hidden {
+  --vis: none;
+}
+.Kills__KillEaterText {
+  font-weight: 700;
+  font-size: 16px;
+  color: #ffffff;
+  letter-spacing: 0px;
+}
+.Ammo {
+  width: 125px;
+}
+.Ammo--Hidden {
+  opacity: 0.0;
+}
+.Ammo__Clip, .Ammo__Total {
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0px;
+  text-align: right;
+}
+.Ammo__Clip {
+  --x: 4px;
+  --y: 0px;
+  width: 72px;
+  font-size: 44px;
+  text-shadow: 0px 0px 3px #000000DD;
+}
+.Ammo__Total {
+  --x: 60px;
+  --y: 6px;
+  width: 60px;
+  font-size: 22px;
+  text-shadow: 0px 0px 3px #000000DD;
+}
+.Ammo__Burst {
+  --disp: flex;
+  flex-direction: row;
+  --flow: row;
+  --x: 74px;
+  --y: 8px;
+  --vis: none;
+  margin-left: 4px;
+}
+.Ammo__Burst--Burst, .Ammo__Burst--Single {
+  --vis: initial;
+}
+.Ammo__BurstIcon {
+  background-image: url("ui/images/icons/ui/bullet_burst.svg");
+  background-size: contain;
+  background-repeat: no-repeat;
+  width: 18px;
+  height: 18px;
+  margin-right: 2px;
+  padding: 22px;
+  --ish: 0px 0px 1px #00000044;
+  --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur));
+}
+.Ammo__Burst--Single .Ammo__BurstIcon {
+  background-image: url("ui/images/icons/ui/bullet_burst_outline.svg");
+  opacity: 0.9;
+}
+.WeaponPanel--Simple .Ammo__Burst {
+  --vis: none;
+}
+.AmmoAnim {
+  width: 95px;
+  height: 100%;
+}
+.WeaponPanel--Simple .AmmoAnim {
+  opacity: 0;
+  margin-right: -60px;
+}
+.AmmoAnim__Bullets {
+  width: 100%;
+  height: 100%;
+}
+.AmmoAnim__Bullets--Hidden {
+  --vis: none;
+}
+.AmmoAnim__BulletIcon {
+  width: 16px;
+  --y: 24px;
+  --ish: 0px 0px 1px #00000022;
+  --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur));
+}
+.AmmoAnim__BulletIcon--Red {
+  --wash: rgba(255, 0, 0, 1);
+  --washtext: rgba(255, 0, 0, 1);
+}
+.AmmoAnim__BulletIcon--Hidden {
+  --vis: none;
+}
+.AmmoAnim__BulletIcon--Pos1 {
+  --x: 45px;
+}
+.AmmoAnim__BulletIcon--Pos2 {
+  --x: 35px;
+}
+.AmmoAnim__BulletIcon--Pos3 {
+  --x: 25px;
+}
+.AmmoAnim__BulletIcon--Pos4 {
+  --x: 15px;
+}
+.AmmoAnim__BulletIcon--Pos5 {
+  --x: 5px;
+}
+.AmmoAnim__BulletIcon--Anim {
+  animation-name: BulletAnim;
+  animation-duration: 0.13s;
+  animation-timing-function: linear;
+  animation-iteration-count: 1;
+}
+.AmmoAnim__BulletIcon--Pos5.AmmoAnim__BulletIcon--Anim {
+  animation-name: BulletReloadAnim;
+}
+.AmmoAnim__Shells {
+  width: 100%;
+  height: 100%;
+}
+.AmmoAnim__ShellIcon {
+  width: 16px;
+  --x: 45px;
+  --y: 20px;
+  --vis: none;
+}
+.AmmoAnim__ShellIcon--Red {
+  --wash: rgba(255, 0, 0, 1);
+  --washtext: rgba(255, 0, 0, 1);
+}
+.AmmoAnim__ShellIcon--Anim {
+  --vis: initial;
+  opacity: 0.0;
+  animation-name: ShellAnim;
+  animation-duration: 0.5s;
+  animation-timing-function: linear;
+  animation-iteration-count: 1;
+}
+.AmmoAnim__Grenades {
+  --disp: flex;
+  flex-direction: row-reverse;
+  --flow: row-reverse;
+  --ha: center;
+  --va: center;
+  padding: 5px;
+}
+.AmmoAnim__Grenades--Hidden {
+  --vis: none;
+}
+.AmmoAnim_GrenadeIcon {
+  width: 20px;
+  margin-left: 5px;
+  transform: rotate( 20deg );
+  --wash: rgba(255, 255, 255, 1);
+  --washtext: rgba(255, 255, 255, 1);
+}
+.AmmoAnim_GrenadeIcon--Hidden {
+  --vis: none;
+}
+.SteamInputGlyphsActive p-csgohudweaponpanel p-ccsgosteaminputaction.ControllerConnected, p-csgohudweaponpanel p-ccsgosteaminputaction {
+  --vis: none;
+}
+.SteamInputGlyphsActive p-csgohudweaponpanel.WeaponPanel--HasAltFireMode p-ccsgosteaminputaction.ControllerConnected {
+  --vis: initial;
+}
+p-csgohudweaponpanel .steam-button-glyph {
+  width: 24px;
+  height: 24px;
+}
+/*@keyframes*/
+@keyframes KillIconShowAnim {
+  0% { opacity: 0; scale: 0.4; }
+  40% { opacity: 1; scale: 1.25; }
+  100% { opacity: 1; scale: 1; }
+}
+@keyframes BulletAnim {
+  0% { transform: translateX(-10px); }
+  100% { transform: translateX(0px); }
+}
+@keyframes BulletReloadAnim {
+  0% { opacity: 0.0; transform: translateX(-20px); }
+  100% { opacity: 1.0; transform: translateX(0px); }
+}
+@keyframes ShellAnim {
+  0% { opacity: 1.0; transform: rotate( 0deg ) translateY( -120px ) rotate( 0deg ) translateY( 120px ); }
+  25% { opacity: 1.0; transform: rotate( -120deg ) translateY( -120px ) rotate( 50deg ) translateY( 120px ); }
+  100% { opacity: 0.0; transform: rotate( -150deg ) translateY( -120px ) rotate( 90deg ) translateY( 120px ); }
+}

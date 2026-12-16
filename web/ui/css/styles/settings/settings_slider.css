@@ -1,0 +1,65 @@
+/* converted by tools/export_ui.py from panorama/styles/settings/settings_slider.css */
+p-csgosettingsslider {
+  height: 48px;
+  --disp: flex;
+  flex-direction: row;
+  --flow: row;
+  width: 100%;
+  --va: center;
+}
+#Title {
+  --fpf-width: 1.0;
+  width: 100%;
+  min-width: 0;
+}
+#Slider {
+  width: 25.5%;
+  margin-right: 10px;
+  --va: center;
+}
+#SliderTrackProgress[disabled], #SliderThumb[disabled], .setting-disabled #SliderThumb, .setting-disabled #SliderTrackProgress {
+  --vis: none;
+}
+p-textentry#Value {
+  width: 80px;
+  text-align: center;
+  color: #ccccccff;
+  font-family: Stratum2, "Noto Sans", sans-serif, "Noto Sans";
+  font-weight: 700;
+  font-size: 20px;
+  padding: 5px, 0px, 0px;
+  padding-left: 10px;
+  border-radius: 2px;
+  border: 2px solid #cccccc15;
+}
+#ControllerSettings p-textentry#Value {
+  width: 64px;
+}
+p-textentry#Value:hover {
+  box-shadow: none;
+  background-image: linear-gradient(270deg, #000000ff 0%, #00000000 0%, #00000050 100%);
+}
+p-textentry#Value:focus {
+  box-shadow: none;
+  background-image: linear-gradient(270deg, #00000080 0%, #00000060 0%, #00000080 100%);
+}
+p-textentry#Value[disabled] {
+  --vis: none;
+}
+.setting-toggle {
+  --vis: none;
+  padding-right: 10px;
+  --va: center;
+}
+.setting-toggle[selected] .TickBox {
+  --x: 0px;
+  --y: 0px;
+}
+.CSGOSettingsSlider__hidevalue #Slider {
+  width: 100%;
+}
+.CSGOSettingsSlider__hidevalue #Value {
+  --vis: none;
+}
+/*@keyframes*/
+

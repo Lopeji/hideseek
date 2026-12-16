@@ -1,0 +1,2158 @@
+/* converted by tools/export_ui.py from panorama/styles/csgostyles.css */
+p-label, p-textentry {
+  font-family: "Noto Sans", sans-serif, "Noto Sans";
+  text-overflow: clip;
+}
+p-label.MonoNumbersFont, p-textentry.MonoNumbersFont {
+  font-family: "Stratum2 Regular Monodigit", "Noto Sans";
+}
+.stratum-font {
+  font-family: Stratum2, "Noto Sans";
+}
+.mono-spaced-font {
+  font-family: "Stratum2 Regular Monodigit", "Noto Sans";
+}
+.mono-spaced-font-bold {
+  font-family: "Stratum2 Bold Monodigit", "Noto Sans";
+}
+.fontSize-xxxl {
+  font-size: 64px;
+}
+.fontSize-xxl {
+  font-size: 40px;
+}
+.fontSize-xl {
+  font-size: 32px;
+}
+.fontSize-l {
+  font-size: 24px;
+}
+.fontSize-ml {
+  font-size: 20px;
+}
+.fontSize-m {
+  font-size: 18px;
+}
+.fontSize-sm {
+  font-size: 16px;
+}
+.fontSize-s {
+  font-size: 12px;
+}
+.fontSize-xs {
+  font-size: 8px;
+}
+.fontWeight-Bold {
+  font-weight: 700;
+}
+.fontWeight-Medium {
+  font-weight: 500;
+}
+.fontWeight-Light {
+  font-weight: lighter;
+}
+.fontcolor-white {
+  color: white;
+}
+.text-align-center {
+  text-align: center;
+}
+.text-align-right {
+  text-align: right;
+}
+.text-align-left {
+  text-align: left;
+}
+.text-uppercase {
+  text-transform: uppercase;
+}
+.text-letterspace-2px {
+  letter-spacing: 2px;
+}
+.positiveColor {
+  --wash: rgba(76, 175, 80, 1);
+  --washtext: rgba(76, 175, 80, 1);
+}
+.operationColor {
+  --wash: rgba(129, 41, 211, 1);
+  --washtext: rgba(129, 41, 211, 1);
+}
+.negativeColor {
+  --wash: rgba(194, 27, 27, 1);
+  --washtext: rgba(194, 27, 27, 1);
+}
+.blueColor {
+  --wash: rgba(50, 129, 172, 1);
+  --washtext: rgba(50, 129, 172, 1);
+}
+.warningColor {
+  --wash: rgba(177, 175, 45, 1);
+  --washtext: rgba(177, 175, 45, 1);
+}
+.clearWashColor {
+  --wash: none;
+}
+.csgo-hud--cl-hud-color-0  .cl-hud-color {
+  color: #e8e8e8;
+}
+.csgo-hud--cl-hud-color-1  .cl-hud-color {
+  color: #ffffff;
+}
+.csgo-hud--cl-hud-color-2  .cl-hud-color {
+  color: #96c8ff;
+}
+.csgo-hud--cl-hud-color-3  .cl-hud-color {
+  color: #356eff;
+}
+.csgo-hud--cl-hud-color-4  .cl-hud-color {
+  color: #c864ff;
+}
+.csgo-hud--cl-hud-color-5  .cl-hud-color {
+  color: #ff2924;
+}
+.csgo-hud--cl-hud-color-6  .cl-hud-color {
+  color: #ff7124;
+}
+.csgo-hud--cl-hud-color-7  .cl-hud-color {
+  color: #fff724;
+}
+.csgo-hud--cl-hud-color-8  .cl-hud-color {
+  color: #3eff24;
+}
+.csgo-hud--cl-hud-color-9  .cl-hud-color {
+  color: #24ff90;
+}
+.csgo-hud--cl-hud-color-10 .cl-hud-color {
+  color: #ff7999;
+}
+.csgo-hud--cl-hud-color-11 .cl-hud-color {
+  color: #d5e286;
+}
+.csgo-hud--cl-hud-color-0  .cl-hud-background-color {
+  background-color: #e8e8e8;
+}
+.csgo-hud--cl-hud-color-1  .cl-hud-background-color {
+  background-color: #ffffff;
+}
+.csgo-hud--cl-hud-color-2  .cl-hud-background-color {
+  background-color: #96c8ff;
+}
+.csgo-hud--cl-hud-color-3  .cl-hud-background-color {
+  background-color: #356eff;
+}
+.csgo-hud--cl-hud-color-4  .cl-hud-background-color {
+  background-color: #c864ff;
+}
+.csgo-hud--cl-hud-color-5  .cl-hud-background-color {
+  background-color: #ff2924;
+}
+.csgo-hud--cl-hud-color-6  .cl-hud-background-color {
+  background-color: #ff7124;
+}
+.csgo-hud--cl-hud-color-7  .cl-hud-background-color {
+  background-color: #fff724;
+}
+.csgo-hud--cl-hud-color-8  .cl-hud-background-color {
+  background-color: #3eff24;
+}
+.csgo-hud--cl-hud-color-9  .cl-hud-background-color {
+  background-color: #24ff90;
+}
+.csgo-hud--cl-hud-color-10 .cl-hud-background-color {
+  background-color: #ff7999;
+}
+.csgo-hud--cl-hud-color-11 .cl-hud-background-color {
+  background-color: #d5e286;
+}
+.csgo-hud--cl-hud-color-0  .cl-hud-wash-color {
+  --wash: rgba(232, 232, 232, 1);
+  --washtext: rgba(232, 232, 232, 1);
+}
+.csgo-hud--cl-hud-color-1  .cl-hud-wash-color {
+  --wash: rgba(255, 255, 255, 1);
+  --washtext: rgba(255, 255, 255, 1);
+}
+.csgo-hud--cl-hud-color-2  .cl-hud-wash-color {
+  --wash: rgba(150, 200, 255, 1);
+  --washtext: rgba(150, 200, 255, 1);
+}
+.csgo-hud--cl-hud-color-3  .cl-hud-wash-color {
+  --wash: rgba(53, 110, 255, 1);
+  --washtext: rgba(53, 110, 255, 1);
+}
+.csgo-hud--cl-hud-color-4  .cl-hud-wash-color {
+  --wash: rgba(200, 100, 255, 1);
+  --washtext: rgba(200, 100, 255, 1);
+}
+.csgo-hud--cl-hud-color-5  .cl-hud-wash-color {
+  --wash: rgba(255, 41, 36, 1);
+  --washtext: rgba(255, 41, 36, 1);
+}
+.csgo-hud--cl-hud-color-6  .cl-hud-wash-color {
+  --wash: rgba(255, 113, 36, 1);
+  --washtext: rgba(255, 113, 36, 1);
+}
+.csgo-hud--cl-hud-color-7  .cl-hud-wash-color {
+  --wash: rgba(255, 247, 36, 1);
+  --washtext: rgba(255, 247, 36, 1);
+}
+.csgo-hud--cl-hud-color-8  .cl-hud-wash-color {
+  --wash: rgba(62, 255, 36, 1);
+  --washtext: rgba(62, 255, 36, 1);
+}
+.csgo-hud--cl-hud-color-9  .cl-hud-wash-color {
+  --wash: rgba(36, 255, 144, 1);
+  --washtext: rgba(36, 255, 144, 1);
+}
+.csgo-hud--cl-hud-color-10 .cl-hud-wash-color {
+  --wash: rgba(255, 121, 153, 1);
+  --washtext: rgba(255, 121, 153, 1);
+}
+.csgo-hud--cl-hud-color-11 .cl-hud-wash-color {
+  --wash: rgba(213, 226, 134, 1);
+  --washtext: rgba(213, 226, 134, 1);
+}
+.csgo-hud--cl_hud_background_alpha {
+  opacity: .5;
+}
+p-label {
+  color: #ccccccff;
+  font-size: 18px;
+  font-weight: lighter;
+  --va: center;
+  letter-spacing: 1px;
+}
+p-label.Positive {
+  color: #558927;
+}
+p-label.Blue {
+  color: #3281ac;
+}
+p-label.Disabled {
+  color: #666666;
+}
+p-label.Negative {
+  color: #c21b1b;
+}
+p-label.Warning {
+  color: #b1af2d;
+}
+a:hover {
+  text-decoration: underline;
+}
+b {
+  font-weight: 700;
+}
+i {
+  font-style: italic;
+}
+strong {
+  font-weight: 700;
+}
+em {
+  font-style: italic;
+}
+pre {
+  font-family: monospace;
+}
+.player-card-tooltip-icon {
+  width: 16px;
+  height: 16px;
+}
+p-csgoavatarimage {
+  --va: center;
+  width: 64px;
+  height: 64px;
+  background-image: linear-gradient(180deg, #3281AC 0%, #0D354A 100%);
+}
+p-csgoavatarimage .AvatarImage {
+  width: 100%;
+  height: 100%;
+}
+p-dropdown, p-csgosettingsenumdropdown {
+  background-image: url("ui/images/icons/ui/expand.svg");
+  background-repeat: no-repeat;
+  background-position: right 32px 50%;
+  background-size: 16px 16px;
+  background-image: linear-gradient(270deg, #00000000 0%, #00000000 100%, #00000010 100%);
+  margin: 8px;
+  --va: center;
+  --ha: end;
+  height: 36px;
+  min-width: 32px;
+  z-index: 1;
+  transition-property: --br;
+  transition-duration: .25s;
+  transition-timing-function: ease-in-out;
+}
+p-dropdown:hover, p-csgosettingsenumdropdown:hover {
+  background-image: linear-gradient(270deg, #00000000 0%, #00000050 0%, #00000050 100%);
+  transition-property: --br;
+  transition-duration: .25s;
+  transition-timing-function: ease-in-out;
+}
+p-dropdown:focus, p-csgosettingsenumdropdown:focus {
+  box-shadow: none;
+  background-image: linear-gradient(270deg, #00000000 0%, #00000030 0%, #00000030 100%);
+}
+p-dropdown:not([disabled]):hover, p-csgosettingsenumdropdown:not([disabled]):hover {
+  transition-property: --br;
+  transition-duration: .25s;
+  transition-timing-function: ease-in-out;
+}
+p-dropdown:focus .TickBox, p-csgosettingsenumdropdown:focus .TickBox {
+  text-overflow: clip;
+  white-space: nowrap;
+}
+p-dropdown:focus, p-csgosettingsenumdropdown:focus {
+  transition-property: --br;
+  transition-duration: .25s;
+  transition-timing-function: ease-in-out;
+}
+p-dropdown[disabled], p-csgosettingsenumdropdown[disabled] {
+  background-image: none;
+}
+p-dropdown.DropDownMenuVisible:focus, p-csgosettingsenumdropdown.DropDownMenuVisible:focus {
+  background-image: linear-gradient(270deg, #00000000 0%, #00000050 0%, #00000050 100%);
+}
+p-dropdown p-label, p-csgosettingsenumdropdown p-label {
+  padding: 8px 12px;
+  margin-right: 32px;
+  --va: center;
+  font-size: 16px;
+  color: #ffffff;
+  font-weight: 700;
+  text-transform: uppercase;
+  transition-property: color;
+  transition-duration: 0.15s;
+  transition-timing-function: linear;
+}
+p-dropdown:not([disabled]):hover p-label, p-csgosettingsenumdropdown:not([disabled]):hover p-label {
+  color: White;
+  transition-property: color;
+  transition-duration: 0.20s;
+  transition-timing-function: ease-in-out;
+}
+p-dropdown:focus p-label, p-csgosettingsenumdropdown:focus p-label {
+  color: #3E3E3E;
+}
+p-dropdownmenu {
+  width: auto;
+  transform: translateY(-40px);
+  --disp: flex;
+  flex-direction: column;
+  --flow: column;
+  overflow: visible auto;
+  max-height: 665px;
+  padding: 16px 0px;
+  background-color: rgba(44, 44, 44, 0.98);
+  opacity: 0.0;
+  z-index: 0;
+  --vis: none;
+  transition-property: opacity, transform;
+  transition-duration: 0.15s;
+  transition-timing-function: ease-in;
+}
+p-dropdownmenu p-label {
+  width: auto;
+  padding: 10px 24px;
+  font-size: 16px;
+  font-weight: lighter;
+  z-index: 0;
+  opacity: 1;
+}
+p-dropdownmenu p-label:hover {
+  background-image: linear-gradient(90deg, #00000080 0%, #00000000 100%);
+}
+p-dropdownmenu.DropDownMenuVisible {
+  opacity: 1.0;
+  --vis: initial;
+  box-shadow: #000000aa 0px 0px 8px 4px;
+  border-radius: 2px;
+  max-height: 444px;
+  transition-property: box-shadow;
+  transform: translateY(0px);
+}
+p-dropdown .Width-250, p-dropdownmenu .Width-250, p-dropdownmenu.Width-250 p-label {
+  min-width: 250px;
+}
+p-dropdown .Width-300, p-dropdownmenu .Width-300, p-dropdownmenu.Width-300 p-label {
+  min-width: 300px;
+}
+p-dropdown .Width-350, p-dropdownmenu .Width-350, p-dropdownmenu.Width-350 p-label {
+  min-width: 350px;
+}
+p-dropdownmenubackground {
+  width: 100%;
+  height: 100%;
+}
+p-dropdownmenu .InlineImage {
+  --va: center;
+}
+p-csgosettingsenumdropdown .InlineImage {
+  width: 32px;
+  height: 32px;
+}
+.op-mainmenu__missions p-dropdown:focus, .op-mainmenu__missions p-dropdown.DropDownMenuVisible:focus, .op-mainmenu__missions p-csgosettingsenumdropdown.DropDownMenuVisible:focus {
+  background-color: rgba(0, 0, 0, 0.2);
+}
+.op_mainmenu__dropdown:hover, .op-mainmenu__missions p-dropdown:hover, .op-mainmenu__missions p-dropdown:hover:focus {
+  --ha: start;
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.15);
+  transition-property: background-color;
+  transition-duration: 0.20s;
+  transition-timing-function: ease-in-out;
+}
+p-verticalscrollbar, p-htmlverticalscrollbar {
+  width: 8px;
+  margin: 4px, 8px, 4px 8px;
+  height: 100%;
+  opacity: .4;
+  --ha: end;
+  --va: center;
+  transition-property: transform, opacity;
+  mix-blend-mode: screen;
+}
+p-verticalscrollbar:hover, p-htmlverticalscrollbar:hover {
+  opacity: .6;
+}
+p-verticalscrollbar .ScrollThumb, p-htmlverticalscrollbar .ScrollThumb {
+  width: 8px;
+  min-height: 32px;
+  opacity: .4;
+  background-color: white;
+  transition-property: translate;
+  border-radius: 2px;
+  transition-property: opacity, transform;
+  transition-duration: 0.1s;
+  transition-timing-function: linear;
+}
+p-verticalscrollbar:hover .ScrollThumb, p-htmlverticalscrollbar:hover .ScrollThumb {
+  opacity: .6;
+}
+p-verticalscrollbar:active .ScrollThumb, p-htmlverticalscrollbar:active .ScrollThumb {
+  opacity: .6;
+}
+p-horizontalscrollbar, p-htmlhorizontalscrollbar {
+  height: 8px;
+  width: 100%;
+  opacity: .4;
+  --ha: start;
+  --va: end;
+  transition-property: transform, opacity;
+  mix-blend-mode: screen;
+}
+p-horizontalscrollbar:hover, p-htmlhorizontalscrollbar:hover {
+  opacity: .6;
+}
+p-horizontalscrollbar .ScrollThumb, p-htmlhorizontalscrollbar .ScrollThumb {
+  height: 8px;
+  min-width: 32px;
+  background-color: white;
+  opacity: .4;
+  transition-property: translate;
+  border-radius: 2px;
+  transition-property: background-color, transform;
+  transition-duration: 0.1s;
+  transition-timing-function: linear;
+}
+p-horizontalscrollbar:hover .ScrollThumb, p-htmlhorizontalscrollbar:hover .ScrollThumb {
+  opacity: .6;
+}
+p-horizontalscrollbar:active .ScrollThumb, p-htmlhorizontalscrollbar:active .ScrollThumb {
+  opacity: .6;
+}
+p-verticalscrollbar, p-verticalscrollbar .ScrollThumb, p-horizontalscrollbar, p-horizontalscrollbar .ScrollThumb
+p-htmlhorizontalscrollbar, p-htmlhorizontalscrollbar .ScrollThumb, p-htmlverticalscrollbar, p-htmlverticalscrollbar .ScrollThumb {
+  transition-duration: 0.20s;
+  transition-timing-function: ease-in-out;
+}
+p-verticalscrollbar.MouseDown, p-verticalscrollbar.MouseDown .ScrollThumb, p-horizontalscrollbar.MouseDown, p-horizontalscrollbar.MouseDown .ScrollThumb
+p-htmlhorizontalscrollbar.MouseDown, p-htmlhorizontalscrollbar.MouseDown .ScrollThumb, p-htmlverticalscrollbar.MouseDown, p-htmlverticalscrollbar.MouseDown .ScrollThumb {
+  transition-duration: 0.0s;
+}
+.ContextMenu {
+  width: 100%;
+  height: 100%;
+  opacity: 1.0;
+  transform: scaleX( 1);
+  z-index: 10000100;
+  --vis: initial;
+  transition-property: opacity, transform;
+  transition-duration: 0.2s;
+  transition-timing-function: ease-in-out;
+}
+.ContextMenu.Destructing {
+  transform: translatex( 0px );
+  opacity: 0.0;
+  transition-property: opacity, transform;
+  transition-duration: 0.2s;
+  transition-timing-function: ease-in-out;
+}
+p-simplecontextmenu .ContextMenuBody {
+  padding: 8px 0px;
+  --disp: flex;
+  flex-direction: column;
+  --flow: column;
+  width: auto;
+  background-color: rgba(44, 44, 44, 0.98);
+  opacity: 1;
+  box-shadow: #000000aa 0px 0px 8px 4px;
+  border-radius: 2px;
+}
+p-simplecontextmenu .ContextMenuBody p-button, .ContextMenuItem p-button {
+  --ha: start;
+  max-width: 340px;
+  padding: 16px 32px;
+  background-image: linear-gradient(90deg, #00000000 0%, #00000000 100%);
+}
+p-simplecontextmenu .ContextMenuBody p-button.TopSeparator, .ContextMenuItem p-button.TopSeparator {
+  border-top: 1px solid rgb(68, 68, 68);
+}
+p-simplecontextmenu .ContextMenuBody p-button.BottomSeparator, .ContextMenuItem p-button.BottomSeparator {
+  border-bottom: 1px solid rgb(68, 68, 68);
+}
+p-simplecontextmenu .ContextMenuBody p-button.NoAction, .ContextMenuItem p-button.NoAction {
+  --br: .25;
+  --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur));
+}
+p-simplecontextmenu .ContextMenuBody p-label, .ContextMenuItem p-label {
+  --ha: start;
+  --va: center;
+  font-weight: 500;
+  font-size: 16px;
+  min-width: 200px;
+  --fpf-width: 1.0;
+  width: 100%;
+  min-width: 0;
+  max-height: 24px;
+  transition-property: --br;
+  transition-duration: 0.2s;
+}
+p-simplecontextmenu .ContextMenuBody p-image, .ContextMenuItem p-image {
+  height: 28px;
+  aspect-ratio: 1;
+  width: auto;
+  --va: center;
+  margin: 0px 6px 0px 4px;
+  --br: .7;
+  --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur));
+}
+p-simplecontextmenu .ContextMenuBody .Icon p-image, .ContextMenuItem .Icon p-image {
+  height: 18px;
+  --va: end;
+  margin-right: 12px;
+}
+p-simplecontextmenu .ContextMenuBody p-button:not(.NoAction):not([disabled]):hover, .ContextMenuItem p-button:not(.NoAction):not([disabled]):hover {
+  background-image: linear-gradient(90deg, #00000080 0%, #00000000 100%);
+}
+p-simplecontextmenu .ContextMenuBody p-button[disabled] p-label, p-simplecontextmenu .ContextMenuBody p-button[disabled] p-image, .ContextMenuItem p-button[disabled] p-label, .ContextMenuItem p-button[disabled] p-image {
+  color: #444444;
+}
+p-contextmenucustomlayout .ContextMenuBody, .ContextMenuItem {
+  padding: 8px 0px;
+  --disp: flex;
+  flex-direction: column;
+  --flow: column;
+  background-image: linear-gradient(180deg, #CFDAE0 0%, #88959A 100%);
+  border-radius: 2px;
+  opacity: 1;
+  box-shadow: #000000BB -4px -4px 8px 8px;
+  height: auto;
+  width: auto;
+}
+.contextmenu-label-with-image {
+  margin-left: 16px;
+}
+p-togglebutton {
+  transition-property: background-color, box-shadow, color;
+  transition-duration: 0.25s;
+  transition-timing-function: ease-in-out;
+}
+p-togglebutton .TickBox {
+  width: 18px;
+  height: 18px;
+  --x: 0px;
+  --y: 0px;
+  --va: center;
+  background-color: #1e2d3d;
+  border-radius: 20%;
+  z-index: 1;
+  box-shadow: #00000055 -2px -2px 2px 4px;
+  transition-property: background-color, box-shadow, color, border, translate;
+  transition-duration: 0.20s;
+  transition-timing-function: ease-in-out;
+}
+p-togglebutton[selected] .TickBox {
+  --x: 16px;
+  --y: 0px;
+  height: 18px;
+  background-color: #3281AC;
+  box-shadow: #000000FF 0px 0px 3px 0px;
+  transition-property: translate, background-color;
+  transition-duration: 0.2s;
+  transition-timing-function: linear;
+}
+p-togglebutton .Capsule {
+  --va: center;
+  border-radius: 10%;
+  height: 14px;
+  width: 32px;
+  box-shadow: inset #000000FF 0px 0px 2px 0px;
+  background-color: #14202b;
+  z-index: 0;
+  transition-property: background-color;
+  transition-duration: 0.2s;
+  transition-timing-function: linear;
+}
+p-togglebutton[selected] .Capsule {
+  background-color: #3281ac40;
+  transition-property: background-color;
+  transition-duration: 0.2s;
+  transition-timing-function: linear;
+}
+p-togglebutton p-label {
+  --x: 42px;
+  --y: 0px;
+  font-size: 16px;
+  color: white;
+  font-weight: lighter;
+  --va: center;
+  transition-property: color;
+  transition-duration: 0.2s;
+  transition-timing-function: linear;
+}
+p-togglebutton[disabled] p-label {
+  color: white;
+}
+p-togglebutton[disabled] {
+  --wash: rgba(90, 90, 90, 1.0);
+  --washtext: rgba(90, 90, 90, 1);
+}
+p-togglebutton[disabled][selected] .TickBox {
+  background-color: #14202b;
+}
+p-togglebutton.ExpandCollapseToggleButton {
+  margin: 0px;
+  padding: 0px;
+}
+.ExpandCollapseToggleButton .TickBox {
+  margin: 0px;
+  padding: 0px;
+  width: 19px;
+  height: 19px;
+  --va: center;
+  background-image: url("ui/images/control_icons/expand_collapse.vtf");
+  background-size: 100% 100%;
+  background-color: none;
+  box-shadow: none;
+  border: 0px solid transparent;
+  --wash: rgba(136, 136, 136, 1);
+  --washtext: rgba(136, 136, 136, 1);
+  transform: rotate( -90deg );
+  transition-property: transform;
+  transition-duration: 0.2s;
+}
+.ExpandCollapseToggleButton:hover .TickBox {
+  border: 0px solid transparent;
+}
+.ExpandCollapseToggleButton[selected] .TickBox {
+  width: 19px;
+  height: 19px;
+  --va: center;
+  background-image: url("ui/images/control_icons/expand_collapse.vtf");
+  background-size: 100% 100%;
+  background-color: none;
+  box-shadow: none;
+  border: 0px solid transparent;
+  --wash: rgba(136, 136, 136, 1);
+  --washtext: rgba(136, 136, 136, 1);
+  transform: rotate( 0deg );
+  transition-property: transform;
+  transition-duration: 0.2s;
+}
+p-radiobutton {
+  background-color: none;
+  --disp: flex;
+  flex-direction: row;
+  --flow: row;
+  color: white;
+  transition-property: background-color, box-shadow, color, --br;
+  transition-duration: 0.25s;
+  transition-timing-function: ease-in-out;
+}
+.RadioBox {
+  min-width: 20px;
+  min-height: 20px;
+  border-radius: 50%;
+  background-image: radial-gradient(ellipse 10% 10% at 50% 50%, #000000 0%, #000000 100%);
+  border: 2px solid #5e686966;
+  box-shadow: #00000055 -2px -2px 1px 4px;
+  transition-property: background-color, box-shadow, color, border;
+  transition-duration: 0.20s;
+  transition-timing-function: ease-in-out;
+}
+p-radiobutton[selected] .RadioBox {
+  background-image: radial-gradient(ellipse 50% 50% at 50% 50%, #e7f6f5 0%, #333399 100%);
+  border: 3px solid #000000;
+  box-shadow: #5b62bf77 -3px -3px 6px 6px;
+  transition-property: background-color;
+  transition-duration: 0.5s;
+  transition-timing-function: ease-in-out;
+}
+p-radiobutton:hover .RadioBox {
+  border: 2px solid white;
+}
+p-radiobutton[selected]:hover .RadioBox {
+  border: 3px solid black;
+}
+p-radiobutton p-label, p-radiobutton[disabled] p-label {
+  color: White;
+  margin-left: 8px;
+  font-size: 16px;
+  transition-property: color;
+  transition-duration: 0.2s;
+  transition-timing-function: linear;
+}
+p-radiobutton[selected] p-label {
+  color: white;
+  transition-property: color;
+  transition-duration: 0.2s;
+  transition-timing-function: linear;
+}
+p-radiobutton:not([disabled]):hover p-label {
+  color: white;
+  transition-property: color;
+  transition-duration: 0.2s;
+  transition-timing-function: linear;
+}
+p-radiobutton[disabled] .RadioBox {
+  color: transparent;
+  box-shadow: #33333377 -4px -4px 8px 8px;
+  background-color: #00000000;
+}
+p-radiobutton[disabled][selected] .RadioBox {
+  background-image: radial-gradient(ellipse 50% 50% at 50% 50%, #e7f6f533 0%, #33339933 100%);
+}
+.ExternalIcon {
+  background-image: url("ui/images/control_icons/arrow_popout.vtf");
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  --wash: rgba(255, 255, 255, 1);
+  --washtext: rgba(255, 255, 255, 1);
+  height: 16px;
+  width: 16px;
+  margin-left: 6px;
+  --va: center;
+}
+.SimpleBevel {
+  border-top: 1px solid #99999905;
+  border-left: 1px solid #99999905;
+  border-right: 1px solid #00000060;
+  border-bottom: 1px solid #00000060;
+}
+.SettingsMenuDropdownContainer {
+  --disp: flex;
+  flex-direction: row;
+  --flow: row;
+  --va: center;
+  width: 100%;
+}
+.SettingsMenuDropdownContainer p-label {
+  --wash: rgba(255, 255, 255, 0.439);
+  --washtext: initial;
+}
+.SettingsMenuDropdownContainer:hover p-label {
+  color: #ffffff;
+}
+p-csgosettingsslider {
+  --disp: flex;
+  flex-direction: row;
+  --flow: row;
+  width: 100%;
+  --va: center;
+}
+p-csgosettingsslider #Title {
+  --fpf-width: 1.0;
+  width: 100%;
+  min-width: 0;
+}
+p-csgosettingsslider #Slider {
+  width: 25.5%;
+  margin-right: 10px;
+}
+p-csgosettingsslider #Value {
+  width: 36px;
+  text-align: right;
+  font-size: 15px;
+  color: #ccccccff;
+  margin-left: 10px;
+}
+p-csgosettingskeybinder[selected] .ActiveBindButton {
+  background-color: #ccccccff;
+  animation-name: BackgroundPulse;
+  animation-duration: 3s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+p-csgosettingskeybinder[selected] .ActiveBindFX {
+  opacity: 1;
+  transition-duration: 0.1s;
+}
+p-csgosettingskeybinder #LabelFXContainer {
+  background-color: #00000020;
+  --fpf-width: 0.3;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  --ha: end;
+  border-radius: 2px;
+}
+p-csgosettingskeybinder .BindingRow #Value.BindingRowButton {
+  color: #ffffff70;
+  font-weight: 700;
+}
+p-csgosettingskeybinder .BindingRow:hover #Value.BindingRowButton {
+  color: #ffffff;
+}
+p-csgosettingskeybinder .BindingRow:hover #LabelFXContainer {
+  background-color: #00000050;
+}
+p-csgosettingskeybinder .ActiveBindFX {
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition-property: opacity;
+  transition-duration: 0.36s;
+  transition-timing-function: ease-in-out;
+}
+.ControlGroupRow .BindingRowLabel {
+  width: 50%;
+}
+.ControlGroupRow #LabelFXContainer {
+  width: 47%;
+}
+.PopupButton, p-csgosettingsenumdropdown {
+  margin: 4px;
+  height: auto;
+  width: auto;
+  --ha: end;
+  --va: center;
+  --br: 1;
+  --disp: flex;
+  flex-direction: row;
+  --flow: row;
+  background-image: linear-gradient(270deg, #00000000 0%, #00000000 100%, #00000010 100%);
+  box-shadow: none;
+  border-radius: 2px;
+  transition-property: background-color, width, --br;
+  transition-duration: .3s;
+  transition-timing-function: ease-in-out;
+  --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur));
+}
+p-csgosettingsenumdropdown.PopupButton {
+  --ha: end;
+}
+.PopupButton:not(.no-hover):hover, .IconButton:not(.no-hover):hover, .PopupButton.DropDownMenuVisible, .PopupButton.DropDownMenuVisible:hover, .PopupButton:not([disabled]):not(.no-hover):hover, .IconButton:not([disabled]):not(.no-hover):hover, .PopupButtonDropdown p-label:not(.no-hover):hover, p-csgosettingsenumdropdown.PopupButton:not(.no-hover):hover {
+  background-image: linear-gradient(270deg, #00000000 0%, #00000070 0%, #00000070 100%);
+  box-shadow: none;
+  transition-property: background-color;
+  transition-duration: 0s;
+  transition-timing-function: ease-in-out;
+}
+.PopupButton:not([disabled]):focus, .IconButton:not([disabled]):focus, .PopupButton.DropDownMenuVisible:focus
+p-csgosettingsenumdropdown.PopupButton:focus {
+  box-shadow: none;
+  background-image: linear-gradient(270deg, #00000000 0%, #00000030 0%, #00000030 100%);
+}
+.PopupButton p-label, .PopupButton[selected] p-label, p-dropdown.PopupButton:focus p-label, p-csgosettingsenumdropdown.PopupButton p-label {
+  color: White;
+  --ha: start;
+  --va: center;
+  text-align: left;
+  text-transform: uppercase;
+  font-weight: 500;
+  font-size: 20px;
+  margin: 16px 12px 12px;
+  font-family: Stratum2, "Noto Sans";
+  text-overflow: clip;
+}
+.PopupButton p-image, p-csgosettingsenumdropdown p-image, p-csgosettingsenumdropdown.PopupButton p-image {
+  margin-left: 8px;
+  --va: center;
+}
+.PopupButton.HasExpandIcon p-image {
+  --wash: rgba(255, 255, 255, 1);
+  --washtext: rgba(255, 255, 255, 1);
+  --va: center;
+  margin-left: 8px;
+  margin-right: 8px;
+}
+.PopupButton[disabled]:hover {
+  background-image: linear-gradient(270deg, #00000000 0%, #00000000 100%, #00000000 100%);
+}
+.PopupButton.Positive, .IconButton.Positive {
+  background-color: #4caf50;
+}
+.IconButton.Positive p-image {
+  margin: 12px;
+}
+.PopupButton.Positive:hover, .IconButton.Positive:hover, .FlatButton.Positive:hover {
+  background-color: #4caf50;
+  --br: 1.4;
+  transition-property: --br;
+  transition-duration: 0s;
+  transition-timing-function: ease-in-out;
+  --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur));
+}
+.PopupButton.Operation {
+  background-color: rgb(129, 41, 211);
+  height: auto;
+}
+.PopupButton.Operation:hover {
+  background-color: rgb(129, 41, 211);
+  --br: 1.4;
+  transition-property: --br;
+  transition-duration: 0s;
+  transition-timing-function: ease-in-out;
+  --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur));
+}
+.IconButton.Operation {
+  background-color: none;
+}
+.IconButton.Operation:hover {
+  --br: 1.4;
+  background-color: none;
+  transition-property: --br;
+  transition-duration: 0s;
+  transition-timing-function: ease-in-out;
+  --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur));
+}
+.PopupButton.Warning {
+  background-color: #b1af2d;
+}
+.PopupButton.Negative {
+  background-color: #c21b1b;
+}
+.PopupButton .TickBox, .map-selection-btn .TickBox, .setting-toggle .TickBox {
+  width: 24px;
+  height: 24px;
+  --x: 0px;
+  --y: 0px;
+  --va: center;
+  background-color: None;
+  border-radius: 2px;
+  z-index: 1;
+  margin-left: 8px;
+  border: 2px solid white;
+  box-shadow: #00000000 -2px -2px 2px 4px;
+  transition-property: background-color, --wash;
+  transition-duration: 0.20s;
+  transition-timing-function: ease-in-out;
+}
+.PopupButton[selected] .TickBox, .map-selection-btn[selected] .TickBox, .setting-toggle[selected] .TickBox {
+  height: 24px;
+  background-image: url("ui/images/icons/ui/checkbox.svg");
+  background-size: 24px 24px;
+  background-color: None;
+  box-shadow: #00000000 0px 0px 3px 0px;
+  transition-property: --wash, background-color;
+  transition-duration: 0.20s;
+  transition-timing-function: ease-in-out;
+}
+.PopupButton.Zoom .TickBox {
+  width: 36px;
+  height: 36px;
+  margin: 8px;
+  background-image: url("ui/images/icons/ui/zoom_in.svg");
+  background-repeat: no-repeat;
+  background-size: 36px 36px;
+  box-shadow: #00000000 -2px -2px 2px 4px;
+  border: 0px solid white;
+  transition-property: background-color, --wash;
+  transition-duration: 0.20s;
+  transition-timing-function: ease-in-out;
+}
+.PopupButton.Zoom[selected] .TickBox {
+  background-image: url("ui/images/icons/ui/zoom_out.svg");
+  background-repeat: no-repeat;
+  background-size: 36px 36px;
+  background-color: None;
+  box-shadow: #00000000 0px 0px 3px 0px;
+  transition-property: --wash, background-color;
+  transition-duration: 0.20s;
+  transition-timing-function: ease-in-out;
+}
+.PopupButton .RadioBox {
+  width: 24px;
+  height: 24px;
+  --x: 0px;
+  --y: 0px;
+  --va: center;
+  background-image: radial-gradient(ellipse 0% 0% at 50% 50%, #ffffff00 0%, #ffffff00 80%, #ffffff00 100%);
+  border-radius: 50%;
+  z-index: 1;
+  margin-left: 8px;
+  border: 2px solid white;
+  --wash: rgba(255, 255, 255, 1);
+  --washtext: rgba(255, 255, 255, 1);
+  box-shadow: #00000000 -2px -2px 2px 4px;
+  transition-property: background-color, --wash;
+  transition-duration: 0.20s;
+  transition-timing-function: ease-in-out;
+}
+.PopupButton[selected] .RadioBox {
+  height: 24px;
+  background-size: 24px 24px;
+  background-image: radial-gradient(ellipse 35% 35% at 50% 50%, white 0%, white 80%, #ffffff00 100%);
+  box-shadow: #00000000 0px 0px 3px 0px;
+  border: 2px solid white;
+  transition-property: background-color, --wash;
+  transition-duration: 0.20s;
+  transition-timing-function: ease-in-out;
+}
+.PopupButton.Row {
+  --disp: grid;
+  width: 600px;
+}
+.PopupButton.Row p-label {
+  width: auto;
+  text-align: left;
+  --ha: start;
+  --x: 0px;
+  --y: 0px;
+}
+.PopupButton.Row p-image, .PopupButton.Row .TickBox, .PopupButton.Row[selected] .TickBox, .PopupButton.Row .RadioBox {
+  margin-left: 0px;
+  margin-right: 8px;
+  --ha: end;
+  --x: 0px;
+  --y: 0px;
+}
+.map-selection-btn .TickBox, .map-selection-btn[selected] .TickBox {
+  --va: start;
+  --ha: end;
+  margin: 8px;
+  --x: 0px;
+  --y: 0px;
+}
+.PopupButton[disabled], .PopupButton.Positive[disabled], .IconButton.Positive[disabled] {
+  --wash: rgba(90, 90, 90, 1.0);
+  --washtext: rgba(90, 90, 90, 1);
+  --br: 1;
+  --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur));
+}
+.PopupButtonDropdown.DropDownMenuVisible {
+  background-color: rgba(44, 44, 44, 0.98);
+  box-shadow: #000000aa 0px 0px 8px 4px;
+  width: 372px;
+  max-width: 512px;
+  padding: 16px 0px;
+  border-radius: 2px;
+}
+.PopupButtonDropdown.Numbers {
+  background-color: rgba(44, 44, 44, 0.98);
+  box-shadow: #000000aa 0px 0px 8px 4px;
+  width: 72px;
+  max-width: 512px;
+  padding: 16px 0px;
+  border-radius: 2px;
+}
+.PopupButtonDropdown p-label {
+  font-size: 18px;
+}
+p-dropdown.PopupButton p-image, p-dropdown.PopupButton p-image, .PopupButtonDropdown p-image {
+  height: 22px;
+  aspect-ratio: 1;
+  width: auto;
+  --va: center;
+  margin-right: 2px;
+}
+p-dropdown.PopupButton p-label, p-csgosettingsenumdropdown.PopupButton p-label {
+  padding: 0px 32px 0px 0px;
+}
+p-dropdownmenu p-label p-image {
+  height: 16px;
+  aspect-ratio: 1;
+  width: auto;
+  --va: center;
+  margin-right: 2px;
+}
+.FlatButton {
+  margin: 8px;
+  height: auto;
+  width: auto;
+  --ha: start;
+  --va: center;
+  border-radius: 2px;
+  box-shadow: #000000aa 0px 0px 8px 4px;
+  --br: 1;
+  background-image: linear-gradient(270deg, #3281AC 0%, #3281AC 100%, #1B6085 100%);
+  transition-property: background-color, --br;
+  transition-duration: .25s;
+  transition-timing-function: ease-in-out;
+  --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur));
+}
+.FlatButton:hover {
+  --br: 1.2;
+  transition-property: background-color, --br;
+  transition-duration: .25s;
+  transition-timing-function: ease-in-out;
+  --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur));
+}
+.FlatButton p-label {
+  --ha: center;
+  --va: center;
+  text-align: center;
+  text-transform: uppercase;
+  margin: 12px 8px;
+  transition-property: color;
+  transition-duration: .25s;
+  transition-timing-function: ease-in-out;
+}
+.FlatButton:hover p-label {
+  --ha: center;
+  --va: center;
+  text-align: center;
+  text-transform: uppercase;
+  margin: 12px 8px;
+  color: White;
+  transition-property: color;
+  transition-duration: .25s;
+  transition-timing-function: ease-in-out;
+}
+.FlatButton:not([disabled]):focus {
+  background-image: linear-gradient(90deg, #1B6085 0%, #1B6085 50%, #1B6085 100%);
+  transition-property: background-color;
+  transition-duration: .25s;
+  transition-timing-function: ease-in-out;
+}
+.FlatButton[disabled] {
+  --wash: rgba(90, 90, 90, 1.0);
+  --washtext: rgba(90, 90, 90, 1);
+  box-shadow: #00000080 0px 0px 0px 0px;
+}
+.FlatButton[disabled] p-label {
+  opacity: .30;
+}
+.FlatButton[disabled]:hover p-label {
+  color: #ccccccff;
+}
+.FlatButton.Positive {
+  background-color: #4caf50;
+}
+.FlatButton.Warning {
+  background-color: #b1af2d;
+}
+.FlatButton.Negative {
+  background-color: #c21b1b;
+}
+.IconButton {
+  margin: 8px;
+  background-image: linear-gradient(180deg, #00000000 0%, #00000010 50%, #00000000 100%);
+  --ha: center;
+  --va: center;
+  border-radius: 2px;
+  width: auto;
+  height: auto;
+  transition-property: background-color;
+  transition-duration: .4s;
+  transition-timing-function: ease-in-out;
+}
+.IconButton p-image {
+  --va: center;
+  --ha: center;
+  aspect-ratio: 1;
+  width: auto;
+  height: 26px;
+  margin: 8px;
+  --wash: rgba(255, 255, 255, 1);
+  --washtext: rgba(255, 255, 255, 1);
+}
+.IconButton[disabled] {
+  --wash: rgba(90, 90, 90, 1.0);
+  --washtext: rgba(90, 90, 90, 1);
+}
+.text-external-Link-button {
+  width: auto;
+  height: auto;
+}
+.text-external-Link-button p-label {
+  font-size: 14px;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  font-weight: 400;
+  color: #bbdefb;
+  text-decoration: none;
+  transition-property: color;
+  transition-duration: .25s;
+  transition-timing-function: ease-in-out;
+}
+.text-external-Link-button:hover p-label {
+  width: auto;
+  height: auto;
+  color: White;
+  text-decoration: underline;
+  transition-property: color;
+  transition-duration: .25s;
+  transition-timing-function: ease-in-out;
+}
+.text-external-Link-button[disabled] p-label {
+  color: #ccccccff;
+  text-decoration: none;
+}
+.text-external-Link-button:active {
+  --br: 1.5;
+  --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur));
+}
+p-textentry {
+  height: 36px;
+  width: 256px;
+  --va: center;
+  padding: 6px 16px 6px 6px;
+  color: #ccccccff;
+  font-size: 18px;
+  text-overflow: clip;
+  white-space: nowrap;
+  border-radius: 2px;
+  border: 1px solid rgb(75, 75, 75);
+}
+p-textentry #PlaceholderText {
+  transition-property: opacity;
+  transition-duration: 0.2s;
+  color: rgb(75, 75, 75);
+  font-size: 18px;
+  --ha: start;
+  opacity: 1;
+  transition-property: opacity;
+  transition-duration: 0.2s;
+}
+p-textentry:focus {
+  box-shadow: 0px 0px 6px 1px rgba(0, 0, 0, 0.493);
+}
+p-textentry.HasInput #PlaceholderText {
+  opacity: 0.0;
+}
+.TextEntryIMECandidateRow {
+  --disp: flex;
+  flex-direction: row;
+  --flow: row;
+  padding: 4px 10px;
+}
+.TextEntryIMECandidateRowPrefix {
+  font-size: 14px;
+  font-weight: 400;
+  color: #ccccccff;
+  --va: center;
+}
+.TextEntryIMECandidateRowSuffix {
+  font-size: 20px;
+  font-weight: 400;
+  color: #ccccccff;
+  --va: center;
+  padding-left: 6px;
+}
+.TextEntryIMECandidateRow.Highlight {
+  background-image: linear-gradient(90deg, #00000000 0%, #000010 0%, #00001005 100%);
+}
+.TextEntryIMEReadingString {
+  font-size: 16px;
+  font-weight: 400;
+  color: #ccccccff;
+  background-color: rgba(44, 44, 44, 0.98);
+  margin-top: 5px;
+  margin-bottom: 5px;
+  padding: 5px;
+}
+.TextEntryIMEReadingString.NoReadingString {
+  --vis: none;
+}
+.TextEntryIMECandidateList {
+  color: #ccccccff;
+  background-color: rgba(44, 44, 44, 0.98);
+  --disp: flex;
+  flex-direction: column;
+  --flow: column;
+  border-radius: 2px;
+  box-shadow: #000000aa 0px 0px 8px 4px;
+}
+p-textentryimecontrols {
+  --disp: flex;
+  flex-direction: column;
+  --flow: column;
+}
+p-textentryautocomplete {
+  width: 320px;
+  --disp: flex;
+  flex-direction: column;
+  --flow: column;
+  background-color: #3d4448;
+  color: #e1e1e1;
+  font-size: 28px;
+  overflow: visible auto;
+  z-index: 0;
+  opacity: 1.0;
+  box-shadow: #00000066 -3px -3px 6px 6px;
+}
+p-textentryautocomplete p-label {
+  width: 100%;
+  padding: 6px 0px 2px 0px;
+  margin-top: 0px 0px;
+  margin-right: 0px;
+  margin-left: 0px;
+  padding-left: 16px;
+  color: #ffffff99;
+  background-color: #3d4448;
+  font-size: 18px;
+  font-weight: 400;
+  z-index: 0;
+  border-top: 1px solid #00000066;
+  border-bottom: 1px solid #00000066;
+  transition-property: background-color;
+  transition-duration: 0.2s;
+  transition-timing-function: ease-in-out;
+}
+p-textentryautocomplete p-label:hover {
+  background-color: #018eec;
+}
+p-textentryautocomplete p-label:focus {
+  background-color: #585e62;
+}
+.TextEntry-Background {
+  background-color: #0D354A;
+}
+.TextEntry-icon {
+  background-color: #0D354A;
+}
+.TextEntry-Background:hover {
+  background-color: #0D354A;
+}
+.TextEntry-Cancel-Btn {
+  background-color: #0D354A;
+}
+p-slider {
+  width: 50%;
+  height: 10px;
+}
+#SliderTrack {
+  height: 120px;
+  width: 16px;
+  background-color: #cccccc20;
+  border: 0px;
+  z-index: 2;
+}
+p-slottedslider.HorizontalSlider .SliderNotch {
+  margin-top: 4px;
+  border-bottom: 2px solid #5e686966;
+  border-left: 2px solid #5e686966;
+  border-right: 2px solid #5e686966;
+  background-color: #141c27;
+  width: 12px;
+  height: 12px;
+  --va: end;
+  z-index: 3;
+}
+#SliderTrackProgress {
+  width: 10px;
+  height: 99%;
+  background-color: #17212b;
+  z-index: 3;
+}
+#SliderThumb {
+  background-image: radial-gradient(ellipse 60% 60% at 50% 50%, #91a5b9 0%, #444f52 100%);
+  border-radius: 13%;
+  width: 30px;
+  height: 16px;
+  z-index: 4;
+}
+#SliderThumb:hover {
+  background-image: radial-gradient(ellipse 60% 60% at 50% 50%, #b8c5d3 0%, #444f52 100%);
+}
+#SliderDefault {
+  background-image: radial-gradient(ellipse 60% 60% at 50% 50%, #91a5b9 0%, #444f52 100%);
+  border-radius: 13%;
+  width: 30px;
+  height: 16px;
+  z-index: 5;
+}
+p-slider.HorizontalSlider, p-slottedslider.HorizontalSlider {
+  width: 420px;
+  height: 36px;
+}
+p-slider.HorizontalSlider #SliderTrack, p-slottedslider.HorizontalSlider #SliderTrack {
+  width: 100%;
+  height: 8px;
+  padding: 10px;
+}
+p-slider.HorizontalSlider #SliderTrackProgress, p-slottedslider.HorizontalSlider #SliderTrackProgress {
+  width: 100%;
+  height: 8px;
+  background-color: #cccccc80;
+  border: 0px;
+}
+p-slider.HorizontalSlider.OutOfBounds #SliderTrackProgress, p-slider.HorizontalSlider.OutOfBounds #SliderTrack {
+  width: 100%;
+  height: 8px;
+  background-color: #20202080;
+  border: 0px;
+}
+p-slider.HorizontalSlider #SliderTrackProgress[disabled], p-slottedslider.HorizontalSlider #SliderTrackProgress[disabled] {
+  width: 100%;
+  height: 10px;
+  background-image: linear-gradient(90deg, #010101FF 0%, #333333FF 100%);
+  box-shadow: inset black 0px 1px 4px 0px;
+  margin-left: 1px;
+}
+p-slider.HorizontalSlider #SliderThumb, p-slottedslider.HorizontalSlider #SliderThumb {
+  background-color: #ccccccff;
+  border-radius: 2px;
+  width: 16px;
+  height: 10px;
+}
+p-slider.HorizontalSlider #SliderDefault {
+  background-color: #ccccccff;
+  border-radius: 2px;
+  width: 2px;
+  height: 12px;
+}
+p-slider.HorizontalSlider #SliderThumb:hover, p-slottedslider.HorizontalSlider #SliderThumb:hover {
+  background-color: #fff;
+}
+p-slider.HorizontalSlider #SliderThumb[disabled], p-slottedslider.HorizontalSlider #SliderThumb[disabled] {
+  background-color: #333333;
+}
+.CarouselContainer {
+  --va: start;
+  --ha: end;
+  margin-top: 18px;
+  margin-right: 18px;
+  --disp: flex;
+  flex-direction: row;
+  --flow: row;
+}
+.CarouselDot {
+  background-color: none;
+  box-shadow: none;
+}
+.CarouselDot p-label {
+  --vis: none;
+}
+.CarouselDot .RadioBox {
+  min-height: 16px;
+  min-width: 16px;
+  margin: 8px;
+  border: 0px;
+  border-radius: 50%;
+  box-shadow: black 0px 0px 4px 0px;
+  background-color: #ffffff08;
+}
+.CarouselDot[selected] .RadioBox {
+  border: 0px;
+  background-color: white;
+  transition-duration: 0.16s;
+  box-shadow: black 0px 0px 4px 0px;
+}
+.CarouselDot:hover .RadioBox {
+  box-shadow: none 0px 0px 4px 0px;
+  border: 1px solid white;
+}
+.CarouselDot[selected]:hover .RadioBox {
+  box-shadow: black 0px 0px 4px 0px;
+  border: 0px solid white;
+}
+p-progressbar {
+  width: 320px;
+  height: 22px;
+  background-color: #000000ff;
+}
+.ProgressBarLeft {
+  background-image: linear-gradient(90deg, #222222FF 0%, #444f52FF 100%);
+}
+.CloseButton {
+  width: 24px;
+  height: 24px;
+  --wash: rgba(136, 136, 136, 1);
+  --washtext: rgba(136, 136, 136, 1);
+  background-image: url("ui/images/control_icons/x_close.vtf");
+  background-size: 24px 24px;
+  background-repeat: no-repeat;
+  background-position: 50% 50%;
+  margin: 4px;
+  transition-property: --wash, scale, background-color;
+  transition-duration: 0.1s;
+  transition-timing-function: ease-in;
+}
+.CloseButton:hover {
+  --wash: rgba(187, 187, 187, 1);
+  --washtext: rgba(187, 187, 187, 1);
+}
+.CloseButton:active {
+  --wash: rgba(255, 255, 255, 1);
+  --washtext: rgba(255, 255, 255, 1);
+  background-size: 20px 20px;
+}
+.HelpButton p-label {
+  font-weight: 700;
+  padding: 0px 8px 0px 8px;
+  --wash: rgba(136, 136, 136, 1);
+  --washtext: rgba(136, 136, 136, 1);
+  color: white;
+  font-size: 20px;
+  transition-property: --wash, scale;
+  transition-duration: 0.1s;
+  transition-timing-function: ease-in;
+}
+.HelpButton:hover p-label {
+  --wash: rgba(187, 187, 187, 1);
+  --washtext: rgba(187, 187, 187, 1);
+}
+.HelpButton:active p-label {
+  --wash: rgba(255, 255, 255, 1);
+  --washtext: rgba(255, 255, 255, 1);
+}
+.ControlIconButton {
+  width: 28px;
+  height: 28px;
+  --wash: rgba(136, 136, 136, 1);
+  --washtext: rgba(136, 136, 136, 1);
+  background-image: url("ui/images/control_icons/competitive_logo.vtf");
+  background-size: 100% 100%;
+  background-position: 50% 50%;
+  background-repeat: no-repeat;
+  scale: 1;
+  margin: 4px;
+  transition-property: --wash, scale;
+  transition-duration: 0.1s;
+  transition-timing-function: ease-in;
+}
+.ControlIconButton:hover {
+  --wash: rgba(187, 187, 187, 1);
+  --washtext: rgba(187, 187, 187, 1);
+}
+.ControlIconButton:active {
+  --wash: rgba(255, 255, 255, 1);
+  --washtext: rgba(255, 255, 255, 1);
+  background-size: 24px 24px;
+}
+.SettingsButton {
+  background-image: url("ui/images/control_icons/gear.vtf");
+}
+.SettingsButton.Activated {
+  animation-name: SettingsButtonAnimation;
+  animation-duration: 0.50s;
+  animation-delay: 0.15s;
+  animation-timing-function: linear;
+  animation-iteration-count: 1;
+}
+.RefreshButton {
+  background-image: url("ui/images/control_icons/icon_refresh.vtf");
+}
+.RefreshButton.Activated {
+  animation-name: RefreshButtonAnimation;
+  animation-duration: 0.55s;
+  animation-delay: 0.15s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: 1;
+  animation-direction: reverse;
+}
+.EditButton {
+  background-image: url("ui/images/control_icons/edit.vtf");
+  background-size: 65%;
+}
+.Spinner {
+  width: 32px;
+  height: 32px;
+  background-image: url("ui/images/icons/ui/loading.svg");
+  background-repeat: no-repeat;
+  background-position: 50% 50%;
+  background-size: contain;
+  animation-name: SpinnerRotate;
+  animation-duration: 1.25s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+.Arrow {
+  width: 60px;
+  height: 60px;
+  --va: center;
+  --wash: rgba(157, 177, 183, 1);
+  --washtext: rgba(157, 177, 183, 1);
+  background-image: url("ui/images/control_icons/arrow_right.vtf");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: 50% 50%;
+  margin-right: 3px;
+  margin-left: 3px;
+  transition-property: --wash, transform;
+  transition-duration: 0.2s;
+  transition-timing-function: ease-in-out;
+}
+.Arrow:not([disabled]):hover {
+  --wash: rgba(255, 255, 255, 1);
+  --washtext: rgba(255, 255, 255, 1);
+}
+.Arrow.Left {
+  --ha: start;
+  transform: scaleX(-1);
+}
+.Arrow.Left:not([disabled]):hover {
+  transform: scaleX(-1) translateX(-3px);
+}
+.Arrow.Right {
+  --ha: end;
+}
+.Arrow.Right:not([disabled]):hover {
+  transform: translateX(3px);
+}
+.Arrow.Left:active {
+  transform: scaleX(-1) translateX(-6px);
+}
+.Arrow.Right:active {
+  transform: translateX(6px);
+}
+.Arrow.Left[disabled] {
+  opacity: 0.1;
+  transform: scaleX(-1) translateX(0px);
+  scale: .1;
+}
+.Arrow.Right[disabled] {
+  opacity: 0.1;
+  transform: translateX(0px);
+  scale: .1;
+}
+#MousePanningImage {
+  --wash: rgba(255, 255, 255, 1.0);
+  --washtext: rgba(255, 255, 255, 1);
+  --vis: initial;
+  width: 99px;
+  height: 99px;
+  z-index: 10;
+  opacity: 0.0;
+  transition-property: opacity;
+  transition-duration: 0.4s;
+  transition-timing-function: ease-in-out;
+}
+.MousePanning #MousePanningImage {
+  opacity: 1.0;
+}
+.HorizontalDivider {
+  width: 100%;
+  height: 1px;
+  background-color: #ffffff88;
+}
+.VerticalDivider {
+  width: 1px;
+  height: 100%;
+  background-color: #ffffff88;
+}
+.VerticalDivider.Dark, .HorizontalDivider.Dark {
+  background-color: #3E3E3E;
+}
+p-edgescroller.CanScrollHorizontal {
+  padding-left: 18px;
+  padding-right: 18px;
+}
+p-edgescroller.CanScrollVertical {
+  padding-top: 18px;
+  padding-bottom: 18px;
+}
+p-edgescrollbar {
+  width: 100%;
+  height: 100%;
+  transition-property: transform;
+  transition-timing-function: ease-in-out;
+  transition-duration: 0.2s;
+}
+p-edgescrollbar .EdgeScrollButton {
+  background-color: #ffffff10;
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  --wash: rgba(153, 153, 153, 1);
+  --washtext: rgba(153, 153, 153, 1);
+  transition-property: --wash;
+  transition-duration: 0.1s;
+}
+p-edgescrollbar .EdgeScrollButton:hover {
+  --wash: rgba(204, 204, 204, 1);
+  --washtext: rgba(204, 204, 204, 1);
+}
+p-edgescrollbar .EdgeScrollButton:active {
+  --wash: rgba(255, 255, 255, 1);
+  --washtext: rgba(255, 255, 255, 1);
+}
+p-edgescrollbar.Horizontal .EdgeScrollButton {
+  width: 16px;
+  height: 100%;
+}
+p-edgescrollbar.Horizontal #MinButton {
+  --ha: start;
+  background-image: url("ui/images/control_icons/arrow_solid_left.vtf");
+}
+p-edgescrollbar.Horizontal #MaxButton {
+  --ha: end;
+  background-image: url("ui/images/control_icons/arrow_solid_right.vtf");
+}
+p-edgescrollbar.Vertical .EdgeScrollButton {
+  width: 100%;
+  height: 16px;
+}
+p-edgescrollbar.Vertical #MinButton {
+  --va: start;
+  background-image: url("ui/images/control_icons/arrow_solid_up.vtf");
+}
+p-edgescrollbar.Vertical #MaxButton {
+  --va: end;
+  background-image: url("ui/images/control_icons/arrow_solid_down.vtf");
+}
+.PaginationArrow:active {
+  opacity: 1.0;
+}
+.PaginationArrow[disabled] {
+  opacity: .15;
+}
+.PaginationArrow.Left {
+  transform: rotate( 90deg );
+}
+.PaginationArrow.Right {
+  transform: rotate( -90deg );
+}
+.PaginationArrow {
+  background-image: url("ui/images/icons/ui/expand.svg");
+  background-repeat: no-repeat;
+  background-size: 24px auto;
+  transform: rotate( 0deg );
+  background-position: 50% 50%;
+  border-radius: 2px;
+  width: 24px;
+  height: 24px;
+  --va: center;
+  margin: 0px;
+  opacity: 1;
+  transition-property: --br, background-color;
+  transition-duration: 0.2s;
+}
+.popup-acknowledge .PaginationArrow {
+  width: 32px;
+  height: 32px;
+  background-size: 32px auto;
+}
+.store-panel__carousel-container .PaginationArrow {
+  width: 24px;
+  height: 24px;
+  background-size: 24px auto;
+}
+.PaginationArrow.Right {
+  transform: rotate( -90deg );
+  --ha: end;
+}
+.playercard-flair-carousel-container .PaginationArrow, .playercard-skillgroup-carousel-container .PaginationArrow {
+  width: 16px;
+  height: 16px;
+  background-size: 16px auto;
+  margin: 2px;
+}
+.PaginationArrow:not([disabled]):hover {
+  --br: 4;
+  transition-property: --br, background-color;
+  transition-duration: 0.2s;
+  --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur));
+}
+.InventoryCarousel-Nav .PaginationButton {
+  --vis: none;
+}
+.PaginationButton[selected] {
+  background-image: radial-gradient(ellipse 50% 50% at 50% 50%, #9db1b7 0%, #9db1b7 50%, #00000000 60%);
+  opacity: 1;
+  border-radius: 50%;
+}
+.RadialSweep {
+  width: 150%;
+  height: 150%;
+  transform: translateX(-6px) translateY(-6px);
+  background-image: url("ui/images/fades/radialsweep.vtf");
+  background-repeat: no-repeat;
+  background-position: 50% 50%;
+  background-size: 100%;
+  animation-name: RadialSweep;
+  animation-duration: 2s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+.Rotating2dPanel {
+  border-radius: 0.1px;
+}
+.DropIn {
+  animation-name: DropIn;
+  animation-duration: 0.5s;
+  animation-delay: 0.1s;
+  animation-timing-function: ease-in;
+  animation-iteration-count: 1;
+  animation-direction: normal;
+}
+.overflow-noclip {
+  overflow: visible;
+}
+.overflow-clip {
+  overflow: hidden;
+}
+.left-right-flow {
+  --disp: flex;
+  flex-direction: row;
+  --flow: row;
+}
+.left-right-flow-wrap {
+  --disp: flex;
+  flex-direction: row;
+  --flow: row;
+  flex-wrap: wrap;
+}
+.right-left-flow {
+  --disp: flex;
+  flex-direction: row-reverse;
+  --flow: row-reverse;
+}
+.top-bottom-flow {
+  --disp: flex;
+  flex-direction: column;
+  --flow: column;
+}
+.bottom-top-flow {
+  --disp: flex;
+  flex-direction: column-reverse;
+  --flow: column-reverse;
+}
+.no-flow {
+  --disp: grid;
+}
+.hide {
+  --vis: none;
+}
+.show {
+  --vis: initial;
+}
+.horizontal-center {
+  --ha: center;
+}
+.horizontal-align-right {
+  --ha: end;
+}
+.horizontal-align-left {
+  --ha: start;
+}
+.vertical-center {
+  --va: center;
+}
+.vertical-align-top {
+  --va: start;
+}
+.vertical-align-bottom {
+  --va: end;
+}
+.full-width {
+  width: 100%;
+}
+.half-width {
+  width: 50%;
+}
+.full-height {
+  height: 100%;
+}
+.fill-parent-flow-height {
+  --fpf-height: 1;
+  height: 100%;
+  min-height: 0;
+}
+.vertical-separator {
+  --va: center;
+  width: 1px;
+  height: 40%;
+  opacity: .15;
+  background-color: #3281AC;
+}
+.vscroll {
+  overflow: visible auto;
+}
+.hscroll {
+  overflow: auto visible;
+}
+.horizontal-separator {
+  --ha: center;
+  width: 100%;
+  height: 1px;
+  opacity: .25;
+  background-color: white;
+}
+.game-mode-selection-radios-spacer {
+  width: 15px;
+  height: 60%;
+  margin-left: 8px;
+  margin-right: 8px;
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+  --va: center;
+}
+.horizontal-separator--dark {
+  background-color: black;
+  opacity: .15;
+  background-color: #3e3e3e;
+}
+.height-fit-children {
+  height: auto;
+}
+.width-fit-children {
+  width: auto;
+}
+.debug-border {
+  border: 1px solid #cccccc;
+}
+.debug-background {
+  background-color: #39b0d325;
+}
+.left-right-padding {
+  padding: 0px 16px 0px 16px;
+}
+.bottom-padding {
+  padding-bottom: 8px;
+}
+.bottom-padding-medium {
+  padding-bottom: 16px;
+}
+.bottom-padding-large {
+  padding-bottom: 32px;
+}
+.top-padding {
+  padding-top: 8px;
+}
+.top-padding-medium {
+  padding-top: 16px;
+}
+.top-padding-large {
+  padding-top: 32px;
+}
+.left-padding {
+  padding-left: 8px;
+}
+.right-padding {
+  padding-right: 8px;
+}
+.padding-8 {
+  padding: 8px;
+}
+.padding-16 {
+  padding: 16px;
+}
+.icon-blue-24px {
+  aspect-ratio: 1;
+  height: auto;
+  width: 24px;
+  --wash: rgba(50, 129, 172, 1);
+  --washtext: rgba(50, 129, 172, 1);
+  --ha: center;
+  --va: center;
+}
+.bottom-margin {
+  margin-bottom: 8px;
+}
+.right-margin {
+  margin-right: 8px;
+}
+.right-margin-medium {
+  margin-right: 16px;
+}
+.right-margin-32 {
+  margin-right: 32px;
+}
+.left-margin {
+  margin-left: 8px;
+}
+.left-margin-medium {
+  margin-left: 16px;
+}
+.left-margin-32 {
+  margin-left: 32px;
+}
+.top-margin-24 {
+  margin-top: 24px;
+}
+.bottom-margin-32 {
+  margin-bottom: 32px;
+}
+.margin-16 {
+  margin: 16px;
+}
+.margin-8 {
+  margin: 8px;
+}
+.margin-32 {
+  margin: 32px;
+}
+.z-index-2 {
+  z-index: 2;
+}
+.tile-blur-rect-background {
+  background-color: rgba(0, 0, 0, 0.5);
+}
+.panel-border-white {
+  border: 1px solid white;
+}
+.mainmenu-navbar-container .navbar-btn__notification {
+  zoom: 1.25;
+}
+.navbar-btn__notification {
+  height: auto;
+  width: auto;
+  background-color: #D8760E;
+  border-radius: 2px;
+  box-shadow: #000000aa 0px 0px 8px 4px;
+  --ha: center;
+  margin-top: 16px;
+  margin-left: 32px;
+  opacity: 1;
+  transform: Scale3d(1, 1, 1);
+  transition-property: opacity, transform;
+  transition-duration: .25s;
+  transition-timing-function: ease-in-out;
+}
+.navbar-btn__notification-dot {
+  background-color: #D8760E;
+  border-radius: 50%;
+  transform: Scale3d(1, 1, 1);
+  opacity: 1;
+  --va: center;
+  margin: 8px;
+  width: 12px;
+  height: 12px;
+  box-shadow: #0000005e 0px 0px 2px 2px;
+  --vis: initial;
+}
+#MainMenuWatchAlert.navbar-btn__notification, #MainMenuSubscriptionAlert.navbar-btn__notification, #MainMenuPlayAlert.navbar-btn__notification {
+  margin-left: 8px;
+}
+.navbar-btn__notification.text-only {
+  background-color: none;
+  box-shadow: none;
+}
+.navbar-btn__notification.overwatch {
+  background-color: #3281AC;
+}
+.navbar-btn__notification.hidden {
+  opacity: 0;
+  transform: Scale3d(0, 0, 0);
+  transition-property: opacity, transform;
+  transition-duration: .25s;
+  transition-timing-function: ease-in-out;
+}
+.navbar-btn__notification-dot.hidden {
+  --vis: none;
+}
+.navbar-btn__notification-text {
+  font-size: 14px;
+  --va: center;
+  --ha: center;
+  text-align: center;
+  margin: 0px 6px;
+  color: white;
+  max-width: 100px;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  height: 20px;
+}
+.navbar-btn__notification-text.shadow {
+  text-shadow: 2px 2px 4px #00000040;
+}
+.store-sale-tag__text {
+  font-size: 14px;
+  font-weight: 700;
+  color: White;
+  text-align: center;
+  padding: 3px;
+  --va: center;
+  margin-left: 8px;
+  background-image: linear-gradient(180deg, #3a863d 0%, #2d682f 100%);
+}
+.store-panel__carousel__item-linked__sale .store-sale-tag__text {
+  font-size: 12px;
+  padding: 1.5px;
+}
+.world-region-label {
+  font-size: 18px;
+  text-align: center;
+  text-overflow: clip;
+  font-weight: 900;
+  color: rgb(255, 255, 255);
+  text-shadow: 0px 0px 2px rgb(0;
+  background-color: rgba(121, 120, 120, 0.87);
+  border: 1px solid rgb(179, 179, 179);
+  border-radius: 50%;
+  width: 42px;
+  font-family: Stratum2, "Noto Sans";
+}
+.world-region-label--image {
+  background-size: 99% 100%;
+  background-position: 50% 50%;
+  background-repeat: no-repeat;
+}
+.visible-if-perfectworld, .visible-if-not-perfectworld {
+  --vis: none;
+}
+.perfectworld .visible-if-perfectworld, .worldwide .visible-if-not-perfectworld {
+  --vis: initial;
+}
+p-label .InlineGlyph {
+  width: 16px;
+  height: 16px;
+  --va: center;
+}
+p-label .FlickStickInfoIcon {
+  height: 16px;
+  aspect-ratio: 1;
+  width: auto;
+  --va: center;
+  margin-right: 2px;
+}
+p-label.NumberOfLines1 .InlineGlyph {
+  transform: translateY(0px);
+}
+p-label.NumberOfLines2 .InlineGlyph {
+  transform: translateY(-11px);
+}
+p-label.NumberOfLines3 .InlineGlyph {
+  transform: translateY(-22px);
+}
+/*@keyframes*/
+@keyframes BackgroundPulse {
+  0% { background-color: #ffffff; }
+  50% { background-color: #ccffcc; }
+  100% { background-color: #ffffff; }
+}
+@keyframes SettingsButtonAnimation {
+  0% { transform: rotate( 0deg ); }
+  100% { transform: rotate( 45deg ); }
+}
+@keyframes RefreshButtonAnimation {
+  0% { transform: rotate( 0deg ); }
+  100% { transform: rotate( 180deg ); }
+}
+@keyframes SpinnerRotate {
+  0% { transform: scaleX( 1 ); }
+  49% { transform: scaleX( 1 ); }
+  50% { transform: scaleX( -1 ); }
+  100% { transform: scaleX( -1 ); }
+}
+@keyframes OpacityPulse {
+  0% { opacity: 1.0; }
+  50% { opacity: 0.2; }
+  100% { opacity: 1.0; }
+}
+@keyframes RadialSweep {
+  0% { transform: rotate( 0deg ) translateX(-6px) translateY(-6px); }
+  50% { transform: rotate( -180deg ) translateX(-6px) translateY(-6px); }
+  100% { transform: rotate( -360deg ) translateX(-6px) translateY(-6px); }
+}
+@keyframes DropIn {
+  0% { --br: 10; --blur: 4px; transform: scale3d( 2, 2, 2 ); --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur)); }
+  80% { --br: 0; --blur: 0px; transform: scale3d( 1, 1, 1 ); --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur)); }
+  90% { --br: 2; --blur: 0px; transform: scale3d( 1.2, 1.2, 1.2 ); --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur)); }
+  100% { transform: scale3d( 1, 1, 1); --br: 1; --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur)); }
+}

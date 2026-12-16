@@ -1,0 +1,1146 @@
+/* converted by tools/export_ui.py from panorama/styles/scoreboard.css */
+#scoreboard {
+  width: 100%;
+  height: 100%;
+}
+p-label {
+  font-family: Stratum2, "Noto Sans";
+  font-weight: 400;
+  letter-spacing: 0px;
+}
+.sb-main {
+  width: auto;
+  height: auto;
+  min-width: 600px;
+  padding-top: 20px;
+  padding-left: 20px;
+  padding-right: 20px;
+  --ha: center;
+  --va: center;
+  --disp: flex;
+  flex-direction: column;
+  --flow: column;
+  transition-property: width, height;
+  transition-duration: 1s;
+  transition-timing-function: ease-in-out;
+  background-color: rgba(0, 0, 0, 0.88);
+}
+#id-sb-label-container {
+  --disp: flex;
+  flex-direction: row-reverse;
+  --flow: row-reverse;
+  width: auto;
+  --ha: end;
+}
+#id-sb-players-table__labels-row--spacer {
+  width: 80px;
+}
+.sb-footer-panel {
+  width: 100%;
+  height: 48px;
+}
+.sb-spectator-control-panel {
+  --disp: flex;
+  flex-direction: row;
+  --flow: row;
+  --ha: start;
+  --va: end;
+  margin-bottom: 10px;
+  margin-left: -2px;
+}
+.sb-spectator-control-button {
+  margin: 1px;
+  width: 24px;
+  height: 24px;
+  border-radius: 0px;
+  transition-duration: 0.1s;
+}
+.sb-spectator-control-button p-image {
+  margin: 4px;
+  --wash: rgba(170, 170, 170, 0.867);
+  --washtext: rgba(170, 170, 170, 1);
+  --ish: 0px 0px 1px #00000066;
+  --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur));
+}
+.sb-spectator-control-button-notactive p-image {
+  --wash: rgba(102, 68, 68, 1.0);
+  --washtext: rgba(102, 68, 68, 1);
+}
+#id-sb-footer-server-website {
+  margin: 10px;
+  --ha: start;
+  --disp: flex;
+  flex-direction: row;
+  --flow: row;
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+#id-sb-footer-server-website p-label {
+  font-size: 16px;
+  color: #ffffff;
+  margin: 2px -1px 2px 10px;
+  text-overflow: clip;
+}
+#id-sb-footer-server-website p-image {
+  width: 20px;
+  height: 20px;
+  margin-right: 8px;
+}
+#id-sb-mouse-instructions {
+  font-size: 12px;
+  margin: 10px;
+  --ha: end;
+  color: #ffffff20;
+}
+.sb-team {
+  --ha: start;
+  --disp: flex;
+  flex-direction: row-reverse;
+  --flow: row-reverse;
+}
+.sb-team__info {
+  --disp: flex;
+  flex-direction: column;
+  --flow: column;
+  width: 80px;
+  margin-right: 10px;
+}
+.sb-team__info__name, .sb-team__info__number {
+  font-size: 12px;
+  margin-top: 2px;
+  --ha: center;
+  text-align: center;
+  text-shadow: 1px 1px 1px #000000;
+  max-width: 90px;
+  overflow: visible visible;
+}
+.sb-team__info__number {
+  opacity: 0.2;
+}
+.sb-team__info__score {
+  width: 80px;
+  aspect-ratio: 1;
+  height: auto;
+  --ha: center;
+  --va: center;
+}
+.sb-team-logo-bg {
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: 0% 0%;
+}
+.sb-team__info__score p-label {
+  font-size: 70px;
+  font-weight: bolder;
+  text-align: center;
+  --va: center;
+  --ha: center;
+  text-shadow: 2px 2px 3px #00000080;
+}
+.sb-team__data {
+  --ha: start;
+}
+.sb-meta {
+  width: 100%;
+  height: 75px;
+  --va: start;
+}
+.sb-meta__labels {
+  --disp: flex;
+  flex-direction: row;
+  --flow: row;
+  color: #CCC;
+  text-shadow: 0px 0px 0px none;
+  font-size: 18px;
+  --ha: start;
+  --va: center;
+  --x: 0px;
+  --y: 10px;
+}
+#sb-meta__labels__text {
+  --disp: flex;
+  flex-direction: row;
+  --flow: row;
+  color: #CCC;
+  text-shadow: 0px 0px 0px none;
+  font-size: 18px;
+  --ha: start;
+  --va: center;
+  --x: 0px;
+  --y: 10px;
+  color: grey;
+  mix-blend-mode: plus-lighter;
+  font-weight: 700;
+  font-family: Stratum2, "Noto Sans";
+}
+.bottom-divider {
+  border-bottom: 1px solid #80808030;
+}
+.meta-row {
+  padding-top: 4px;
+  padding-bottom: 4px;
+}
+#id-sb-meta__mode__image {
+  width: 24px;
+  height: 24px;
+  --va: start;
+  margin: 0px 18px 0px 6px;
+  opacity: 1;
+  --wash: rgba(128, 128, 128, 1);
+  --washtext: rgba(128, 128, 128, 1);
+  mix-blend-mode: plus-lighter;
+}
+#id-sb-meta__labels__mode-map {
+  font-size: 18px;
+  --ha: start;
+  color: grey;
+  mix-blend-mode: plus-lighter;
+  --x: 40px;
+  --y: 0px;
+  font-weight: 700;
+  font-family: Stratum2, "Noto Sans";
+  text-overflow: clip;
+  max-width: 550px;
+}
+#id-sb-meta__labels__server {
+  font-size: 18px;
+  --ha: start;
+  --va: center;
+  --x: 0px;
+  --y: 10px;
+  color: grey;
+  mix-blend-mode: plus-lighter;
+  font-weight: 700;
+  font-family: Stratum2, "Noto Sans";
+  text-overflow: ellipsis;
+  overflow: hidden;
+  max-width: 550px;
+}
+#id-sb-meta__labels__server-viewers {
+  font-size: 14px;
+  --ha: end;
+  color: grey;
+  mix-blend-mode: plus-lighter;
+  font-weight: 400;
+  font-family: Stratum2, "Noto Sans";
+}
+#id-sb-meta__button-panel {
+  --disp: flex;
+  flex-direction: row-reverse;
+  --flow: row-reverse;
+  --ha: end;
+  margin-top: 10px;
+}
+.mutebuttonon p-label, .mutebuttonon p-image {
+  color: red;
+}
+.sb-meta__button-panel__btn p-label {
+  text-align: center;
+  font-size: 14px;
+  --va: center;
+  --ha: center;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.sb-meta__button-panel__btn p-image {
+  width: 20px;
+  height: 20px;
+}
+.sb-meta__button-panel__group {
+  --disp: flex;
+  flex-direction: row;
+  --flow: row;
+  margin-left: 10px;
+  height: 26px;
+  --ha: end;
+}
+.sb-meta__button-panel__btn {
+  padding: 3px;
+  background-color: #80808080;
+  --wash: rgba(204, 204, 204, 1);
+  --washtext: rgba(204, 204, 204, 1);
+}
+.sb-meta__button-panel__btn:hover, p-button.sb-row__cell:hover {
+  --br: 2.0;
+  --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur));
+}
+.sb-meta__button-panel__btn--active {
+  background-color: rgba( 250,250,250,0.2);
+}
+.RadioBox {
+  opacity: 0;
+  width: 0px;
+  height: 0px;
+}
+#id-sb-meta__musickit {
+  --disp: flex;
+  flex-direction: row;
+  --flow: row;
+  --ha: start;
+}
+#id-sb-meta__musickit p-label {
+  font-size: 14px;
+  --va: center;
+  color: grey;
+  mix-blend-mode: plus-lighter;
+}
+#id-sb-meta__musickit-image {
+  width: 28px;
+  height: 28px;
+  margin-right: 5px;
+}
+#id-sb-meta__musickit-unborrow {
+  color: white;
+  mix-blend-mode: plus-lighter;
+  width: 20px;
+  height: 20px;
+}
+.time_container {
+  --ha: end;
+  --disp: flex;
+  flex-direction: row-reverse;
+  --flow: row-reverse;
+  width: auto;
+}
+#id-gametime__time {
+  font-size: 18px;
+  font-weight: 700;
+  font-family: "Stratum2 Bold Monodigit", "Noto Sans";
+  color: grey;
+  --ha: center;
+  --va: end;
+  mix-blend-mode: plus-lighter;
+  text-align: center;
+  letter-spacing: 0.2px;
+  max-width: 100px;
+  margin-left: 10px;
+  text-overflow: clip;
+}
+#id-gametime__desc {
+  font-size: 18px;
+  color: grey;
+  mix-blend-mode: plus-lighter;
+  font-weight: 700;
+  --va: end;
+  max-width: 150px;
+  text-overflow: clip;
+}
+.sb-scorebox {
+  height: 50px;
+}
+.sb-players-table {
+  width: auto;
+  height: auto;
+  overflow: hidden auto;
+  --disp: flex;
+  flex-direction: column;
+  --flow: column;
+  --ha: center;
+}
+#players-table-CT, #players-table-TERRORIST, #players-table-ANY {
+  min-height: 120px;
+}
+.cooperative #players-table-ANY {
+  min-height: 48px;
+}
+#players-table-CT, #players-table-TERRORIST {
+  max-height: 270px;
+}
+#players-table-ANY {
+  max-height: 540px;
+}
+#players-table-Spectator {
+  margin-bottom: 20px;
+  max-height: 108px;
+}
+#id-sb-team--Spectator {
+  padding-top: 20px;
+}
+#id-sb-team__localplayer {
+  width: auto;
+  min-height: 20px;
+  height: auto;
+  margin-top: 20px;
+  padding-left: 50px;
+  padding-right: 50px;
+  --ha: center;
+}
+.sb-row-stub {
+  margin: 2px;
+  height: 35px;
+}
+.sb-row {
+  width: 830px;
+  --disp: flex;
+  flex-direction: row;
+  --flow: row;
+  --ha: start;
+  margin-top: 1px;
+  margin-bottom: 1px;
+}
+.sb-row.muted .sb-row__cell {
+  --wash: rgba(255, 0, 0, 0.627);
+  --washtext: rgba(255, 0, 0, 1);
+}
+.sb-row--transition {
+  transition-property: translate, opacity;
+  transition-duration: 0.25s;
+  transition-timing-function: ease-in-out;
+}
+.sb-row.survival {
+  --disp: grid;
+}
+.sb-row__set {
+  opacity: 1;
+  transition-property: opacity;
+  transition-duration: 0.1s;
+  transition-timing-function: ease-in-out;
+  --disp: flex;
+  flex-direction: row;
+  --flow: row;
+}
+#sb-row-stats-container {
+  width: auto;
+  --disp: flex;
+  flex-direction: row;
+  --flow: row;
+}
+.sb-row:not(.no-hover):hover, .sb-row__set:not(.no-hover):hover {
+  background-color: rgba(200,200,200,0.05);
+}
+.sb-row--localplayer.sb-row.sb-team--Spectator {
+  mix-blend-mode: plus-lighter;
+}
+.sb-row--localplayer.sb-row.sb-team--TERRORIST {
+  background-color: rgba(255, 238, 0, 0.07);
+  mix-blend-mode: plus-lighter;
+}
+.sb-row--localplayer.sb-row.sb-team--CT {
+  background-color: rgba(0, 166, 255, 0.07);
+  mix-blend-mode: plus-lighter;
+}
+.sb-row__cell {
+  height: 24px;
+  transition-property: --br, --wash;
+  transition-duration: 0.25s;
+  transition-timing-function: ease-out;
+  --va: center;
+  width: 45px;
+  background-color: #ffffff08;
+}
+.sb-row__cell p-label {
+  font-size: 16px;
+  margin-right: 6px;
+  margin-left: 6px;
+  --ha: center;
+  text-align: center;
+  --va: center;
+  text-shadow: 0px 0px 0px none;
+  font-family: "Stratum2 Regular Monodigit", "Noto Sans";
+}
+.sb-row__cell.sortstat {
+  background-color: #FFFFFF10;
+}
+.sb-team--CT p-label.sb-team-tint, .sb-team--CT .sb-team-tint p-label, .sb-team-tint p-label.sb-team--CT, .sb-team-tint .sb-team--CT p-label {
+  color: #B5D4EE;
+}
+.sb-team--CT p-image.sb-team-tint, .sb-team--CT .sb-team-tint p-image, .sb-team-tint p-image.sb-team--CT, .sb-team-tint .sb-team--CT p-image {
+  --wash: rgba(181, 212, 238, 1);
+  --washtext: rgba(181, 212, 238, 1);
+}
+.sb-team-tint p-label.sb-team--TERRORIST, .sb-team--TERRORIST p-label.sb-team-tint, .sb-team-tint .sb-team--TERRORIST p-label, .sb-team--TERRORIST .sb-team-tint p-label {
+  color: #EAD18A;
+}
+.sb-team-tint p-image.sb-team--TERRORIST, .sb-team--TERRORIST p-image.sb-team-tint, .sb-team-tint .sb-team--TERRORIST p-image, .sb-team--TERRORIST .sb-team-tint p-image {
+  --wash: rgba(234, 209, 138, 1);
+  --washtext: rgba(234, 209, 138, 1);
+}
+.sb-row__cell--status, .sb-row__cell--ping, .sb-row__cell--rank, .sb-row__cell--avatar, .sb-row__cell--name, .sb-row__cell--flair {
+  background-color: #ffffff05;
+}
+.sb-row__cell--dark {
+  background-color: #ffffff05;
+}
+.sb-row__cell--ping {
+  width: 37px;
+}
+.sb-row__cell--ping p-label {
+  width: 37px;
+  color: #888;
+  font-size: 14px;
+  --va: center;
+}
+.sb-row__cell--lifetime, .sb-row__cell--ggleader {
+  --vis: none;
+}
+.sb-row__cell--gglevel {
+  width: 37px;
+}
+#id-sb-row__lifetime {
+  --ha: start;
+  background-color: white;
+  height: 80%;
+  width: 100%;
+  opacity: 0.5;
+}
+#id-sb-row__lifetime__death {
+  --ha: end;
+  height: 24px;
+  width: 24px;
+}
+p-label.sb-row__cell--ping__label--bot {
+  font-size: 12px;
+  height: 12px;
+}
+.sb-row__cell--status {
+  aspect-ratio: 1;
+  width: auto;
+  padding: 2px;
+}
+.sb-row__cell--flair {
+  aspect-ratio: 1.35;
+  width: auto;
+}
+.sb-row__cell--flair p-image {
+  padding: 1px;
+}
+.sb-row__cell--avatar {
+  aspect-ratio: 1;
+  width: auto;
+  padding: 2px;
+}
+.sb-row__cell--avatar p-csgoavatarimage {
+  background-size: cover;
+  mix-blend-mode: normal;
+}
+.sb-row__cell--avatar--CT {
+  background-image: url("ui/images/icons/scoreboard/avatar-CT.png");
+}
+.sb-row__cell--avatar--TERRORIST {
+  background-image: url("ui/images/icons/scoreboard/avatar-TERRORIST.png");
+}
+.sb-row__cell--avatar__playercolor {
+  width: 100%;
+  height: 100%;
+  border: 1px solid;
+}
+.sb-row__cell--avatar__muted {
+  --vis: none;
+  width: 80%;
+  height: 80%;
+  --va: center;
+  --ha: center;
+  opacity: 1;
+  background-color: #808080f0;
+}
+.muted .sb-row__cell--avatar__muted {
+  --vis: initial;
+}
+.sb-row__cell--name {
+  --fpf-width: 1;
+  width: 100%;
+  min-width: 0;
+  --disp: flex;
+  flex-direction: row-reverse;
+  --flow: row-reverse;
+}
+.sb-clantag {
+  font-weight: 700;
+}
+.sb-row__cell--name p-label {
+  font-family: Stratum2, "Noto Sans";
+  width: 100%;
+  text-align: left;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  max-height: 24px;
+  --fpf-width: 1.0;
+  width: 100%;
+  min-width: 0;
+  margin-top: 2px;
+}
+#id-sb-name__nameicons {
+  width: auto;
+  height: 100%;
+  --ha: end;
+  --disp: flex;
+  flex-direction: row-reverse;
+  --flow: row-reverse;
+}
+#id-sb-name__nameicons p-image {
+  width: 22px;
+  height: 22px;
+  margin-left: 3px;
+  margin-right: 3px;
+  margin-bottom: 1px;
+  --va: center;
+}
+#id-sb-name__nameicons #id-sb-skillgroup-image {
+  width: 55px;
+}
+.sb-row__cell--rank {
+  aspect-ratio: 1;
+  width: auto;
+}
+.sb-row__cell--money {
+  width: 64px;
+}
+#id-sb-row__cell--money__label {
+  text-align: right;
+  width: 100%;
+}
+.sb-row__cell--kills, .sb-row__cell--deaths, .sb-row__cell--assists, .sb-row__cell--enemiesflashed {
+  width: 35px;
+}
+.sb-row__cell--mvps {
+  --va: start;
+  width: 46px;
+}
+.sb-row__cell--mvps__star {
+  width: 16px;
+  height: 16px;
+  --va: center;
+  --ha: center;
+}
+p-label.sb-row__cell--mvps__count {
+  text-align: center;
+  font-size: 10px;
+  --va: start;
+  --ha: center;
+  margin-left: 0px;
+  margin-right: 0px;
+  transform: translatex( 8px );
+}
+.sb-row__cell--kdr {
+  width: 50px;
+}
+.sb-row__cell--damage {
+  width: 50px;
+}
+.sb-row--labels {
+  width: 830px;
+  --disp: flex;
+  flex-direction: row;
+  --flow: row;
+}
+.sb-row--labels .sb-row__set {
+  padding-left: 0px;
+  --disp: flex;
+  flex-direction: row;
+  --flow: row;
+}
+.sb-row--labels .sb-row__cell--label p-label {
+  --va: center;
+  --ha: center;
+  text-align: center;
+  font-size: 14px;
+  margin-top: 5px;
+  text-overflow: clip;
+}
+.sb-color--CT, .sb-color--CT p-label {
+  color: #B5D4EE;
+}
+.sb-color--TERRORIST, .sb-color--TERRORIST p-label {
+  color: #EAD18A;
+}
+.sb-color--Spectator, .sb-color--Spectator p-label {
+  color: #ffffff;
+}
+.sb-tint--Spectator p-label {
+  --wash: rgba(255, 255, 255, 0.0);
+  --washtext: initial;
+}
+:not(.eom-scoreboard) .sb-player-status-dead {
+  opacity: 0.5;
+  --wash: rgba(153, 153, 153, 1);
+  --washtext: rgba(153, 153, 153, 1);
+}
+:not(.eom-scoreboard) .sb-player-status-dead .sb-row__cell, :not(.eom-scoreboard) .sb-row__cell--label {
+  background-color: #00000000;
+}
+.sb-team--Spectator {
+  opacity: 0.8;
+  margin-left: 0px;
+}
+.sb-team--Spectator .sb-row__cell {
+  background-color: #00000000;
+}
+.sb-pulse-highlight {
+  --br: 1;
+  animation-name: anim-pulse;
+  animation-duration: 1s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: 1;
+  --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur));
+}
+.sb-pulse-green {
+  --wash: rgba(0, 255, 0, 1.0);
+  --washtext: rgba(0, 255, 0, 1);
+  transition-property: --wash;
+  transition-duration: 2.0s;
+  transition-timing-function: ease-out;
+}
+.sb-pulse-red {
+  --wash: rgba(255, 0, 0, 1.0);
+  --washtext: rgba(255, 0, 0, 1);
+  transition-property: --wash;
+  transition-duration: 2.0s;
+  transition-timing-function: ease-out;
+}
+.sb-player-pulse-death {
+  --wash: rgba(255, 0, 0, 1.0);
+  --washtext: rgba(255, 0, 0, 1);
+  --br: 10;
+  --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur));
+}
+.sb-score {
+  font-size: 50px;
+  font-weight: bolder;
+  width: 40px;
+  padding: 2px;
+  text-align: right;
+  --va: center;
+}
+.sb-timeline {
+  width: 100%;
+  height: auto;
+  --disp: flex;
+  flex-direction: row;
+  --flow: row;
+  --ha: start;
+  margin-top: 2px;
+  margin-bottom: 2px;
+  min-height: 20px;
+}
+.sb-timeline__bumper {
+  width: 80px;
+}
+.sb-team-spacer {
+  height: 20px;
+}
+.sb-timeline__team-names {
+  width: 80px;
+  height: 100%;
+  --ha: center;
+  --vis: none;
+}
+.sb-timeline__team-names p-label {
+  --ha: center;
+}
+.sb-timeline__segments {
+  width: auto;
+  min-width: 1px;
+  height: auto;
+  min-height: 100px;
+  --disp: flex;
+  flex-direction: row;
+  --flow: row;
+  --ha: center;
+  padding-left: 10px;
+}
+.sb-timeline__segment, .sb-timeline__round-container {
+  width: auto;
+  --disp: flex;
+  flex-direction: row;
+  --flow: row;
+  --va: center;
+}
+.sb-timeline__divider {
+  width: 2px;
+  height: 50%;
+  background-color: gray;
+  opacity: 0.1;
+  --va: center;
+  margin-left: 10px;
+  margin-right: 10px;
+}
+.sb-timeline__half-time-scores {
+  --ha: center;
+  --va: center;
+  --disp: flex;
+  flex-direction: row;
+  --flow: row;
+  width: 80px;
+}
+.sb-timeline__round-loss-bonus-money {
+  --ha: center;
+  --va: center;
+  --disp: flex;
+  flex-direction: row;
+  --flow: row;
+  width: 68px;
+}
+.sb-timeline__round-loss-bonus-money .sb-timeline__score .sb-team--CT, .sb-timeline__round-loss-bonus-money .sb-timeline__score .sb-team--TERRORIST {
+  --disp: flex;
+  flex-direction: row;
+  --flow: row;
+}
+.sb-timeline__round-loss-bonus-money .sb-timeline__score .sb-team--CT {
+  padding-top: 10px;
+  padding-bottom: 2px;
+}
+.sb-timeline__round-loss-bonus-money .sb-timeline__score .sb-team--TERRORIST {
+  padding-top: 2px;
+  padding-bottom: 10px;
+}
+.sb-timeline__round-loss-bonus-money .sb-timeline__score .sb-team--CT p-image, .sb-timeline__round-loss-bonus-money .sb-timeline__score .sb-team--TERRORIST p-image {
+  width: 14px;
+  height: 2px;
+  margin-right: 1px;
+}
+.sb-timeline__segment_ot_spacer {
+  width: 100px;
+}
+.sb-timeline__segment__round {
+  width: auto;
+  height: auto;
+  --ha: center;
+  --va: center;
+}
+.sb-timeline__segment__round__symbols {
+  --ha: center;
+  --disp: flex;
+  flex-direction: column;
+  --flow: column;
+}
+.sb-timeline__segment__round p-image {
+  --ish: 1px 1px 1px #0000003b;
+  --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur));
+}
+.sb-timeline__segment__round__tick {
+  --ha: center;
+  --va: center;
+  opacity: 0.2;
+  width: 100%;
+  background-color: #ffffff40;
+  width: 90%;
+  height: 2px;
+  --va: center;
+  --ha: center;
+}
+.sb-timeline__segment__round__tick__label {
+  --ha: center;
+  --va: center;
+  font-size: 13px;
+  text-align: center;
+  opacity: 0.6;
+  margin-top: 4px;
+  text-shadow: 1px 1px 1px #000000;
+}
+.sb-timeline__score {
+  --disp: flex;
+  flex-direction: column;
+  --flow: column;
+  --ha: center;
+  --fpf-width: 1.0;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  --va: center;
+  transition-property: opacity, translate;
+  transition-duration: 0.2s;
+  transition-timing-function: ease-in-out;
+}
+.sb-timeline__phase-label {
+  font-size: 12px;
+  --ha: center;
+  --va: center;
+  margin-top: 4px;
+  margin-bottom: 4px;
+}
+.sb-timeline__round-label {
+  --ha: center;
+  text-align: center;
+  font-size: 70px;
+  letter-spacing: 2px;
+  opacity: 0.03;
+  font-family: "Stratum2 Bold Monodigit", "Noto Sans";
+  color: gray;
+}
+.sb-timeline__score__label {
+  font-size: 24px;
+  height: 24px;
+  width: 24px;
+  text-align: center;
+  --ha: center;
+  text-shadow: 1px 1px 1px #000000;
+}
+.sb-timeline__segment__round__team {
+  --ha: center;
+  min-height: 49px;
+}
+.sb-timeline__segment__round__result {
+  width: 20px;
+  height: 20px;
+  opacity: 0.4;
+  padding-left: 3px;
+  padding-right: 3px;
+  margin-top: 2px;
+  margin-bottom: 2px;
+  --ha: center;
+}
+.sb-timeline__segment__round__divider {
+  width: 100%;
+}
+.sb-team-tint p-image.dead-casualty {
+  --wash: rgba(128, 128, 128, 1);
+  --washtext: rgba(128, 128, 128, 1);
+  opacity: 0.3;
+}
+.sb-timeline__segment__round__casualties {
+  opacity: 0.3;
+  --ha: center;
+  margin-top: 2px;
+  margin-bottom: 2px;
+  transition-property: opacity;
+  transition-duration: 0.2s;
+  transition-timing-function: ease-in-out;
+}
+.sb-timeline__segment__round__casualties--number {
+  width: 20px;
+  aspect-ratio: 0.833333;
+  height: auto;
+  opacity: 0.3;
+  transition-property: opacity;
+  transition-duration: 0.2s;
+  transition-timing-function: ease-in-out;
+}
+.sb-timeline__segment__round__casualties--number p-label {
+  font-size: 16px;
+  --ha: center;
+  --va: center;
+}
+.sb-timeline__segment__round__casualties p-image {
+  width: 18px;
+  height: 2px;
+  margin: 1px;
+  --ha: center;
+}
+.sb-timeline__segment__round__team--top, .sb-timeline__segment__round__team--top .sb-timeline__segment__round__casualties {
+  --va: end;
+  --disp: flex;
+  flex-direction: column-reverse;
+  --flow: column-reverse;
+  --ha: center;
+}
+.sb-timeline__segment__round__team--bot, .sb-timeline__segment__round__team--bot .sb-timeline__segment__round__casualties {
+  --va: start;
+  --disp: flex;
+  flex-direction: column;
+  --flow: column;
+  --ha: center;
+}
+.sb-timeline__segment__round--active {
+  opacity: 0.6;
+}
+.sb-timeline__segment__round--clinch {
+  background-color: gray;
+  opacity: 0.2;
+}
+.clinch-label {
+  font-size: 12px;
+  text-align: center;
+  --ha: center;
+  width: 100%;
+  color: gray;
+}
+.past-clinch {
+  opacity: 0.1;
+}
+.sb-timeline__segment__round__team--top .clinch-label {
+  --va: end;
+}
+.sb-timeline__segment__round__team--bot .clinch-label {
+  --va: start;
+}
+.sb-timeline__segment__round__team--top .sb-timeline__segment__round--active {
+  background-image: linear-gradient(0deg, #ffffff22 0%, #ffffff00 100%);
+  padding-bottom: 4px;
+}
+.sb-timeline__segment__round__team--bot .sb-timeline__segment__round--active {
+  background-image: linear-gradient(180deg, #ffffff22 0%, #ffffff00 100%);
+  padding-top: 4px;
+}
+.sb-timeline__segment__round--active .sb-timeline__segment__round__tick {
+  opacity: 1.0;
+}
+.sb-team-tint .sb-timeline__segment__round__tick.sb-team--CT {
+  --wash: rgba(181, 212, 238, 1);
+  --washtext: rgba(181, 212, 238, 1);
+}
+.sb-team-tint .sb-timeline__segment__round__tick.sb-team--TERRORIST {
+  --wash: rgba(234, 209, 138, 1);
+  --washtext: rgba(234, 209, 138, 1);
+}
+.visible {
+  --vis: initial;
+}
+.hidden {
+  --vis: none;
+}
+.sb-team--Spectator .spectator-hidden p-image, .sb-team--Spectator .spectator-hidden p-label {
+  opacity: 0;
+}
+.fade {
+  opacity: 0;
+  transition-property: opacity;
+  transition-duration: 0.1s;
+  transition-timing-function: ease-in-out;
+}
+.transparent {
+  opacity: 0;
+}
+.center {
+  --ha: center;
+}
+.hilite {
+  --br: 2.0;
+  opacity: 1.0;
+  --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur));
+}
+.sb-tournament-match .sb-row__cell--rank, .sb-tournament-match #id-sb-skillgroup-image {
+  --vis: none;
+}
+.sb-timeline__round-loss-bonus-money .sb-team--CT .sb-timeline__round-loss-bonus-money__CT1, .sb-timeline__round-loss-bonus-money .sb-team--CT .sb-timeline__round-loss-bonus-money__CT2, .sb-timeline__round-loss-bonus-money .sb-team--CT .sb-timeline__round-loss-bonus-money__CT3, .sb-timeline__round-loss-bonus-money .sb-team--CT .sb-timeline__round-loss-bonus-money__CT4, .sb-timeline__round-loss-bonus-money .sb-team--TERRORIST .sb-timeline__round-loss-bonus-money__TERRORIST1, .sb-timeline__round-loss-bonus-money .sb-team--TERRORIST .sb-timeline__round-loss-bonus-money__TERRORIST2, .sb-timeline__round-loss-bonus-money .sb-team--TERRORIST .sb-timeline__round-loss-bonus-money__TERRORIST3, .sb-timeline__round-loss-bonus-money .sb-team--TERRORIST .sb-timeline__round-loss-bonus-money__TERRORIST4 {
+  --wash: rgba(68, 68, 68, 1.0);
+  --washtext: rgba(68, 68, 68, 1);
+}
+.sb-timeline__round-loss-bonus-money.sb-timeline__round-loss-bonus-money__CT1 .sb-team--CT .sb-timeline__round-loss-bonus-money__CT1, .sb-timeline__round-loss-bonus-money.sb-timeline__round-loss-bonus-money__CT2 .sb-team--CT .sb-timeline__round-loss-bonus-money__CT1, .sb-timeline__round-loss-bonus-money.sb-timeline__round-loss-bonus-money__CT3 .sb-team--CT .sb-timeline__round-loss-bonus-money__CT1, .sb-timeline__round-loss-bonus-money.sb-timeline__round-loss-bonus-money__CT4 .sb-team--CT .sb-timeline__round-loss-bonus-money__CT1, .sb-timeline__round-loss-bonus-money.sb-timeline__round-loss-bonus-money__CT2 .sb-team--CT .sb-timeline__round-loss-bonus-money__CT2, .sb-timeline__round-loss-bonus-money.sb-timeline__round-loss-bonus-money__CT3 .sb-team--CT .sb-timeline__round-loss-bonus-money__CT2, .sb-timeline__round-loss-bonus-money.sb-timeline__round-loss-bonus-money__CT4 .sb-team--CT .sb-timeline__round-loss-bonus-money__CT2, .sb-timeline__round-loss-bonus-money.sb-timeline__round-loss-bonus-money__CT3 .sb-team--CT .sb-timeline__round-loss-bonus-money__CT3, .sb-timeline__round-loss-bonus-money.sb-timeline__round-loss-bonus-money__CT4 .sb-team--CT .sb-timeline__round-loss-bonus-money__CT3, .sb-timeline__round-loss-bonus-money.sb-timeline__round-loss-bonus-money__CT4 .sb-team--CT .sb-timeline__round-loss-bonus-money__CT4 {
+  --wash: rgba(181, 212, 238, 1);
+  --washtext: rgba(181, 212, 238, 1);
+}
+.sb-timeline__round-loss-bonus-money.sb-timeline__round-loss-bonus-money__TERRORIST1 .sb-team--TERRORIST .sb-timeline__round-loss-bonus-money__TERRORIST1, .sb-timeline__round-loss-bonus-money.sb-timeline__round-loss-bonus-money__TERRORIST2 .sb-team--TERRORIST .sb-timeline__round-loss-bonus-money__TERRORIST1, .sb-timeline__round-loss-bonus-money.sb-timeline__round-loss-bonus-money__TERRORIST3 .sb-team--TERRORIST .sb-timeline__round-loss-bonus-money__TERRORIST1, .sb-timeline__round-loss-bonus-money.sb-timeline__round-loss-bonus-money__TERRORIST4 .sb-team--TERRORIST .sb-timeline__round-loss-bonus-money__TERRORIST1, .sb-timeline__round-loss-bonus-money.sb-timeline__round-loss-bonus-money__TERRORIST2 .sb-team--TERRORIST .sb-timeline__round-loss-bonus-money__TERRORIST2, .sb-timeline__round-loss-bonus-money.sb-timeline__round-loss-bonus-money__TERRORIST3 .sb-team--TERRORIST .sb-timeline__round-loss-bonus-money__TERRORIST2, .sb-timeline__round-loss-bonus-money.sb-timeline__round-loss-bonus-money__TERRORIST4 .sb-team--TERRORIST .sb-timeline__round-loss-bonus-money__TERRORIST2, .sb-timeline__round-loss-bonus-money.sb-timeline__round-loss-bonus-money__TERRORIST3 .sb-team--TERRORIST .sb-timeline__round-loss-bonus-money__TERRORIST3, .sb-timeline__round-loss-bonus-money.sb-timeline__round-loss-bonus-money__TERRORIST4 .sb-team--TERRORIST .sb-timeline__round-loss-bonus-money__TERRORIST3, .sb-timeline__round-loss-bonus-money.sb-timeline__round-loss-bonus-money__TERRORIST4 .sb-team--TERRORIST .sb-timeline__round-loss-bonus-money__TERRORIST4 {
+  --wash: rgba(234, 209, 138, 1);
+  --washtext: rgba(234, 209, 138, 1);
+}
+.eom-scoreboard .sb-main {
+  --va: start;
+  --ha: center;
+  border: 0;
+  background-color: #00000000;
+  --x: 0px;
+  --y: 0px;
+}
+.armrace-scoreboard .time_container, .eom-scoreboard #id-sb-mouse-instructions, .eom-scoreboard #id-sb-meta__musickit, .eom-scoreboard .sb-row__cell--money p-label, .eom-scoreboard .sb-team__info__number, .eom-scoreboard .sb-team--Spectator, .eom-scoreboard #id-sb-footer-server-website, .eom-scoreboard #id-sb-meta__blockugc, .eom-scoreboard #id-sb-meta__mutevoice {
+  --vis: none;
+}
+.eom-scoreboard .sb-timeline__segment__round--clinch, .eom-scoreboard .clinch-label {
+  opacity: 0;
+}
+.eom-scoreboard .sb-meta {
+  height: auto;
+  margin-bottom: 0px;
+}
+.eom-scoreboard .sb-team, .eom-scoreboard .sb-timeline, .eom-scoreboard #id-sb-label-container {
+  --ha: center;
+}
+.eom-scoreboard .sb-timeline {
+  margin-top: 5px;
+  margin-bottom: 5px;
+}
+.eom-scoreboard #id-sb-meta__button-panel {
+  --vis: initial;
+}
+.sb-coop-mission-info {
+  --disp: flex;
+  flex-direction: column;
+  --flow: column;
+  width: 100%;
+  height: auto;
+  margin: 12px;
+}
+.coop-mission-instructions {
+  --vis: none;
+  --ha: center;
+}
+.show-mission-desc .coop-mission-instructions {
+  --vis: initial;
+}
+.coop-mission-stats {
+  --vis: none;
+}
+.show-mission-stats .coop-mission-stats {
+  --vis: initial;
+}
+.stats-header-previous {
+  width: 100%;
+  --vis: initial;
+}
+.coop-finalscore .stats-header-previous {
+  --vis: none;
+}
+.stats-header-endgame {
+  width: 100%;
+  --vis: none;
+}
+.coop-finalscore .stats-header-endgame {
+  --vis: initial;
+}
+.coop-mission-stats {
+  width: 100%;
+  height: auto;
+  --disp: flex;
+  flex-direction: column;
+  --flow: column;
+}
+.coop-mission-stats-left {
+  width: 60%;
+  height: auto;
+  --disp: flex;
+  flex-direction: column;
+  --flow: column;
+  --ha: start;
+  margin-right: 12px;
+}
+.coop-mission-stats-right {
+  width: 40%;
+  height: auto;
+  --disp: flex;
+  flex-direction: column;
+  --flow: column;
+  --ha: end;
+}
+.sb-coop-stats__row {
+  width: 100%;
+  height: 24px;
+  --disp: flex;
+  flex-direction: row;
+  --flow: row;
+}
+.sb-coop-stat-name {
+  --ha: start;
+  width: 60%;
+}
+.sb-coop-stat-value {
+  text-align: right;
+  padding-right: 20px;
+  width: 20%;
+}
+.sb-coop-stats__total .sb-coop-stat-score, .sb-coop-stats__total .sb-coop-stat-name {
+  font-weight: 700;
+  text-transform: uppercase;
+  width: 50%;
+}
+.sb-coop-stat-score {
+  width: 20%;
+  text-align: right;
+  padding-right: 8px;
+}
+.evenrow {
+  background-color: rgba(48, 48, 48, 0.5);
+}
+.oddrow {
+  background-color: rgba(1, 49, 65, 0.5);
+}
+.round-end-report-visible .sb-main {
+  transform: translateY( 150px);
+}
+.round-end-report-visible .eom-scoreboard .sb-main {
+  transform: translateY( 0px);
+}
+/*@keyframes*/
+@keyframes anim-pulse {
+  0% { --br: 1; --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur)); }
+  5% { --br: 3; --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur)); }
+  100% { --br: 1; --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur)); }
+}

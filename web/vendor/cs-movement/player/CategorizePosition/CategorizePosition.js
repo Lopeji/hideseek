@@ -82,6 +82,9 @@ export function categorizePosition(ctx) {
         // walkMove's friction gets a chance to bleed it, so a perfect rejump
         // has something real to carry back to (see PerfBonus).
         set(ctx.landingVelocity, ctx.velocity.x, ctx.velocity.y, ctx.velocity.z);
+        // modified for hideseek: the game reads landings (fall damage, landing sounds) from these
+        ctx.landSpeed = ctx.fallVelocity;
+        ctx.landCount = (ctx.landCount ?? 0) + 1;
         // OnLand: landing cost scales with how fast the player was falling.
         if (ctx.settings.stamina.enabled && ctx.fallVelocity > 0) {
             const { landCost, max } = ctx.settings.stamina;

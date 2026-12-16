@@ -1,11 +1,10 @@
-// Referee server over real sockets on a random port, with a temporary made-up arena:  node test/server.test.mjs
+// Referee server over real sockets on a random port, with a temporary made-up map:  node test/server.test.mjs
 import assert from 'node:assert/strict';
-import { existsSync, mkdirSync, readFileSync, readdirSync, rmdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, rmdirSync, rmSync, writeFileSync } from 'node:fs';
 import { request } from 'node:http';
 import WebSocket from 'ws';
 import { createServer } from '../server/server.js';
-import { layout, memberSpawn } from '../web/js/arena.js';
-import { SetWorld } from '../web/js/setworld.js';
+import { HullWorld } from '../web/js/hullworld.js';
 import { vec3 } from '../web/vendor/cs-movement/index.js';
 
 setTimeout(() => { console.error('server test: timed out'); process.exit(1); }, 60000).unref();
@@ -21,24 +20,26 @@ const hull = floor => [
   slab([-576, -128, 496], [576, 300, 576]), slab([-576, -128, -576], [576, 300, -496]),
   slab([-24, -128, -216], [24, 300, 216]),
 ];
-const room = {
-  stand: hull(36), duck: hull(18), box: { a: [-512, -64, -512], b: [512, 256, 512] },
-  spawns: [{ pos: [-300, 36, 0], yaw: 90 }], ladders: [], changes: [], landmarks: {},
-};
-const entries = ['a', 'b'].map(k => [`test-map-${k}-${process.pid}`, room]);
-mkdirSync(new URL('../web/data/', import.meta.url), { recursive: true });
-const dataFiles = entries.map(([map]) => new URL(`../web/data/${map}.json`, import.meta.url));
-for (const f of dataFiles) writeFileSync(f, JSON.stringify(room));
-process.on('exit', () => { for (const f of dataFiles) rmSync(f, { force: true }); });
-const maps = layout(entries);
-const world = new SetWorld(entries.map(([name, data]) => ({ data, offset: maps[name] })));
+const room = { stand: hull(36), duck: hull(18), box: { a: [-512, -64, -512], b: [512, 256, 512] }, ladders: [] };
+const spawn = { pos: [-300, 0, 0], yaw: 0 };
+const world = new HullWorld(room);
 const MINS = vec3(-16, 0, -16), MAXS = vec3(16, 72, 16);
 
+// the map's files, removed again on exit, with their folders if the test made them
 const name = `test-server-${process.pid}`;
-const dir = new URL('../web/arenas/', import.meta.url), file = new URL(`${name}.json`, dir);
-const hadDir = existsSync(dir);
+const files = [['data', room], ['arenas', { spawns: [spawn] }]].map(([folder, json]) => {
+  const dir = new URL(`../web/${folder}/`, import.meta.url);
+  return { dir, made: !existsSync(dir), file: new URL(`${name}.json`, dir), json };
+});
+function cleanUp() {
+  for (const { dir, made, file } of files) {
+    rmSync(file, { force: true });
+    if (made && existsSync(dir) && !readdirSync(dir).length) rmdirSync(dir);
+  }
+}
+process.on('exit', cleanUp);
 
-// a floor spot near the wall seen in direction d from a map's spawn, or null
+// a floor spot near the wall seen in direction d from the spawn, or null
 function floorAt(x, y, z) {
   const start = vec3(x, y, z);
   if (!world.isPositionFree(start, MINS, MAXS)) return null;
@@ -49,22 +50,20 @@ const asPlayer = ([x, y, z]) => ({ origin: { x, y, z }, duck: false });
 
 // hider against a wall; one spot beyond that wall and one in the room, both within tag range
 function findWall(los) {
-  for (const [map, data] of entries) {
-    const [sx, sy, sz] = data.spawns[0].pos.map((v, i) => v + maps[map][i]);
-    for (let yaw = 0; yaw < 360; yaw += 15) {
-      const dx = Math.sin(yaw * Math.PI / 180), dz = Math.cos(yaw * Math.PI / 180);
-      const hit = world.trace(vec3(sx, sy - 35, sz), vec3(sx + dx * 2000, sy - 35, sz + dz * 2000), MINS, MAXS);
-      if (hit.fraction === 1) continue;
-      const hider = floorAt(hit.endPos.x - dx, hit.endPos.y + 1, hit.endPos.z - dz);
-      const room = hider && floorAt(hider[0] - dx * 40, hider[1] + 1, hider[2] - dz * 40);
-      // no tag while the seeker still stands where the round put it
-      if (!room || entries.some(([n, d]) => Math.hypot(...memberSpawn([], d, maps[n]).pos.map((v, i) => v - hider[i])) <= 96)) continue;
-      if (!los(asPlayer(room), asPlayer(hider))) continue;
-      for (let past = 34; past <= 62; past += 4) {
-        const beyond = floorAt(hider[0] + dx * past, hider[1] + 1, hider[2] + dz * past);
-        if (beyond && Math.hypot(...beyond.map((v, i) => v - hider[i])) <= 63 && !los(asPlayer(beyond), asPlayer(hider)))
-          return { hider, room, beyond };
-      }
+  const [sx, sy, sz] = spawn.pos;
+  for (let yaw = 0; yaw < 360; yaw += 15) {
+    const dx = Math.sin(yaw * Math.PI / 180), dz = Math.cos(yaw * Math.PI / 180);
+    const hit = world.trace(vec3(sx, sy + 1, sz), vec3(sx + dx * 2000, sy + 1, sz + dz * 2000), MINS, MAXS);
+    if (hit.fraction === 1) continue;
+    const hider = floorAt(hit.endPos.x - dx, hit.endPos.y + 1, hit.endPos.z - dz);
+    const room = hider && floorAt(hider[0] - dx * 40, hider[1] + 1, hider[2] - dz * 40);
+    // no tag while the seeker still stands where the round put it
+    if (!room || Math.hypot(...spawn.pos.map((v, i) => v - hider[i])) <= 96) continue;
+    if (!los(asPlayer(room), asPlayer(hider))) continue;
+    for (let past = 34; past <= 62; past += 4) {
+      const beyond = floorAt(hider[0] + dx * past, hider[1] + 1, hider[2] + dz * past);
+      if (beyond && Math.hypot(...beyond.map((v, i) => v - hider[i])) <= 63 && !los(asPlayer(beyond), asPlayer(hider)))
+        return { hider, room, beyond };
     }
   }
   return null;
@@ -113,13 +112,15 @@ const http = (port, path, method = 'GET') => new Promise((done, fail) => {
 let server;
 const clients = [];
 try {
-  mkdirSync(dir, { recursive: true });
-  writeFileSync(file, JSON.stringify({ maps, doorways: [], spawns: [] }));
-  server = await createServer({ arena: name, port: 0, lobbyTime: 0.3, hideTime: 0.5, seekTime: 20, overTime: 0.5 });
+  for (const { dir, file, json } of files) {
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(file, JSON.stringify(json));
+  }
+  server = await createServer({ map: name, port: 0, lobbyTime: 0.3, hideTime: 0.5, seekTime: 20, overTime: 0.5 });
   const { port } = server;
 
   const match = await http(port, '/match');
-  assert.deepEqual(JSON.parse(match.body), { arena: name });
+  assert.deepEqual(JSON.parse(match.body), { map: name });
   assert.equal((await http(port, '/')).headers['cache-control'], 'no-cache');
   for (const path of ['/../package.json', '/%2e%2e/package.json', '/..%5cpackage.json', '/%2e%2e%2fpackage.json'])
     assert.ok((await http(port, path)).status >= 400, `traversal ${path}`);
@@ -192,6 +193,5 @@ try {
 } finally {
   for (const c of clients) c.close();
   await server?.close();
-  rmSync(file, { force: true });
-  if (!hadDir && existsSync(dir) && !readdirSync(dir).length) rmdirSync(dir);
+  cleanUp();
 }

@@ -1,0 +1,114 @@
+/* converted by tools/export_ui.py from panorama/styles/popups/popups_shared.css */
+.PopupPanel {
+  background-color: rgba(44, 44, 44, 1);
+  min-width: 512px;
+  max-width: 720px;
+  --va: center;
+  --ha: center;
+  opacity: 1.0;
+  box-shadow: #000000aa 0px 0px 8px 4px;
+  padding-bottom: 16px;
+  border: 1px solid rgb(65, 65, 65);
+  --br: 1;
+  transition-property: transform, scale, opacity, height, width;
+  transition-duration: 0.2s;
+  transition-timing-function: ease-in-out;
+  --disp: flex;
+  flex-direction: column;
+  --flow: column;
+  --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur));
+}
+.PopupPanel.Hidden {
+  opacity: 0.0;
+  scale: 1.25;
+  transform: translateY( -10px );
+  transition-property: transform, scale, opacity, height, width;
+  transition-duration: 0.2s;
+  transition-timing-function: ease-in-out;
+}
+.PopupPanel.popup-operation-launch.Hidden {
+  transition-property: transform, scale, opacity, height, width;
+  transition-duration: 0.0s;
+  transition-timing-function: ease-in-out;
+}
+.PopupPanel.Dark {
+  background-color: #1b1b1b;
+}
+.PopupTitle {
+  padding-top: 16px;
+  padding-bottom: 16px;
+  padding-right: 28px;
+  padding-left: 28px;
+  font-size: 28px;
+  font-weight: 700;
+  color: rgb(151, 151, 151);
+  font-family: Stratum2, "Noto Sans";
+  width: 100%;
+  margin-bottom: 15px;
+  --ha: start;
+  background-color: #00000040;
+}
+.PopupMessage {
+  font-size: 18px;
+  --ha: start;
+  --va: center;
+  max-width: 100%;
+  text-align: left;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-right: 28px;
+  padding-left: 28px;
+}
+.PopupButtonRow {
+  --disp: flex;
+  flex-direction: row;
+  --flow: row;
+  --ha: end;
+  margin: 25px 32px 0px 32px;
+}
+.PopupDimVerticalButtonContainer {
+  width: auto;
+  height: auto;
+  --disp: flex;
+  flex-direction: column;
+  --flow: column;
+  --ha: center;
+  background-color: #00000020;
+  padding-bottom: 0px;
+  transition-property: background-color;
+  transition-duration: .25s;
+  transition-timing-function: ease-in-out;
+  margin: 0px 32px 0px 32px;
+}
+.PopupPanel.NotificationYellow .PopupTitle {
+  color: black;
+  background-color: #E1C111;
+}
+.PopupPanel.NotificationYellow #ButtonContainer p-label {
+  color: #E1C111;
+}
+.PopupPanel.NotificationBlue .PopupTitle {
+  color: black;
+  background-color: #417ca9;
+}
+.PopupPanel.NotificationBlue #ButtonContainer p-label {
+  color: #8BB2D5;
+}
+.popupbuttonrow__status__loading {
+  width: auto;
+  height: auto;
+  --ha: center;
+  --va: center;
+  --disp: flex;
+  flex-direction: row;
+  --flow: row;
+}
+.popupbuttonrow__status__loading p-label, .popupbuttonrow__status__loading .Spinner {
+  margin: 10px;
+}
+.spacer {
+  margin-left: 25px;
+  margin-right: 25px;
+}
+/*@keyframes*/
+

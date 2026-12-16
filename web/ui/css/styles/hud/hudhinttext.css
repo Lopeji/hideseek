@@ -1,0 +1,90 @@
+/* converted by tools/export_ui.py from panorama/styles/hud/hudhinttext.css */
+.hud-hint {
+  width: 750px;
+  --disp: grid;
+  opacity: 0;
+  --ha: center;
+  background-image: linear-gradient(90deg, #00000000 0%, #0000000d 10%, #00000099 25%, #00000080 50%, #00000099 75%, #0000000d 90%, #00000000 100%);
+}
+.hud-hint--visible {
+  animation-name: hud-hint-FadeIn;
+  animation-duration: 0.2s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: 1;
+  animation-fill-mode: both;
+}
+.hrTop {
+  width: 100%;
+  height: 1px;
+  background-image: linear-gradient(270deg, #00000000 0%, #00000012 5%, #00000080 50%, #00000012 95%, #00000000 100%);
+  --va: start;
+}
+.hrBot {
+  width: 100%;
+  height: 1px;
+  background-image: linear-gradient(270deg, #00000000 0%, #00000012 5%, #00000080 50%, #00000012 95%, #00000000 100%);
+  --va: end;
+}
+.hud-hint_top {
+  --disp: flex;
+  flex-direction: row;
+  --flow: row;
+  --ha: center;
+  height: auto;
+}
+.hud-hint__icon {
+  width: 32px;
+  height: 32px;
+  margin: 0px 10px;
+  text-shadow: 1px 1px 0px #00000088;
+}
+.hud-hint--priority .hud-hint__icon {
+  --vis: none;
+}
+.priority-icon {
+  --wash: rgba(234, 65, 65, 1);
+  --washtext: rgba(234, 65, 65, 1);
+  --vis: none;
+}
+.hud-hint--priority .priority-icon {
+  --vis: initial;
+}
+.hud-hint__text {
+  --disp: flex;
+  flex-direction: column;
+  --flow: column;
+  --va: center;
+  --ha: center;
+  height: auto;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+.hud-hint__priority-label {
+  font-family: Stratum2;
+  --ha: center;
+  color: #ea4141;
+  font-size: 32px;
+  font-weight: 700;
+  --vis: none;
+  text-shadow: 1px 1px 0px #00000088;
+}
+.hud-hint--priority .hud-hint__priority-label {
+  --vis: initial;
+}
+.hud-hint__label {
+  --ha: center;
+  height: auto;
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 700;
+  text-shadow: 1px 1px 0px #00000088;
+  text-overflow: clip;
+}
+.Language_vietnamese .hud-hint__text p-label {
+  font-family: Arial, "Noto Sans";
+}
+/*@keyframes*/
+@keyframes hud-hint-FadeIn {
+  0% { opacity: 0.0; --x: 0px; --y: 280px; }
+  100% { opacity: 1.0; --x: 0px; --y: 140px; }
+}

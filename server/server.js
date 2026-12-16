@@ -1,4 +1,4 @@
-// Hide and seek referee and static server:  node server/server.js <arena> [--port 8000] [--lan]
+// Hide and seek referee and static server:  node server/server.js [seek_house] [--port 8000] [--lan]
 //                                           [--hide 30] [--seek 180] [--lobby 5] [--over 8]   (seconds)
 // Rounds, tags and line of sight are decided here, and on converted Source maps also items: health,
 // knife and zeus hits, health shots and boost mines. Movement is NOT: it runs in each client and its
@@ -11,13 +11,11 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { WebSocketServer } from 'ws';
 import { createRound, formatHud } from '../web/js/round.js';
-import { memberSpawn, applyRemovals, NAME } from '../web/js/arena.js';
+import { HullWorld } from '../web/js/hullworld.js';
 import {
   withDoors, HIDE_SECONDS, isCsGame, CS_MOVEMENT, itemById, allowed, newKit, recharge, fill, spend,
   aimDir, findVictim, isBackstab, throwMine, touchesMine, KNIFE, ZEUS, SHOT, MINE, MAX_HEALTH,
 } from '../web/js/house.js';
-import { SetWorld } from '../web/js/setworld.js';
-import { withConnectors } from '../web/js/connectors.js';
 import { vec3 } from '../web/vendor/cs-movement/index.js';
 import { HULL_STAND_HEIGHT, HULL_DUCK_HEIGHT, EYE_STAND, EYE_DUCK } from '../web/vendor/cs-movement/player/Duck/Duck.config.js';
 
@@ -31,26 +29,17 @@ const TYPES = {
 const REWIND = 0.2, MAX_MINES = 32;   // seconds of past positions a hit may use; mines lying around at once
 
 const readJson = (...path) => JSON.parse(readFileSync(join(WEB, ...path), 'utf8'));
+const NAME = /^[a-z0-9_-]+$/;
 
-export function loadArena(name) {
-  if (!NAME.test(name)) throw new Error('arena name: use a-z 0-9 _ -');
-  const arena = readJson('arenas', `${name}.json`);
-  const members = Object.entries(arena.maps).map(([map, offset]) => {
-    if (!/^[\w-]+$/.test(map)) throw new Error(`bad map name: ${map}`);
-    let data = readJson('data', `${map}.json`);
-    const removed = arena.removed?.[map];
-    if (removed?.length) data = applyRemovals(data, readJson('data', `${map}.barriers.json`), removed);
-    return { data, offset };
-  });
-  if (!members.length) throw new Error('arena has no maps');
-  let spawns = arena.spawns ?? [];
-  if (!spawns.length) {
-    const all = members.map(m => memberSpawn([], m.data, m.offset));
-    spawns = all.some(s => s.solid) ? all.filter(s => s.solid) : all;
-  }
-  const datas = members.map(m => m.data);
-  const world = withDoors(withConnectors(new SetWorld(members), arena.connectors), datas);
-  return { world, spawns, seekerSpawns: datas.flatMap(d => d.seekerSpawns ?? []), cs: isCsGame(datas) };
+// The map from tools/vbsp.py: web/data/<map>.json (collision, doors, seeker spawns) and the hider
+// spawns, which it writes to web/arenas/<map>.json
+export function loadMap(name) {
+  if (!NAME.test(name)) throw new Error('map name: use a-z 0-9 _ -');
+  const data = readJson('data', `${name}.json`);
+  const spawns = readJson('arenas', `${name}.json`).spawns ?? [];
+  if (!spawns.length) throw new Error(`${name}: no spawns`);
+  const world = withDoors(new HullWorld(data), [data]);
+  return { world, spawns, seekerSpawns: data.seekerSpawns ?? [], cs: isCsGame([data]) };
 }
 
 // Sight from player to player, as { origin: {x, y, z} (feet), duck }. Only the standing and ducked
@@ -69,7 +58,7 @@ function sightline(world, cs) {
   };
 }
 
-async function serve(arenaName, req, res) {
+async function serve(map, req, res) {
   const send = (code, text, type = 'text/plain') => {
     res.writeHead(code, { 'Content-Type': type, 'Cache-Control': 'no-cache' });
     res.end(text);
@@ -77,7 +66,7 @@ async function serve(arenaName, req, res) {
   if (req.method !== 'GET') return send(405, 'GET only');
   let path;
   try { path = decodeURIComponent(req.url.split('?')[0]); } catch { return send(400, 'bad path'); }
-  if (path === '/match') return send(200, JSON.stringify({ arena: arenaName }), 'application/json');
+  if (path === '/match') return send(200, JSON.stringify({ map }), 'application/json');
   if (path.includes('\0')) return send(400, 'bad path');
   let file = resolve(WEB, '.' + path);
   const inside = relative(WEB, file);
@@ -99,9 +88,9 @@ async function serve(arenaName, req, res) {
 const finite = (v, max = 1e6) => typeof v === 'number' && Number.isFinite(v) && Math.abs(v) <= max;
 
 export async function createServer({
-  arena, port = 8000, host = '127.0.0.1', hideTime, seekTime = 180, lobbyTime = 5, overTime = 8,
+  map = 'seek_house', port = 8000, host = '127.0.0.1', hideTime, seekTime = 180, lobbyTime = 5, overTime = 8,
 }) {
-  const { world, spawns, seekerSpawns, cs } = loadArena(arena);
+  const { world, spawns, seekerSpawns, cs } = loadMap(map);
   const doors = world.doors ?? [];
   hideTime ??= seekerSpawns.length ? HIDE_SECONDS : 30;
   const los = sightline(world, cs);
@@ -313,7 +302,7 @@ export async function createServer({
     }
   }
 
-  const http = createHttp((req, res) => { serve(arena, req, res).catch(() => res.destroy()); });
+  const http = createHttp((req, res) => { serve(map, req, res).catch(() => res.destroy()); });
   const wss = new WebSocketServer({ noServer: true, maxPayload: MAX_MESSAGE });
   http.on('upgrade', (req, socket, head) => {
     socket.on('error', () => socket.destroy());
@@ -391,17 +380,18 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
       },
     });
     const number = key => {
-      if (values[key] === undefined) return undefined;   // the arena's own default
+      if (values[key] === undefined) return undefined;   // the map's own default
       const n = Number(values[key]);
       if (!Number.isFinite(n) || n < 0) throw new Error(`--${key}: not a number`);
       return n;
     };
-    if (positionals.length !== 1) throw new Error('usage: node server/server.js <arena> [--port 8000] [--lan]');
+    if (positionals.length > 1) throw new Error('usage: node server/server.js [seek_house] [--port 8000] [--lan]');
+    const map = positionals[0] ?? 'seek_house';
     const server = await createServer({
-      arena: positionals[0], port: number('port'), host: values.lan ? '0.0.0.0' : '127.0.0.1',
+      map, port: number('port'), host: values.lan ? '0.0.0.0' : '127.0.0.1',
       hideTime: number('hide'), seekTime: number('seek'), lobbyTime: number('lobby'), overTime: number('over'),
     });
-    console.log(`http://localhost:${server.port}/  arena ${positionals[0]}${values.lan ? '  (open to the LAN)' : ''}`);
+    console.log(`http://localhost:${server.port}/  ${map}${values.lan ? '  (open to the LAN)' : ''}`);
   } catch (e) {
     console.error(e.message);
     process.exitCode = 1;

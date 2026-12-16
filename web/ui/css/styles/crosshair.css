@@ -1,0 +1,128 @@
+/* converted by tools/export_ui.py from panorama/styles/crosshair.css */
+.crosshair {
+  width: 100%;
+  height: 100%;
+  transform: translate3d( 0.5px, 0.5px, 0px );
+}
+.crosshair--hidden {
+  --vis: none;
+}
+.crosshair__pip {
+  --ha: start;
+  --va: start;
+  overflow: visible;
+}
+.crosshair--piphidden .crosshair__pip {
+  --vis: none;
+}
+.crosshair__pip--green {
+  mix-blend-mode: plus-lighter;
+  opacity: 0.99;
+}
+.crosshair__pip--black {
+  --wash: rgba(0, 0, 0, 0.667);
+  --washtext: rgba(0, 0, 0, 1);
+}
+.crosshair__arc {
+  --ha: start;
+  --va: start;
+  mix-blend-mode: plus-lighter;
+  overflow: visible;
+}
+.crosshair--archidden .crosshair__arc {
+  --vis: none;
+}
+.crosshair__arc--horizontal {
+  width: 9px;
+  height: 1px;
+}
+.crosshair__arc--vertical {
+  width: 1px;
+  height: 9px;
+}
+.crosshair__dot {
+  width: 1px;
+  height: 1px;
+  --ha: start;
+  --va: start;
+  overflow: visible;
+  --wash: rgba(130, 177, 22, 1);
+  --washtext: rgba(130, 177, 22, 1);
+  mix-blend-mode: plus-lighter;
+}
+.crosshair--dothidden .crosshair__dot {
+  --vis: none;
+}
+.crosshair__blackcircle {
+  --ha: start;
+  --va: start;
+  overflow: visible;
+  --wash: rgba(0, 0, 0, 0.533);
+  --washtext: rgba(0, 0, 0, 1);
+  width: 7px;
+  height: 7px;
+}
+.crosshair--dothidden .crosshair__blackcircle {
+  --vis: none;
+}
+.crosshair--enemy .crosshair__dot, .crosshair--enemy .crosshair__arc {
+  background-color: #c93121;
+}
+.crosshair--enemy .crosshair__friend, .crosshair--enemy .crosshair__pip--green {
+  --wash: rgba(201, 49, 33, 1);
+  --washtext: rgba(201, 49, 33, 1);
+}
+.crosshair--color1 .crosshair__dot, .crosshair--color1 .crosshair__arc {
+  background-color: #82b116;
+}
+.crosshair--color1 .crosshair__pip--green {
+  --wash: rgba(130, 177, 22, 1);
+  --washtext: rgba(130, 177, 22, 1);
+}
+.crosshair--color2 .crosshair__dot, .crosshair--color2 .crosshair__arc {
+  background-color: #ffcc00;
+}
+.crosshair--color2 .crosshair__pip--green {
+  --wash: rgba(255, 204, 0, 1);
+  --washtext: rgba(255, 204, 0, 1);
+}
+.crosshair--color3 .crosshair__dot, .crosshair--color3 .crosshair__arc {
+  background-color: #00ffff;
+}
+.crosshair--color3 .crosshair__pip--green {
+  --wash: rgba(0, 255, 255, 1);
+  --washtext: rgba(0, 255, 255, 1);
+}
+.crosshair--color4 .crosshair__dot, .crosshair--color4 .crosshair__arc {
+  background-color: #96ffff;
+}
+.crosshair--color4 .crosshair__pip--green {
+  --wash: rgba(150, 255, 255, 1);
+  --washtext: rgba(150, 255, 255, 1);
+}
+.crosshair-preview-crontrols {
+  width: 100%;
+  height: 32px;
+  --va: end;
+}
+.xhair-ctrl-btn {
+  width: auto;
+  height: 32px;
+  background-image: linear-gradient(180deg, #000000aa 0%, #00000088 100%);
+  margin: 2px 2px 2px 2px;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+.xhair-ctrl-btn__img {
+  width: 32px;
+  height: 32px;
+}
+.xhair-ctrl-btn > p-label {
+  font-size: 14px;
+  margin: 12px 8px 8px;
+}
+.dynamic-xhair-buttons {
+  --vis: none;
+}
+/*@keyframes*/
+

@@ -6,9 +6,9 @@
  */
 export const HULL_HALF_WIDTH = 16; // 32x32 footprint
 export const HULL_STAND_HEIGHT = 72;
-export const HULL_DUCK_HEIGHT = 36; // default only, the game sets 54 itself (modified for hideseek; was 54)
-export const EYE_STAND = 64.09;
-export const EYE_DUCK = 30; // modified for hideseek; was 46.04
+export const HULL_DUCK_HEIGHT = 54; // CS:GO g_CSViewVectors (server.dll)
+export const EYE_STAND = 64; // modified for hideseek: CS:GO g_CSViewVectors m_vView (server.dll); was 64.09
+export const EYE_DUCK = 46; // modified for hideseek: CS:GO g_CSViewVectors m_vDuckView (server.dll); was 46.04
 /**
  * Airborne duck/unduck moves the feet by half the hull-height difference
  * (CCSGameMovement::FinishDuck / FinishUnDuck: viewDelta = -0.5 * (stand hull

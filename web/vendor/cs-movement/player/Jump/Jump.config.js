@@ -5,7 +5,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 import { GRAVITY } from '../../constants.js';
-export const JUMP_HEIGHT = 45; // GoldSrc apex (modified for hideseek; was 57)
+export const JUMP_HEIGHT = 57; // sqrt(2*800*57) = 301.993377, sv_jump_impulse (server.dll)
 export const JUMP_VELOCITY = Math.sqrt(2 * GRAVITY * JUMP_HEIGHT); // ≈ 301.993
 // sv_enablebunnyhopping 0: horizontal speed is clamped to 1.1 × maxspeed on
 // every takeoff, so hops cruise ~275 instead of gaining unboundedly.

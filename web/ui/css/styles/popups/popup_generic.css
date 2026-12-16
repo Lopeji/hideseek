@@ -1,0 +1,100 @@
+/* converted by tools/export_ui.py from panorama/styles/popups/popup_generic.css */
+.MessagePanel {
+  --ha: start;
+  --disp: flex;
+  flex-direction: row;
+  --flow: row;
+}
+#MessageLabel {
+  font-size: 18px;
+  --ha: start;
+  --va: center;
+  max-width: 100%;
+  text-align: left;
+  padding-top: 8px;
+  padding-bottom: 8px;
+  padding-right: 28px;
+  padding-left: 28px;
+}
+.PopupPanel.EconItemIconEnabled #MessageLabel {
+  text-align: left;
+}
+#Spinner {
+  --ha: center;
+  --vis: none;
+  margin-top: 10px;
+}
+#Spinner.SpinnerVisible {
+  --vis: initial;
+}
+.ImageContainer {
+  --disp: flex;
+  flex-direction: column;
+  --flow: column;
+  --va: center;
+  width: auto;
+  height: auto;
+}
+#EconItemImage {
+  width: 80px;
+  margin-right: 15px;
+  --vis: none;
+}
+.PopupPanel.EconItemIconEnabled #EconItemImage {
+  --vis: initial;
+}
+#HeroImage {
+  width: 80px;
+  margin-right: 15px;
+  --vis: none;
+}
+.PopupPanel.HeroIconEnabled #HeroImage {
+  --vis: initial;
+}
+.Confirmation {
+  margin-top: 9px;
+  --ha: center;
+  --disp: flex;
+  flex-direction: column;
+  --flow: column;
+  --vis: none;
+}
+.PopupPanel.ConfirmationCodeEnabled .Confirmation {
+  --vis: initial;
+}
+.Confirmation p-label {
+  --ha: center;
+}
+#ConfirmationText {
+  --ha: center;
+  margin-top: 10px;
+}
+.CriticalText {
+  color: #FF0000;
+}
+#ProgressBar {
+  --ha: center;
+  --vis: none;
+  margin-top: 10px;
+}
+#ProgressBar.ProgressBarVisible {
+  --vis: initial;
+}
+.DelayedButtons #ButtonContainer {
+  animation-name: DelayedFadeOpacityIn;
+  animation-duration: 2.5s;
+  animation-timing-function: ease-in;
+  animation-iteration-count: 1;
+}
+.NoTitle #TitleLabel, .NoMessage #MessageLabel {
+  --vis: none;
+}
+.NoTitle #MessageLabel {
+  margin-top: 12px;
+}
+/*@keyframes*/
+@keyframes DelayedFadeOpacityIn {
+  0% { opacity: 0.0; }
+  80% { opacity: 0.0; }
+  100% { opacity: 1.0; }
+}

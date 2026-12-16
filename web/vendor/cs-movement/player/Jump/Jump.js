@@ -76,6 +76,7 @@ export function checkJump(ctx, dt) {
         ctx.stamina = addStamina(ctx.stamina, jumpCost * (ctx.velocity.y - startY), max);
     }
     ctx.onGround = false;
+    ctx.jumpCount = (ctx.jumpCount ?? 0) + 1; // modified for hideseek: the game plays the jump sound from this
     ctx.hasJumpedBefore = true;
     // Starting a brand-new flight either way — any surf touch from before
     // this takeoff is no longer relevant to whatever happens next.

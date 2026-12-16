@@ -1,0 +1,221 @@
+{
+ "v_knife_ct": {
+  "model": "models/weapons/v_knife_default_ct.mdl",
+  "sequences": [
+   "draw",
+   "idle1",
+   "idle2",
+   "light_miss1",
+   "light_miss2",
+   "light_hit1",
+   "light_hit2",
+   "light_backstab",
+   "light_backstab2",
+   "heavy_miss1",
+   "heavy_hit1",
+   "heavy_backstab",
+   "lookat01"
+  ],
+  "activities": {
+   "ACT_VM_DRAW": [
+    "draw"
+   ],
+   "ACT_VM_IDLE": [
+    "idle1",
+    "idle2"
+   ],
+   "ACT_VM_MISSCENTER": [
+    "light_miss1",
+    "light_miss2"
+   ],
+   "ACT_VM_HITCENTER": [
+    "light_hit1",
+    "light_hit2"
+   ],
+   "ACT_VM_SWINGHIT": [
+    "light_backstab",
+    "light_backstab2"
+   ],
+   "ACT_VM_MISSCENTER2": [
+    "heavy_miss1"
+   ],
+   "ACT_VM_HITCENTER2": [
+    "heavy_hit1"
+   ],
+   "ACT_VM_SWINGHARD": [
+    "heavy_backstab"
+   ]
+  }
+ },
+ "v_knife_t": {
+  "model": "models/weapons/v_knife_default_t.mdl",
+  "sequences": [
+   "draw",
+   "idle1",
+   "idle2",
+   "light_miss1",
+   "light_miss2",
+   "light_hit1",
+   "light_hit2",
+   "light_backstab",
+   "light_backstab2",
+   "heavy_miss1",
+   "heavy_hit1",
+   "heavy_backstab",
+   "lookat01"
+  ],
+  "activities": {
+   "ACT_VM_DRAW": [
+    "draw"
+   ],
+   "ACT_VM_IDLE": [
+    "idle1",
+    "idle2"
+   ],
+   "ACT_VM_MISSCENTER": [
+    "light_miss1",
+    "light_miss2"
+   ],
+   "ACT_VM_HITCENTER": [
+    "light_hit1",
+    "light_hit2"
+   ],
+   "ACT_VM_SWINGHIT": [
+    "light_backstab",
+    "light_backstab2"
+   ],
+   "ACT_VM_MISSCENTER2": [
+    "heavy_miss1"
+   ],
+   "ACT_VM_HITCENTER2": [
+    "heavy_hit1"
+   ],
+   "ACT_VM_SWINGHARD": [
+    "heavy_backstab"
+   ]
+  }
+ },
+ "v_taser": {
+  "model": "models/weapons/v_eq_taser.mdl",
+  "sequences": [
+   "idle",
+   "shoot1",
+   "draw"
+  ],
+  "activities": {
+   "ACT_VM_IDLE": [
+    "idle"
+   ],
+   "ACT_VM_PRIMARYATTACK": [
+    "shoot1"
+   ],
+   "ACT_VM_DRAW": [
+    "draw"
+   ]
+  }
+ },
+ "v_healthshot": {
+  "model": "models/weapons/v_healthshot.mdl",
+  "sequences": [
+   "draw",
+   "idle",
+   "inject"
+  ],
+  "activities": {
+   "ACT_VM_DRAW": [
+    "draw"
+   ],
+   "ACT_VM_IDLE": [
+    "idle"
+   ],
+   "ACT_VM_PRIMARYATTACK": [
+    "inject"
+   ]
+  }
+ },
+ "v_bumpmine": {
+  "model": "models/weapons/v_bumpmine.mdl",
+  "sequences": [
+   "idle",
+   "deploy",
+   "fire"
+  ],
+  "activities": {
+   "ACT_VM_IDLE": [
+    "idle"
+   ],
+   "ACT_VM_DRAW": [
+    "deploy"
+   ],
+   "ACT_VM_PRIMARYATTACK": [
+    "fire"
+   ]
+  }
+ },
+ "v_arms_ct": {
+  "glove": "models/weapons/v_models/arms/glove_hardknuckle/v_glove_hardknuckle_blue.mdl",
+  "sleeve": "models/weapons/v_models/arms/gign/v_sleeve_gign.mdl"
+ },
+ "v_arms_t": {
+  "glove": "models/weapons/v_models/arms/glove_fullfinger/v_glove_fullfinger.mdl",
+  "sleeve": null
+ },
+ "w_knife_ct": {
+  "model": "models/weapons/w_knife_default_ct.mdl",
+  "sequences": [
+   "default"
+  ]
+ },
+ "w_knife_t": {
+  "model": "models/weapons/w_knife_default_t.mdl",
+  "sequences": [
+   "default"
+  ]
+ },
+ "w_knife_ct_dropped": {
+  "model": "models/weapons/w_knife_default_ct_dropped.mdl",
+  "sequences": [
+   "dropped"
+  ]
+ },
+ "w_knife_t_dropped": {
+  "model": "models/weapons/w_knife_default_t_dropped.mdl",
+  "sequences": [
+   "dropped"
+  ]
+ },
+ "w_taser": {
+  "model": "models/weapons/w_eq_taser.mdl",
+  "sequences": [
+   "idle"
+  ]
+ },
+ "w_healthshot": {
+  "model": "models/weapons/w_eq_healthshot.mdl",
+  "sequences": [
+   "default",
+   "grenade_fire",
+   "grenade_fire_moving",
+   "grenade_fire_crouch",
+   "grenade_fire_crouch_moving"
+  ]
+ },
+ "w_healthshot_dropped": {
+  "model": "models/weapons/w_eq_healthshot_dropped.mdl",
+  "sequences": [
+   "dropped"
+  ]
+ },
+ "w_bumpmine": {
+  "model": "models/weapons/w_eq_bumpmine.mdl",
+  "sequences": [
+   "default"
+  ]
+ },
+ "w_bumpmine_dropped": {
+  "model": "models/weapons/w_eq_bumpmine_dropped.mdl",
+  "sequences": [
+   "dropped"
+  ]
+ }
+}

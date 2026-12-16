@@ -66,7 +66,7 @@ async function client(port, nick) {
 let server;
 const clients = [];
 try {
-  server = await createServer({ arena: 'seek_house', port: 0, lobbyTime: 0.3, hideTime: 0.8, seekTime: 40, overTime: 0.5 });
+  server = await createServer({ map: 'seek_house', port: 0, lobbyTime: 0.3, hideTime: 0.8, seekTime: 40, overTime: 0.5 });
   const a = await client(server.port, 'alice'), b = await client(server.port, 'bob');
   clients.push(a, b);
   const role = c => c.snap.players.find(p => p.id === c.id).role;

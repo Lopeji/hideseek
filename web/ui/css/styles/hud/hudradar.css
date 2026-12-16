@@ -1,0 +1,539 @@
+/* converted by tools/export_ui.py from panorama/styles/hud/hudradar.css */
+.hud-radar {
+  opacity: 0.0;
+  --disp: flex;
+  flex-direction: column;
+  --flow: column;
+  transition-property: opacity;
+  transition-timing-function: linear;
+  transition-duration: 0.1s;
+  width: auto;
+  height: auto;
+  margin-top: 20px;
+}
+.hud-radar.hud-radar__active {
+  opacity: 1;
+}
+.coopmission .hud-radar {
+  opacity: 0;
+}
+p-csgohudradar p-label {
+  font-family: Stratum2, "Noto Sans";
+  font-weight: 700;
+  font-size: 24px;
+  margin: 8px 0px 0px 25px;
+  mix-blend-mode: plus-lighter;
+  opacity: 0.9;
+  color: #ffffff;
+}
+#DashboardLabel {
+  mix-blend-mode: normal;
+  opacity: 0.9;
+  text-shadow: 0px 0px 3px #000000DD;
+}
+.PI_Text {
+  font-family: Stratum2, "Noto Sans";
+  font-weight: 500;
+  font-size: 12px;
+  text-align: center;
+  letter-spacing: 0px;
+  --x: 21px;
+  --y: -4px;
+  color: #000000FF;
+  mix-blend-mode: normal;
+}
+.hrBotrad {
+  --vis: none;
+  width: 125px;
+  height: 1px;
+  background-image: linear-gradient(135deg, #ffffff4D 0%, #ffffff00 100%);
+  --va: end;
+  margin-left: 25px;
+}
+.Invisible {
+  --vis: none;
+}
+#Radar {
+  --disp: grid;
+  --x: 0px;
+  --y: 40px;
+  width: 300px;
+  height: 300px;
+}
+#Radar__Round {
+  width: 260px;
+  height: 260px;
+  --ha: center;
+  --va: center;
+}
+.Radar__Round--BorderClass {
+  width: 260px;
+  height: 260px;
+  --ha: center;
+  --va: center;
+  border-radius: 50% / 50%;
+  border-width: 4px;
+  border-style: solid;
+  border-color: rgba(255, 255, 255, 1.0);
+  opacity: 0.0;
+  --vis: none;
+}
+#Radar__Round--Inner {
+  width: 250px;
+  height: 250px;
+  border-radius: 50% / 50%;
+  --ha: center;
+  --va: center;
+  background-color: #000000;
+  --vis: initial;
+}
+#Radar__Square {
+  width: 280px;
+  height: 280px;
+  --ha: center;
+  --va: center;
+  background-color: black;
+  opacity: 1.0;
+}
+#Radar__Square--Border {
+  width: 280px;
+  height: 280px;
+  --ha: center;
+  --va: center;
+  border-width: 0px;
+  border-style: solid;
+  border-color: rgba(191, 191, 191, 0.3);
+  opacity: 1.0;
+  --vis: none;
+}
+#Radar__Square--Inner {
+  width: 290px;
+  height: 290px;
+  --ha: center;
+  --va: center;
+  background-color: #000000;
+  --vis: initial;
+}
+.Map {
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 50%;
+}
+.Map__Level--Animate-FadeIn {
+  opacity: 1.0;
+  animation-name: Map__Animate-FadeIn;
+  animation-duration: 0.25s;
+  animation-timing-function: linear;
+  animation-iteration-count: 1;
+}
+.Map__Level--Animate-FadeOut {
+  opacity: 0.0;
+  animation-name: Map__Animate-FadeOut;
+  animation-duration: 0.5s;
+  animation-timing-function: linear;
+  animation-iteration-count: 1;
+}
+#Radar__Round--Overlay {
+  width: 254px;
+  height: 254px;
+  --ha: center;
+  --va: center;
+  background-image: radial-gradient(ellipse 150px 150px at 50% 50%, #22222211 0%, #000000CC 90%) )to( #000000DD ) );
+	border-radius: 50% / 50%;
+
+	opacity: 1.0;;
+}
+.RadarBombPlantPulse {
+  --vis: initial;
+  opacity: 1.0;
+  border-color: red;
+  animation-name: RadarBombPlantPulse--Animate;
+  animation-duration: 0.65s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+#Radar__Square--Overlay {
+  width: 274px;
+  height: 274px;
+  --ha: center;
+  --va: center;
+  background-image: radial-gradient(ellipse 125px 125px at 50% 50%, #00000000 0%, #00000044 100%);
+  opacity: 1.0;
+}
+.PlayerIcons {
+  width: 100%;
+  height: 100%;
+}
+#PI_NonRotated {
+  width: 100px;
+  height: 100px;
+  transform-origin: 50% 50%;
+  --x: -50px;
+  --y: -50px;
+  --disp: grid;
+}
+#PI_FirstRotated {
+  width: 100px;
+  height: 100px;
+  transform-origin: 50% 50%;
+  --x: -50px;
+  --y: -50px;
+  --disp: grid;
+}
+.PI_Above {
+  width: 13px;
+  height: 7px;
+  --y: 8px;
+  --x: -1px;
+  --ha: center;
+  --va: center;
+  --wash: rgba(204, 204, 204, 0.8);
+  --washtext: rgba(204, 204, 204, 1);
+  opacity: 0.65;
+}
+.PI_Below {
+  width: 13px;
+  height: 7px;
+  --y: -8px;
+  --x: -1px;
+  --ha: center;
+  --va: center;
+  --wash: rgba(204, 204, 204, 0.8);
+  --washtext: rgba(204, 204, 204, 1);
+  opacity: 0.65;
+}
+.PI_EnemyOnMap {
+  width: 13px;
+  height: 13px;
+  --ha: center;
+  --va: center;
+  opacity: 0.95;
+  --ish: 0px 0px 1px #810000;
+  --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur));
+}
+.PI_HostageOnMap {
+  width: 13px;
+  height: 13px;
+  --ha: center;
+  --va: center;
+}
+.PI_OnMap {
+  width: 11px;
+  height: 11px;
+  --ha: center;
+  --va: center;
+  --ish: 0px 0px 1px #000000AA;
+  --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur));
+}
+.PI_Color_CT {
+  --wash: rgba(30, 210, 255, 1.0);
+  --washtext: rgba(30, 210, 255, 1);
+}
+.PI_Color_T {
+  --wash: rgba(255, 221, 35, 1.0);
+  --washtext: rgba(255, 221, 35, 1);
+}
+.PI_Color_Enemy {
+  --wash: rgba(255, 25, 25, 1.0);
+  --washtext: rgba(255, 25, 25, 1);
+}
+.PI_OffMap {
+  width: 22px;
+  height: 22px;
+  --ha: center;
+  --va: center;
+  --y: -1px;
+  opacity: 0.8;
+}
+.PI_Death {
+  width: 19px;
+  height: 19px;
+  --ha: center;
+  --va: center;
+}
+.PI_Ghost {
+  width: 9px;
+  height: 15px;
+  --ha: center;
+  --va: center;
+  opacity: 0.8;
+}
+.PI_Indicator {
+  width: 12px;
+  height: 12px;
+  --ha: center;
+  --va: center;
+}
+#HostageTransitOnMap {
+  width: 48px;
+  height: 48px;
+  --ha: center;
+  --va: center;
+}
+#HostageTransitOffMap {
+  width: 16px;
+  height: 14px;
+  --ha: center;
+  --va: center;
+}
+#Selected {
+  width: 42px;
+  height: 36px;
+  --x: -1px;
+  --y: -10px;
+  --ha: center;
+  --va: center;
+}
+#Defuser {
+  width: 24px;
+  height: 24px;
+  --ha: center;
+  --va: center;
+}
+#SpeakingOnMap {
+  width: 18px;
+  height: 18px;
+  --ha: center;
+  --va: center;
+  mix-blend-mode: plus-lighter;
+  --wash: rgba(120, 255, 0, 1.0);
+  --washtext: rgba(120, 255, 0, 1);
+}
+#SpeakingOffMap {
+  width: 26px;
+  height: 24px;
+  --ha: center;
+  --va: center;
+  --y: -3px;
+  mix-blend-mode: plus-lighter;
+  --wash: rgba(120, 255, 0, 1.0);
+  --washtext: rgba(120, 255, 0, 1);
+}
+#PlayerPing {
+  width: 80px;
+  height: 80px;
+  opacity: 0.2;
+  transform: scale3d( 1, 1, 1 );
+  --ha: center;
+  --va: center;
+  border-radius: 50% / 50%;
+  border-width: 2px;
+  border-style: solid;
+  border-color: #FFFFFF;
+  animation-name: DroppedBomb--Animate;
+  animation-duration: 0.75s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  mix-blend-mode: screen;
+}
+#PlayerPingOffMap {
+  width: 50px;
+  height: 50px;
+  opacity: 0.2;
+  transform: scale3d( 1, 1, 1 );
+  --ha: center;
+  --va: center;
+  border-radius: 50% / 50%;
+  border-width: 2px;
+  border-style: solid;
+  border-color: #FFFFFF;
+  animation-name: DroppedBomb--Animate;
+  animation-duration: 0.75s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  mix-blend-mode: screen;
+}
+#PlayerPingOffMapArrow {
+  --ha: center;
+  --va: center;
+  width: 20px;
+  height: 20px;
+}
+#DirectionalIndicator {
+  height: 20px;
+  width: 11px;
+  --ha: center;
+  --y: 32px;
+  --x: 0px;
+}
+#ViewFrustrum {
+  height: 64px;
+  width: 128px;
+  --ha: center;
+  --y: -12px;
+  opacity: 0.08;
+  mix-blend-mode: normal;
+}
+#RI_BombDefuserPackage {
+  width: 200px;
+  height: 200px;
+  transform-origin: 50% 50%;
+  --x: -100px;
+  --y: -100px;
+  --disp: grid;
+}
+#BombPlantedIcon {
+  width: 24px;
+  height: 24px;
+  --ha: center;
+  --va: center;
+}
+#BombPlantedIconMedium {
+  width: 24px;
+  height: 24px;
+  --ha: center;
+  --va: center;
+}
+#BombPlantedIconFast {
+  width: 24px;
+  height: 24px;
+  --ha: center;
+  --va: center;
+}
+#PlantedBomb {
+  width: 70px;
+  height: 70px;
+  opacity: 0.2;
+  transform: scale3d( 1, 1, 1 );
+  --ha: center;
+  --va: center;
+  border-radius: 50% / 50%;
+  border-width: 2px;
+  border-style: solid;
+  border-color: #D10000;
+  animation-name: DroppedBomb--Animate;
+  animation-duration: 0.75s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  mix-blend-mode: screen;
+}
+#DroppedBomb {
+  width: 110px;
+  height: 110px;
+  opacity: 0.2;
+  transform: scale3d( 1, 1, 1 );
+  --ha: center;
+  --va: center;
+  border-radius: 50% / 50%;
+  border-width: 2px;
+  border-style: solid;
+  border-color: #880000;
+  animation-name: DroppedBomb--Animate;
+  animation-duration: 0.75s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  mix-blend-mode: screen;
+}
+#RI_DefuserPackage {
+  width: 200px;
+  height: 200px;
+  transform-origin: 50% 50%;
+  --x: -100px;
+  --y: -100px;
+  --disp: grid;
+}
+#DefuserIconDropped {
+  width: 110px;
+  height: 110px;
+  transform: scale3d( 1, 1, 1 );
+  --ha: center;
+  --va: center;
+  border-radius: 50% / 50%;
+  border-width: 2px;
+  border-style: solid;
+  border-color: blue;
+  animation-name: DroppedDefuser--Animate;
+  animation-duration: 0.75s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  mix-blend-mode: screen;
+}
+#DefuserIconPackage {
+  width: 64px;
+  height: 64px;
+  --ha: center;
+  --va: center;
+}
+#CreateBombPack {
+  width: 16px;
+  height: 12px;
+  --ha: center;
+  --va: center;
+  --ish: 0px 0px 1px #11111111;
+  --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur));
+}
+.PlantedBombAnimateRed {
+  animation-name: PlantedBombAnimateRed--Animate;
+  animation-duration: 0.65s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+.BombZone {
+  height: 6%;
+  transform-origin: 50% 50%;
+  --x: -4px;
+  --y: -8px;
+  opacity: .7;
+  --wash: rgba(255, 204, 0, 1);
+  --washtext: rgba(255, 204, 0, 1);
+  --ish: 0px 0px 1px #111111FF;
+  --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur));
+}
+.BombZone_OnMap {
+  height: 4%;
+  opacity: .4;
+}
+.HZone {
+  height: 7%;
+  transform-origin: 50% 50%;
+  --x: -8px;
+  --y: -12px;
+  mix-blend-mode: screen;
+}
+#DirectionArrow {
+  --y: 2px;
+  width: 10px;
+  height: 14px;
+  --ha: center;
+  --va: start;
+  transform-origin: 50% 50% parent-relative;
+  mix-blend-mode: plus-lighter;
+  overflow: visible;
+}
+/*@keyframes*/
+@keyframes Map__Animate-FadeIn {
+  0% { opacity: 0.0; }
+  100% { opacity: 1.0; }
+}
+@keyframes Map__Animate-FadeOut {
+  0% { opacity: 1.0; }
+  100% { opacity: 0.0; }
+}
+@keyframes RadarBombPlantPulse--Animate {
+  0% { opacity: 0.1; }
+  25% { opacity: 0.6; }
+  50% { opacity: 0.8; }
+  75% { opacity: 0.6; }
+  100% { opacity: 0.1; }
+}
+@keyframes DroppedBomb--Animate {
+  0% { opacity: 1.0; transform: scale3d( 0.01, 0.01, 1 ); }
+  20% { opacity: 1.0; transform: scale3d( 0.1, 0.1, 1 ); }
+  50% { opacity: 1.0; transform: scale3d( 0.25, 0.25, 1 ); }
+  75% { opacity: 0.5; transform: scale3d( 0.4, 0.4, 1 ); }
+  100% { opacity: 0.0; transform: scale3d( 0.6, 0.6, 1 ); }
+}
+@keyframes DroppedDefuser--Animate {
+  0% { opacity: 1.0; transform: scale3d( 0.1, 0.1, 1 ); }
+  25% { opacity: 1.0; transform: scale3d( 0.25, 0.25, 1 ); }
+  50% { opacity: 1.0; transform: scale3d( 0.5, 0.5, 1 ); }
+  75% { opacity: 1.0; transform: scale3d( 0.75, 0.75, 1 ); }
+  100% { opacity: 0.0; transform: scale3d( 1, 1, 1 ); }
+}
+@keyframes PlantedBombAnimateRed--Animate {
+  0% { --ish: 0px 0px 1px #71060666; --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur)); }
+  25% { --ish: 0px 0px 1px #af0707AA; --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur)); }
+  50% { --ish: 0px 0px 1px #d50808EE; --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur)); }
+  75% { --ish: 0px 0px 1px #af0707AA; --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur)); }
+  100% { --ish: 0px 0px 1px #71060666; --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur)); }
+}

@@ -1,0 +1,271 @@
+/* converted by tools/export_ui.py from panorama/styles/hud/hudvoicestatus.css */
+#EndOfMatch > p-csgohudvoicestatus {
+  --ha: start;
+  --va: end;
+  zoom: 0.9;
+}
+.StatusPanel {
+  width: 560px;
+  height: 300px;
+  overflow: hidden;
+  margin-bottom: 2px;
+}
+.AlertPanel {
+  width: 560px;
+  max-height: 116px;
+  transition-property: translate;
+  transition-duration: 0.1s;
+  transition-timing-function: linear;
+}
+.AlertBg {
+  width: 100%;
+  height: 100%;
+}
+.AlertText {
+  font-family: Stratum2;
+  width: 100%;
+  text-align: left;
+  --va: end;
+  color: white;
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: .2px;
+  padding-left: 28px;
+  padding-bottom: 0px;
+  text-shadow: 1px 1px 0px #00000055;
+  background-image: linear-gradient(270deg, #00000000 0%, #000000A0 50%, #000000A0 70%, #000000A0 93%, #00000000 100%);
+}
+.AlertPanel.AlertHidden {
+  opacity: 0.0;
+}
+.AlertPanel.ShowAndHide {
+  opacity: 0.0;
+  animation-name: ShowAndHide;
+  animation-duration: 15.5s;
+  animation-timing-function: linear;
+  animation-iteration-count: 1;
+}
+.AlertPanel.QuickHide {
+  opacity: 0.0;
+  animation-name: QuickHide;
+  animation-duration: 0.1s;
+  animation-timing-function: linear;
+  animation-iteration-count: 1;
+}
+.VoicePanel {
+  transform: scale3d( 0.95, 0.95, 0.95 );
+  --x: 0px;
+  --y: 182px;
+  --disp: grid;
+}
+.VoiceNotice {
+  height: 22px;
+  --disp: flex;
+  flex-direction: row;
+  --flow: row;
+  transition-property: opacity;
+  transition-duration: 0.2s;
+  transition-timing-function: linear;
+  margin-left: 2px;
+}
+.VoiceNotice.Hidden {
+  opacity: 0.0;
+  transition-duration: 0.3s;
+}
+.SoundAnim {
+  --va: center;
+  --disp: flex;
+  flex-direction: row;
+  --flow: row;
+}
+.SpeakerIcon {
+  width: 24px;
+  height: 24px;
+  --va: center;
+  background-image: url("ui/images/icons/ui/sound_off.svg");
+  --ish: 1px 1px 1px #00000040;
+  background-repeat: no-repeat;
+  background-position: 50% 50%;
+  background-size: 100% 100%;
+  margin-left: 6px;
+  --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur));
+}
+.SoundIcon1 {
+  width: 6px;
+  height: 22px;
+  --va: center;
+  --ha: start;
+  background-image: url("ui/images/icons/ui/sound_1.svg");
+  --ish: 1px 1px 1px #00000040;
+  background-repeat: no-repeat;
+  background-position: 50% 50%;
+  background-size: 100% 100%;
+  margin-left: -10px;
+  --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur));
+}
+.SoundAnim.Looping .SoundIcon1 {
+  animation-name: SoundIcon1Anim;
+  animation-duration: .4s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+.SoundIcon1 .SoundOff {
+  opacity: 0.0;
+}
+.SoundIcon2 {
+  width: 6px;
+  height: 22px;
+  --va: center;
+  background-image: url("ui/images/icons/ui/sound_2.svg");
+  --ish: 1px 1px 1px #00000040;
+  background-repeat: no-repeat;
+  background-position: 50% 50%;
+  background-size: 100% 100%;
+  margin-left: -4px;
+  --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur));
+}
+.SoundAnim.Looping .SoundIcon2 {
+  animation-name: SoundIcon2Anim;
+  animation-duration: .4s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+.SoundAnim.SoundOff .SoundIcon2, .SoundAnim.SoundLow .SoundIcon2 {
+  opacity: 0.0;
+}
+.SoundIcon3 {
+  width: 6px;
+  height: 22px;
+  --va: center;
+  background-image: url("ui/images/icons/ui/sound_3.svg");
+  --ish: 1px 1px 1px #00000040;
+  background-repeat: no-repeat;
+  background-position: 50% 50%;
+  background-size: 100% 100%;
+  margin-left: -4px;
+  --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur));
+}
+.SoundAnim.Looping .SoundIcon3 {
+  animation-name: SoundIcon3Anim;
+  animation-duration: .4s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+.SoundAnim.SoundOff .SoundIcon3, .SoundAnim.SoundLow .SoundIcon3, .SoundAnim.SoundHigh .SoundIcon3 {
+  opacity: 0.0;
+}
+.AvatarPanel {
+  --va: center;
+}
+.AvatarBG {
+  width: 22px;
+  height: 22px;
+}
+.VoiceNotice.DefaultAvatarCT .AvatarPanel .AvatarBG {
+  background-image: url("ui/images/hud/voicestatus/iconct42.png");
+  background-repeat: no-repeat;
+  background-position: 50% 50%;
+  background-size: 100% 100%;
+}
+.VoiceNotice.DefaultAvatarT .AvatarPanel .AvatarBG {
+  background-image: url("ui/images/hud/voicestatus/icont42.png");
+  background-repeat: no-repeat;
+  background-position: 50% 50%;
+  background-size: 100% 100%;
+}
+.SteamAvatar {
+  width: 22px;
+  height: 22px;
+  opacity: 0.0;
+}
+p-csgoavatarimage.SteamAvatar .AvatarImage {
+  padding: 0px;
+  background-color: none;
+  border-radius: 0px;
+}
+.VoiceNotice.DynamicAvatar .AvatarPanel .SteamAvatar {
+  opacity: 1.0;
+}
+.Skull {
+  width: 26px;
+  height: 26px;
+  background-image: url("ui/images/icons/ui/elimination.svg");
+  text-shadow: 1px 1px 0px #000000;
+  background-repeat: no-repeat;
+  background-position: 50% 50%;
+  background-size: 90% 90%;
+  --va: center;
+  --ha: center;
+  opacity: 0.0;
+}
+.VoiceNotice.ShowSkull .AvatarPanel .Skull {
+  width: 16px;
+  height: 15px;
+  opacity: 1.0;
+}
+.VoiceNotice.ShowSkull .AvatarPanel .SteamAvatar {
+  --wash: rgba(102, 102, 102, 0.612);
+  --washtext: rgba(102, 102, 102, 1);
+}
+.VoiceText {
+  width: 795px;
+  text-align: left;
+  --va: center;
+  margin-left: 4px;
+  overflow: visible;
+  font-family: Stratum2;
+  font-size: 20px;
+  font-weight: 500;
+  color: #7099DA;
+  letter-spacing: 0px;
+  text-shadow: 1px 1px 0px black;
+}
+.voice-disabled-indicator {
+  --disp: flex;
+  flex-direction: row;
+  --flow: row;
+  width: auto;
+  height: 24px;
+  --vis: none;
+  background-image: linear-gradient(270deg, #00000000 0%, #00000055 30%, #00000077 70%, #00000055 90%, #00000000 100%);
+  --va: end;
+}
+.voice-disabled .voice-disabled-indicator, .clutch-mode .voice-disabled-indicator {
+  --vis: initial;
+}
+.voice-disabled-indicator-label {
+  font-size: 12px;
+  font-weight: lighter;
+  color: white;
+  font-family: "Stratum2 Bold Monodigit", "Noto Sans";
+}
+.voice-disabled-indicator-icon {
+  opacity: 0.7;
+}
+/*@keyframes*/
+@keyframes ShowAndHide {
+  0% { opacity: 0.0; }
+  5% { opacity: 1.0; }
+  90% { opacity: 1.0; }
+  95% { opacity: 0.0; }
+}
+@keyframes QuickHide {
+  0% { opacity: 1.0; }
+  100% { opacity: 0.0; }
+}
+@keyframes SoundIcon1Anim {
+  0% { opacity: 0.0; }
+  40% { opacity: 1.0; }
+  100% { opacity: 1.0; }
+}
+@keyframes SoundIcon2Anim {
+  0% { opacity: 0.0; }
+  40% { opacity: 0.0; }
+  70% { opacity: 1.0; }
+  100% { opacity: 1.0; }
+}
+@keyframes SoundIcon3Anim {
+  0% { opacity: 0.0; }
+  70% { opacity: 0.0; }
+  100% { opacity: 1.0; }
+}

@@ -9,6 +9,7 @@ scripts/items/items_game.txt
 scripts/game_sounds*.txt
 scripts/surfaceproperties*.txt
 scripts/soundmixers.txt
+scripts/sound_operator_stacks.txt
 scripts/soundscapes_manifest.txt
 scripts/hudlayout.res
 scripts/hudanimations*.txt
@@ -37,6 +38,8 @@ models/weapons/w_eq_bumpmine_dropped.mdl
 # ---- first-person arms: default gloves and the sleeves of the two agents
 models/weapons/v_models/arms/glove_hardknuckle/
 models/weapons/v_models/arms/glove_fingerless/
+# client.dll s_playerViewmodelArmConfigs: tm_phoenix -> v_glove_fullfinger, no sleeve; ctm_gign -> hardknuckle_blue + gign
+models/weapons/v_models/arms/glove_fullfinger/
 models/weapons/v_models/arms/gign/
 models/weapons/v_models/arms/anarchist/
 models/weapons/v_models/arms/bare/
@@ -65,6 +68,27 @@ sound/physics/wood/
 sound/physics/metal/metal_box_footstep*.wav
 sound/ui/*.wav
 sound/music/valve_csgo_01/
+# what the sound entries in web/data/sounds.json name besides the above (tools/export_sounds.py lists them)
+sound/survival/breach_activate_01.wav
+sound/survival/breach_warning_beep_01.wav
+sound/weapons/hegrenade/he_draw.wav
+sound/weapons/movement*.wav
+sound/items/medshot4.wav
+sound/player/bhit_helmet-1.wav
+sound/player/pl_wade*.wav
+sound/player/playerping.wav
+sound/ambient/water/water_splash*.wav
+sound/ambient/machines/power_transformer_loop_1.wav
+sound/buttons/
+sound/hostage/hpain/hpain1.wav
+sound/physics/body/body_medium_impact_soft*.wav
+sound/physics/cardboard/cardboard_box_impact_soft*.wav
+sound/physics/flesh/flesh_impact_hard*.wav
+sound/physics/glass/glass_impact_soft*.wav
+sound/physics/metal/metal_grenade_impact_soft*.wav
+sound/physics/metal/weapon_footstep*.wav
+sound/physics/plastic/plastic_barrel_impact_soft*.wav
+sound/physics/plastic/plastic_box_impact_*.wav
 
 # ---- HUD: fonts and the stock item pictures
 panorama/fonts/stratum2*.vfont

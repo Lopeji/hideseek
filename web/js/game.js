@@ -1,24 +1,16 @@
-// First step of the hide and seek game: run around any map with CS movement, follow the original
-// level links, noclip to scout for secrets.
-// With ?arena=<name> several maps are one space joined by doorways, with an editor for them (arena.js).
-// If the server answers /match, its arena opens in PLAY mode: multiplayer (net.js), no editor or cheats.
-// On a converted Source map it is the CS game: CS:GO movement, items, health and HUD (rules in house.js).
+// The hide and seek game on Seek House: CS:GO movement, items, health and HUD (rules in house.js).
+// Alone (tools/serve.py) it runs the round itself, with noclip to scout. If the server answers /match,
+// its map opens in PLAY mode: multiplayer (net.js), no cheats.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { convertMaterial, dyn } from './materials.js';
+import { convertMaterial } from './materials.js';
 import { HullWorld } from './hullworld.js';
-import { applyWater } from './water.js';
 import { createHud } from './hud.js';
 import { createSound, surfaceOf } from './sound.js';
 import {
   withDoors, aimedDoor, teleportAt, HIDE_SECONDS, isCsGame, movementSettings, CS_MOVEMENT, ITEMS, itemById, allowed,
   newKit, recharge, fill, spend, clearLine, throwMine, touchesMine, launch, KNIFE, SHOT, MINE, MAX_HEALTH,
 } from './house.js';
-import { withConnectors } from './connectors.js';
-import { buildConnectorMeshes, cutOpenings } from './connectormesh.js';
-import { NAME, DOOR, layout, memberSpawn, yawInto, standOff, nearestDoor, boxOf, applyRemovals } from './arena.js';
-import { createBarrierView, aimBarrier } from './barrierview.js';
-import { arenaAdmin } from './arenaadmin.js';
 import { connect, socketUrl, createInterpolator, restrictions, stateMessage, eventText } from './net.js';
 import { PlayerController, vec3, set } from '../vendor/cs-movement/index.js';
 
@@ -41,20 +33,10 @@ const loader = new GLTFLoader();
 const white = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1);
 white.needsUpdate = true;
 
-let player = null, root = null, data = null, mapName = '', loading = false, noclip = false, armed = false, bright = false;
-let play = false;   // multiplayer match: no noclip, full bright, respawn, editor or menus
+let player = null, root = null, data = null, mapName = '', loading = false, noclip = false, bright = false;
+let play = false;   // multiplayer match: no noclip, full bright, respawn or menus
 let cs = false;     // the CS game (a converted Source map is loaded)
 let blind = false, frozen = false;   // what the round allows right now
-
-function dispose(obj) {
-  obj.traverse(o => {
-    if (!o.isMesh) return;
-    o.geometry.dispose();
-    o.material.uniforms?.map.value?.dispose();
-    (o.userData.lightmap ?? o.material.uniforms?.lightmap.value)?.dispose();
-    o.material.dispose();
-  });
-}
 
 function applyLighting() {
   root?.traverse(o => {
@@ -65,13 +47,10 @@ function applyLighting() {
   });
 }
 
-// Maps are prepared in the background and kept ready, so walking through a level link is an instant swap.
-const cache = new Map();      // name -> promise of {name, scene, data, world}; .ready holds it once resolved
-let names = new Map();        // lower case -> file name
-
+// web/data/<map>.json: collision, doors, teleports and seeker spawns (tools/vbsp.py)
 async function fetchData(name) {
   const res = await fetch(`data/${name}.json`);
-  if (!res.ok) throw new Error(`${name}: no collision data, run tools/collision.py`);
+  if (!res.ok) throw new Error(`${name}: no collision data, run tools/vbsp.py`);
   return res.json();
 }
 
@@ -88,114 +67,6 @@ async function loadMap(name) {
     await renderer.compileAsync(gltf.scene, camera);
     gltf.scene.traverse(o => { const u = o.isMesh && o.material.uniforms; if (u?.map.value) renderer.initTexture(u.map.value); });
     return { scene: gltf.scene, data };
-}
-
-function prepare(name) {
-  if (cache.has(name)) return cache.get(name);
-  const job = (async () => {
-    const { scene, data } = await loadMap(name);
-    const world = new HullWorld(data);
-    // build the collision grids now, not on the first step after arriving
-    for (const w of [world.stand, world.duck]) w.trace(vec3(), vec3(1, 1, 1), vec3(), vec3());
-    return job.ready = { name, scene, data, world };
-  })();
-  job.catch(() => cache.delete(name));
-  cache.set(name, job);
-  return job;
-}
-
-const neighbours = d => [...new Set(d.changes.map(c => names.get(c.map)).filter(Boolean))];
-
-// one at a time, to keep memory spikes down
-async function prefetch() {
-  const here = mapName;
-  for (const n of neighbours(data)) {
-    if (mapName !== here) return;
-    await prepare(n).catch(e => console.warn(n, e.message));
-  }
-}
-
-function evict(keep) {
-  for (const [name, job] of cache) {
-    if (keep.has(name) || !job.ready) continue;
-    cache.delete(name);
-    dispose(job.ready.scene);
-  }
-}
-
-function enter(entry, feet) {
-  const previous = mapName;
-  if (root) scene.remove(root);
-  root = entry.scene; data = entry.data; mapName = entry.name;
-  scene.add(root);
-  applyLighting();
-  if (!player) {
-    player = new PlayerController(entry.world, movementSettings(false), feet);
-    player.bindInput(canvas);
-  } else {
-    // keep one controller so the key and mouse listeners are bound only once
-    player.world = entry.world;
-    player.spawn = vec3(feet.x, feet.y, feet.z);
-  }
-  armed = false;   // no chain-crossing until the player has stepped out of every trigger
-  history.replaceState(null, '', '#' + mapName);
-  $('status').textContent = mapName;
-  $('map').value = mapName;
-  evict(new Set([mapName, previous, ...neighbours(data)]));
-  prefetch();
-}
-
-// picked from the menu or the address: start at the map's own spawn point
-async function load(name) {
-  if (loading) return;
-  loading = true;
-  if (!cache.get(name)?.ready) $('status').textContent = `loading ${name}…`;
-  try {
-    const entry = await prepare(name);
-    const spawn = entry.data.spawns[0] ?? { pos: [0, 0, 0], yaw: 0 };
-    const feet = vec3(spawn.pos[0], spawn.pos[1] - 36, spawn.pos[2]);
-    enter(entry, feet);
-    const input = { ...player.input };
-    player.respawn();
-    Object.assign(player.input, input);
-    player.yaw = spawn.yaw - 90;
-    player.pitch = 0;
-    noclip = entry.data.spawns.length === 0;
-  } catch (e) {
-    $('status').textContent = `${name}: ${e.message}`;
-  }
-  loading = false;
-}
-
-// Same spot relative to the shared landmark, same view and speed. Not crossed if it would end in a wall.
-function cross(link, entry) {
-  const here = data.landmarks[link.landmark], there = entry.data.landmarks[link.landmark], o = player.origin;
-  if (!here || !there) return;
-  const shift = [there[0] - here[0], there[1] - here[1], there[2] - here[2]];
-  const feet = vec3(o.x + shift[0], o.y + shift[1], o.z + shift[2]);
-  let up = 0;
-  while (!entry.world.isPositionFree(vec3(feet.x, feet.y + up, feet.z), player.mins, player.maxs)) {
-    if (++up > 18) return;
-  }
-  set(o, feet.x, feet.y + up, feet.z);
-  for (const p of [player.prevPos, player.currPos]) set(p, p.x + shift[0], p.y + shift[1] + up, p.z + shift[2]);
-  enter(entry, vec3(o.x, o.y, o.z));
-}
-
-function touching(box) {
-  const { origin: o, mins, maxs } = player;
-  return o.x + maxs.x > box.a[0] && o.x + mins.x < box.b[0] && o.y + maxs.y > box.a[1] && o.y + mins.y < box.b[1]
-    && o.z + maxs.z > box.a[2] && o.z + mins.z < box.b[2];
-}
-
-function checkLinks() {
-  const hit = data.changes.find(c => !c.useOnly && touching(c));
-  if (!hit) { armed = true; return; }
-  if (!armed || noclip) return;
-  const target = names.get(hit.map);
-  if (!target) return;
-  const entry = prepare(target).ready;   // not ready yet: stay put, try again next frame
-  if (entry) cross(hit, entry);
 }
 
 function fly(dt) {
@@ -243,36 +114,7 @@ function applyInput() {
 canvas.addEventListener('click', lock);
 document.addEventListener('pointerlockchange', () => { $('help').hidden = locked(); applyInput(); });
 
-// ---- arena mode: every member map loaded at its offset, one collision world, doorways ----
-let arena = null;                 // {name, maps, doorways, spawns}
-let members = [];                 // [{name, offset, data}]
-let portals = null, pendingA = null, dirty = false;
-const doorSize = { ...DOOR };
-const outlines = new THREE.Group();
-const raycaster = new THREE.Raycaster();
-const say = text => $('message').textContent = text;
-
-function outline(end, color) {
-  const w = end.width * UNIT, h = end.height * UNIT;
-  const points = [[-w / 2, 0], [w / 2, 0], [w / 2, h], [-w / 2, h]].map(([x, y]) => new THREE.Vector3(x, y, 0));
-  const line = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(points), new THREE.LineBasicMaterial({ color }));
-  line.position.fromArray(end.pos).multiplyScalar(UNIT);
-  line.rotation.y = THREE.MathUtils.degToRad(end.yaw);
-  return line;
-}
-
-// ---- invisible barriers (tools/barriers.py): H shows them, G removes the aimed one, T restores ----
-let barriers = null;   // the view (barrierview.js)
-
-// the arena's collision, without the removed barriers (server/server.js does the same)
-function arenaWorld(SetWorld) {
-  const solid = members.map(m => ({ offset: m.offset, data: applyRemovals(m.data, m.barriers, arena.removed[m.name]) }));
-  const world = withDoors(withConnectors(new SetWorld(solid), arena.connectors), members.map(m => m.data));
-  world.doors?.forEach((d, i) => d.open = doorsOpen.has(i));
-  return world;
-}
-
-const doorsOpen = new Set();
+// ---- the map: doors, the seekers' gate and teleports (house.js) ----
 let gateAt = null;   // solo: when the seekers' gate opens
 
 function setDoor(i, open) {
@@ -280,7 +122,6 @@ function setDoor(i, open) {
   if (!d) return;
   if (d.open !== open) sound.play(d.breakable ? 'break' : open ? 'dooropen' : 'doorclose', d.centre, 0.9);
   d.open = open;
-  if (open) doorsOpen.add(i); else doorsOpen.delete(i);
   root?.traverse(o => { if (o.userData.door === i) o.visible = !open; });
 }
 
@@ -316,7 +157,7 @@ function houseFrame() {
       setTimeout(() => board.solo(''), 4000);
     }
   }
-  const t = teleportAt(members.map(m => m.data), player.origin);
+  const t = teleportAt([data], player.origin);
   if (t) { place(t.pos, t.yaw); sound.play('teleport'); }
 }
 
@@ -334,20 +175,11 @@ const armedMap = () => cs && !noclip;
 // null: no roles (alone, lobby, between rounds)
 const myRole = () => !play || !me || (phase !== 'hiding' && phase !== 'seeking') ? null : me.out ? 'out' : me.role;
 
-// viewmodel.js, or the simple knife while that cannot be loaded
+// viewmodel.js; nothing in hand while that cannot be loaded
 async function createView() {
   try {
     return await (await import('./viewmodel.js')).createViewModel(THREE, GLTFLoader);
-  } catch (e) { console.warn('viewmodel', e.message); }
-  try {
-    const knife = (await import('./knife.js')).createKnife();
-    let hidden = false;
-    return {
-      equip: id => { hidden = !id.startsWith('knife'); },
-      play: action => action === 'inspect' ? knife.inspect() : !hidden && knife.swing(action === 'stab' ? 'stab' : 'slash'),
-      render: (...args) => { if (!hidden) knife.render(...args); },
-    };
-  } catch (e) { console.warn(e); return null; }
+  } catch (e) { console.warn('viewmodel', e.message); return null; }
 }
 
 const viewId = () => item !== 'knife' ? item : myRole() === 'hider' ? 'knife_t' : 'knife_ct';
@@ -579,50 +411,6 @@ $('fullscreen').onclick = async e => {
 };
 for (const type of ['keydown', 'keyup']) $('settings').addEventListener(type, e => e.stopPropagation());
 
-function aimedBarrier(restore) {
-  const { eye, ahead } = eyeRay();
-  return aimBarrier(members, eye, ahead, (m, b) => restore === null || !!arena.removed[m.name]?.includes(b.id) === restore);
-}
-
-async function toggleBarrier(restore) {
-  if (!barriers?.group.visible) return say('show the invisible barriers first (H)');
-  const hit = aimedBarrier(restore);
-  if (!hit) return say(restore ? 'aim at a removed (green) barrier' : 'aim at an invisible (orange) barrier');
-  const { member: { name }, barrier: { id } } = hit, ids = arena.removed[name] ?? [];
-  arena.removed[name] = restore ? ids.filter(i => i !== id) : [...ids, id];
-  if (!arena.removed[name].length) delete arena.removed[name];
-  const { SetWorld } = await import('./setworld.js');
-  player.world = arenaWorld(SetWorld);
-  dirty = true;
-  refresh();
-  const prop = hit.barrier.prop ? `, it surrounds ${hit.barrier.prop}` : '';
-  say((restore ? 'barrier restored' : 'barrier removed (T restores, K saves)') + prop);
-}
-
-function showBarriers() {
-  if (!barriers) return;
-  barriers.group.visible = !barriers.group.visible;
-  const missing = members.filter(m => !m.barriers).map(m => m.name);
-  say(!barriers.group.visible ? '' : missing.length ? `no barrier data for ${missing.join(', ')}: run tools/barriers.py` : 'orange: invisible barrier, green: removed');
-}
-
-function refresh() {
-  for (const line of outlines.children) { line.geometry.dispose(); line.material.dispose(); }
-  outlines.clear();
-  for (const d of arena.doorways) outlines.add(outline(d.a, 0x33aaff), outline(d.b, 0xff9933));
-  if (pendingA) outlines.add(outline(pendingA, 0x33ff66));
-  for (const s of arena.spawns) outlines.add(outline({ pos: s.pos, yaw: s.yaw, width: 32, height: 72 }, 0xff33cc));
-  $('counts').textContent = `${arena.doorways.length} doorways, ${arena.spawns.length} spawns · size ${doorSize.width}x${doorSize.height}`
-    + (pendingA ? ' · end A placed, B places the other' : '')
-    + ` · ${Object.values(arena.removed).flat().length} barriers removed` + (dirty ? ' · unsaved' : '');
-}
-
-function changed() {
-  dirty = true;
-  portals?.set(structuredClone(arena.doorways));
-  refresh();
-}
-
 function place(feet, yaw) {
   const input = { ...player.input };
   player.spawn = vec3(...feet);
@@ -632,128 +420,8 @@ function place(feet, yaw) {
   player.pitch = 0;
 }
 
-function jumpTo(index) {
-  const m = members[index];
-  if (!m) return;
-  const s = memberSpawn(arena.spawns, m.data, m.offset);
-  place(s.pos, s.yaw);
-  if (!s.solid) noclip = true;
-  $('map').value = m.name;
-}
-
-// the wall under the crosshair, as a doorway end
-function aim() {
-  camera.updateMatrixWorld();
-  root.updateMatrixWorld();
-  raycaster.setFromCamera(new THREE.Vector2(0, 0), camera);
-  const shown = o => { for (; o; o = o.parent) if (!o.visible) return false; return true; };
-  const hit = raycaster.intersectObject(root, true).find(h => h.face && shown(h.object));
-  if (!hit) return say('nothing under the crosshair');
-  const n = hit.face.normal.clone().transformDirection(hit.object.matrixWorld);
-  if (n.dot(raycaster.ray.direction) > 0) n.negate();
-  if (Math.abs(n.y) > 0.3) return say('aim at a wall, not a floor or ceiling');
-  const flat = new THREE.Vector3(n.x, 0, n.z).normalize(), out = standOff([flat.x, 0, flat.z]);
-  const p = hit.point.clone().divideScalar(UNIT).addScaledVector(flat, out);
-  // bottom edge on the floor: find room for a standing player at or below the crosshair, then drop
-  const mins = vec3(-16, 0, -16), maxs = vec3(16, 72, 16);
-  let y = null;
-  for (let down = 0; down <= 96 && y === null; down += 4) {
-    const start = vec3(p.x, p.y - down, p.z);
-    if (!player.world.isPositionFree(start, mins, maxs)) continue;
-    const r = player.world.trace(start, vec3(p.x, start.y - 512, p.z), mins, maxs);
-    if (r.fraction < 1) y = r.endPos.y;
-  }
-  const round = v => Math.round(v * 100) / 100;
-  return {
-    end: { pos: [round(p.x), round(y ?? p.y - doorSize.height / 2), round(p.z)], yaw: round(yawInto([flat.x, 0, flat.z])), ...doorSize },
-    floating: y === null,
-  };
-}
-
-function placeEnd() {
-  const found = aim();
-  if (!found?.end) return;
-  const warn = found.floating ? ' (no floor found, check it)' : '';
-  if (!pendingA) {
-    pendingA = found.end;
-    say('end A placed' + warn);
-    return refresh();
-  }
-  if (Math.hypot(...pendingA.pos.map((v, i) => v - found.end.pos[i])) < 32) return say('end B is on top of end A');
-  arena.doorways.push({ a: pendingA, b: found.end });
-  pendingA = null;
-  say('doorway added' + warn);
-  changed();
-}
-
-function deleteDoor() {
-  const o = player.origin, i = nearestDoor(arena.doorways, [o.x, o.y + 36, o.z], 256);
-  if (i < 0) return say('no doorway within 256 units');
-  arena.doorways.splice(i, 1);
-  say('doorway deleted');
-  changed();
-}
-
-function addSpawn() {
-  const o = player.origin, round = v => Math.round(v * 100) / 100;
-  if (!player.world.isPositionFree(o, vec3(-16, 0, -16), vec3(16, 72, 16))) return say('no room to stand here');
-  arena.spawns.push({ pos: [round(o.x), round(o.y), round(o.z)], yaw: round(player.yaw) });
-  say('spawn added (your feet, your view direction)');
-  changed();
-}
-
-function deleteSpawn() {
-  const o = player.origin, far = s => Math.hypot(s.pos[0] - o.x, s.pos[1] - o.y, s.pos[2] - o.z);
-  const s = [...arena.spawns].sort((a, b) => far(a) - far(b))[0];
-  if (!s || far(s) > 256) return say('no spawn within 256 units');
-  arena.spawns.splice(arena.spawns.indexOf(s), 1);
-  say('spawn deleted');
-  changed();
-}
-
-async function postArena(name, value) {
-  const res = await fetch('save-arena', {
-    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, ...value }),
-  });
-  if (!res.ok) throw new Error((await res.json().catch(() => null))?.error ?? `save failed (${res.status}), use tools/serve.py`);
-}
-
-async function save() {
-  const { name, maps, doorways, spawns, removed } = arena, sent = JSON.stringify([doorways, spawns, removed]);
-  try {
-    await postArena(name, { connectors: arena.connectors, maps, doorways, spawns, removed });
-    dirty = JSON.stringify([arena.doorways, arena.spawns, arena.removed]) !== sent;
-    refresh();
-    say(`saved arenas/${name}.json`);
-  } catch (e) { say(e.message); }
-}
-
-function size(dw, dh) {
-  doorSize.width = Math.min(256, Math.max(32, doorSize.width + dw));
-  doorSize.height = Math.min(256, Math.max(40, doorSize.height + dh));
-  refresh();
-}
-
-const actions = {
-  KeyB: placeEnd, KeyX: deleteDoor, KeyP: addSpawn, KeyO: deleteSpawn,
-  KeyZ: () => { pendingA = null; say(''); refresh(); },
-  BracketLeft: () => size(-8, 0), BracketRight: () => size(8, 0),
-  Minus: () => size(0, -8), Equal: () => size(0, 8),
-};
-addEventListener('keydown', e => {
-  if (play || !arena || !player || e.repeat || typing(e) || e.metaKey || e.altKey) return;
-  if (cs && !noclip) return;   // in the CS game the number keys are item slots; edit in noclip
-  const digit = /^Digit([1-9])$/.exec(e.code);
-  if (digit) return jumpTo(digit[1] - 1);
-  if (e.code === 'KeyK') return save();
-  if (e.code === 'KeyH') return showBarriers();
-  if (e.code === 'KeyG' || e.code === 'KeyT') return toggleBarrier(e.code === 'KeyT');
-  if (!actions[e.code]) return;
-  if (!noclip) return say('editing needs noclip (V)');
-  actions[e.code]();
-});
-// asked too while playing the CS game, where Ctrl+W is one finger from crouch-walking
-addEventListener('beforeunload', e => { if (dirty || (cs && locked())) e.preventDefault(); });
+// asked while playing the CS game, where Ctrl+W is one finger from crouch-walking
+addEventListener('beforeunload', e => { if (cs && locked()) e.preventDefault(); });
 
 // a soft gradient with a few clouds, instead of a flat colour
 function skyTexture(colour) {
@@ -774,134 +442,53 @@ function skyTexture(colour) {
   return t;
 }
 
-async function openArena(name) {
+// the hider spawns: tools/vbsp.py writes them to web/arenas/<map>.json
+async function fetchSpawns(name) {
+  const res = await fetch(`arenas/${name}.json`, { cache: 'no-cache' });
+  if (!res.ok) throw new Error('no spawns, run tools/vbsp.py');
+  return (await res.json()).spawns ?? [];
+}
+
+async function openMap(name) {
   loading = true;
-  $('status').textContent = `loading arena ${name}…`;
+  $('status').textContent = `loading ${name}…`;
   try {
-    if (!NAME.test(name)) throw new Error('bad arena name');
-    const res = await fetch(`arenas/${name}.json`, { cache: 'no-cache' });
-    if (!res.ok) throw new Error('no such arena');
-    const json = await res.json();
-    const group = new THREE.Group();
-    // one at a time, to keep memory spikes down
-    for (const [map, offset] of Object.entries(json.maps)) {
-      $('status').textContent = `loading ${map}…`;
-      const { scene: model, data: mapData } = await loadMap(map);
-      model.position.fromArray(offset).multiplyScalar(UNIT);
-      model.traverse(o => { if (o.userData.classname?.startsWith('func_door')) o.visible = false; });
-      group.add(model);
-      const found = await fetch(`data/${map}.barriers.json`, { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null);
-      members.push({ name: map, offset, data: mapData, model, barriers: found });
-    }
-    arena = { name, maps: json.maps, doorways: json.doorways ?? [], spawns: json.spawns ?? [], connectors: json.connectors ?? [], removed: json.removed ?? {} };
-    root = group;
-    const sky = members.find(m => m.data.sky)?.data.sky;
-    if (sky) scene.background = skyTexture(sky);
-    const picture = members.find(m => m.data.sky_image)?.data.sky_image;
+    const spawns = await fetchSpawns(name);
+    const { scene: model, data: mapData } = await loadMap(name);
+    root = model;
+    data = mapData;
+    if (data.sky) scene.background = skyTexture(data.sky);
+    const picture = data.sky_image;
     if (picture) new THREE.TextureLoader().loadAsync(picture).then(t => {
       t.mapping = THREE.EquirectangularReflectionMapping;
       t.colorSpace = THREE.SRGBColorSpace;
       scene.background = t;
     }).catch(() => console.warn('sky image missing:', picture));
-    scene.add(root, outlines);
+    scene.add(root);
     applyLighting();
-    if (arena.connectors.length) {   // corridors: holes in the maps' walls, then the corridor itself
-      cutOpenings(THREE, group, arena.connectors);
-      scene.add(buildConnectorMeshes(THREE, arena.connectors));
-    }
-    const { SetWorld } = await import('./setworld.js');
-    cs = isCsGame(members.map(m => m.data));
-    player = new PlayerController(arenaWorld(SetWorld), movementSettings(cs), vec3());
+    cs = isCsGame([data]);
+    player = new PlayerController(withDoors(new HullWorld(data), [data]), movementSettings(cs), vec3());
     if (cs) startCsGame();
-    barriers = createBarrierView(THREE, members, UNIT);
-    scene.add(barriers.group);
     player.bindInput(canvas);
-    // the portals module is optional: without it the editor still works, doorways just do not lead anywhere
-    try {
-      const { Portals } = await import('./portals.js');
-      portals = new Portals(renderer, scene);
-      portals.set(structuredClone(arena.doorways));
-      portals.onView = drawOnly;
-      portals.canSee = sameMap;
-    } catch (e) {
-      console.warn(e);
-      portals = null;
-      say(`doorways inactive: ${e.message}`);
-    }
     mapName = name;
-    $('map').replaceChildren(...members.map((m, i) => new Option(`${i + 1}  ${m.name}`, m.name)));
-    $('map').onchange = e => { jumpTo(e.target.selectedIndex); e.target.blur(); };
-    const first = arena.spawns[0];
-    if (first) place(first.pos, first.yaw); else jumpTo(0);
-    $('editor').hidden = false;
-    refresh();
-    $('status').textContent = `arena ${name}`;
+    const first = spawns[0];
+    if (first) place(first.pos, first.yaw);
+    else {   // no spawn: the middle of the map, flying
+      const { a, b } = data.box;
+      place([0, 1, 2].map(i => (a[i] + b[i]) / 2), 0);
+      noclip = true;
+    }
+    $('status').textContent = name;
   } catch (e) {
     $('status').textContent = `${name}: ${e.message}`;
   }
   loading = false;
 }
 
-// draw only the map(s) the viewpoint is in: the others would cost frames and show through open sky
-function inMember({ data, offset }, p) {
-  const { a, b } = boxOf(data);
-  return p.every((v, i) => v >= a[i] + offset[i] - 128 && v <= b[i] + offset[i] + 128);
-}
-
-function sameMap(pos, eye) {
-  const here = members.filter(m => inMember(m, [eye.x, eye.y, eye.z]));
-  return !here.length || here.some(m => inMember(m, pos));
-}
-
-function drawOnly(eye) {
-  const inside = members.map(m => inMember(m, [eye.x, eye.y, eye.z]));
-  const any = inside.includes(true);   // flying between maps in noclip: show everything
-  members.forEach((m, i) => { m.model.visible = !any || inside[i]; });
-  barriers?.sync();
-}
-
-// menu: open an arena, or make a new one from chosen maps
-async function arenaMenu(maps) {
-  const list = await fetch('arena-list').then(r => r.ok ? r.json() : []).catch(() => []);
-  const current = new URLSearchParams(location.search).get('arena');
-  $('arena').replaceChildren(new Option('single maps', ''), ...list.map(n => new Option(`arena: ${n}`, n)));
-  $('arena').value = current ?? '';
-  $('arena').onchange = e => location.assign(e.target.value ? `?arena=${encodeURIComponent(e.target.value)}` : location.pathname);
-
-  const chosen = [];
-  const show = () => {
-    const filter = $('filter').value.toLowerCase();
-    $('pick').replaceChildren(...maps.filter(m => m.name.toLowerCase().includes(filter) && !chosen.includes(m.name))
-      .map(m => new Option(m.name, m.name)));
-    $('chosen').replaceChildren(...chosen.map(n => new Option(n, n)));
-  };
-  arenaAdmin({ maps, list, current, fetchData, isDirty: () => dirty });
-  $('filter').oninput = show;
-  $('pick').onchange = () => { if ($('pick').value) chosen.push($('pick').value); show(); };
-  $('chosen').onchange = () => { const i = chosen.indexOf($('chosen').value); if (i >= 0) chosen.splice(i, 1); show(); };
-  // keep typing away from the game's key listeners
-  for (const type of ['keydown', 'keyup']) $('new').addEventListener(type, e => e.stopPropagation());
-  $('create').onclick = async () => {
-    const name = $('newname').value.trim();
-    try {
-      if (!NAME.test(name)) throw new Error('name: use a-z 0-9 _ -');
-      if (!chosen.length) throw new Error('choose at least one map');
-      if (list.includes(name) && !confirm(`Replace arena ${name}? Its doorways and spawns are lost.`)) return;
-      $('newstatus').textContent = 'creating…';
-      const entries = [];
-      for (const n of chosen) entries.push([n, await fetchData(n)]);
-      await postArena(name, { maps: layout(entries), doorways: [], spawns: [] });
-      location.assign(`?arena=${name}`);
-    } catch (e) { $('newstatus').textContent = e.message; }
-  };
-  show();
-}
-$('save').onclick = e => { e.target.blur(); save(); };
-
 // ---- play mode: the server runs the round, this client moves its own player and draws the others ----
 const SEND = 1 / 30;
 const others = createInterpolator();
-const figures = new THREE.Group();   // directly in the scene: drawOnly hides map models, not these
+const figures = new THREE.Group();
 const byId = new Map();              // id -> figure
 const playerNames = new Map();       // id -> name, kept after they leave
 let net = null, myId = null, me = null, phase = 'lobby', epoch = 0, spawned = null, sendIn = 0, flashTimer = 0;
@@ -962,18 +549,6 @@ function updateFigures(now, dt) {
       const speed = Math.hypot(p.o[0] - last[0], p.o[2] - last[2]) / dt;   // a jump this far is a teleport
       body.update(dt, { speed: speed < 1000 ? speed : 0, duck: p.duck, onGround: Math.abs(p.o[1] - last[1]) < 100 * dt });
     }
-  }
-}
-
-// called after drawOnly for each viewpoint: a figure standing in a hidden map would show through open sky
-function showFigures() {
-  for (const figure of byId.values()) {
-    const [x, y, z] = figure.userData.o;
-    const home = members.find(({ data, offset }) => {
-      const { a, b } = boxOf(data);
-      return [x, y + 36, z].every((v, i) => v >= a[i] + offset[i] - 128 && v <= b[i] + offset[i] + 128);
-    });
-    figure.visible = !home || home.model.visible;
   }
 }
 
@@ -1103,12 +678,10 @@ async function startPlay(name) {
     for (const control of e.target.elements) control.disabled = true;
     resolve(value);
   });
-  $('joinstatus').textContent = 'loading arena…';
-  await openArena(name);
+  $('joinstatus').textContent = 'loading map…';
+  await openMap(name);
   if (!player) return $('joinstatus').textContent = $('status').textContent;
-  noclip = false;   // openArena turns it on for a map without a spawn
-  $('editor').hidden = true;
-  if (portals) portals.onView = eye => { drawOnly(eye); showFigures(); };
+  noclip = false;   // openMap turns it on for a map without a spawn
   scene.add(figures);
   $('joinstatus').textContent = '';
   const chosen = await nick;
@@ -1145,17 +718,15 @@ renderer.setAnimationLoop(() => {
       acc += dt;
       while (acc >= TICK) {
         if (play) player.input.reset = false;   // R: the library would respawn
-        applyWater(player, arena ? members : data, TICK);
+        player.tick(TICK);
         if (cs && !play && mines.size) stepOnMines();
-        portals?.cross(player);
         acc -= TICK;
       }
       const a = acc / TICK, p = player.prevPos, c = player.currPos;
       const eye = player.prevEye + (player.currEye - player.prevEye) * a;
       camera.position.set(p.x + (c.x - p.x) * a, p.y + (c.y - p.y) * a + eye, p.z + (c.z - p.z) * a).multiplyScalar(UNIT);
-      if (!arena) checkLinks();
     }
-    if (arena && !frozen && !noclip) houseFrame();
+    if (!frozen && !noclip) houseFrame();
     camera.rotation.set(THREE.MathUtils.degToRad(player.pitch), THREE.MathUtils.degToRad(player.yaw), 0);
     {
       const o = player.origin, speed = player.horizontalSpeed;
@@ -1171,15 +742,10 @@ renderer.setAnimationLoop(() => {
   if (cs) {
     $('menu').hidden = play || (locked() && !noclip);
     $('settings').hidden = locked() || !$('join').hidden;
-    $('editor').hidden = play || !noclip;
     animateMines();
   }
-  dyn.brightness.value = bright ? 1 : 1.8;
-  outlines.visible = !play && (noclip || !portals);
-  if (barriers?.group.visible) barriers.paint(arena.removed, aimedBarrier(null)?.barrier);
   if (blind) return;
-  if (portals) portals.render(camera);
-  else renderer.render(scene, camera);
+  renderer.render(scene, camera);
   const step = Math.min(viewClock.getDelta(), 0.1);
   if (player && !loading && armedMap() && !me?.out) {
     syncView();
@@ -1187,21 +753,12 @@ renderer.setAnimationLoop(() => {
   }
 });
 
-const maps = (await (await fetch('maps/index.json', { cache: 'no-cache' })).json()).filter(m => !m.error);
-$('map').replaceChildren(...maps.map(m => new Option(m.name, m.name)));
-names = new Map(maps.map(m => [m.name.toLowerCase(), m.name]));
-$('map').onchange = e => { load(e.target.value); e.target.blur(); };
 // for the console and for tests in a browser
 window.__game = {
-  get player() { return player; }, get map() { return mapName; }, load, camera, scene, renderer, get portals() { return portals; },
-  get view() { return view; }, get members() { return members; }, get kit() { return kit; }, sound, equip, setDoor, place, attack,
+  get player() { return player; }, get map() { return mapName; }, get data() { return data; }, camera, scene, renderer,
+  get view() { return view; }, get kit() { return kit; }, sound, equip, setDoor, place, attack,
 };
-// no /match (tools/serve.py): no multiplayer, run around and edit as before
+// no /match (tools/serve.py): no multiplayer, play alone
 const match = await fetch('match', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
-if (match?.arena) startPlay(match.arena);
-else {
-  arenaMenu(maps);
-  const wanted = new URLSearchParams(location.search).get('arena');
-  if (wanted !== null) openArena(wanted);
-  else openArena('seek_house');
-}
+if (match?.map) startPlay(match.map);
+else openMap('seek_house');

@@ -1,0 +1,172 @@
+/* converted by tools/export_ui.py from panorama/styles/hud/huddeathnotice.css */
+p-csgohuddeathnotice {
+  --fpf-height: 1;
+  height: 100%;
+  min-height: 0;
+  margin-top: 72px;
+  padding-right: 10px;
+  --ha: end;
+}
+p-csgohuddeathnotice p-label {
+  font-family: Stratum2, "Noto Sans";
+}
+.Language_vietnamese p-csgohuddeathnotice p-label {
+  font-family: Stratum2, "Noto Sans";
+}
+#VisibleNotices {
+  height: 100%;
+  --disp: flex;
+  flex-direction: column;
+  --flow: column;
+  --ha: end;
+}
+.DeathNotice {
+  --ha: end;
+  margin-top: 3px;
+  transition-property: translate;
+  transition-timing-function: ease-out;
+  transition-duration: .2s;
+}
+.DeathNotice.FadeOut .DeathNoticeBGBorder, .DeathNotice.FadeOut .DeathNoticeContent, .DeathNotice.FadeOut .DeathNoticeWipeContainer {
+  opacity: 0.0;
+}
+.DeathNoticeBGBorder {
+  border-radius: 3px;
+  width: 100%;
+  height: 100%;
+  transition-property: opacity;
+  transition-timing-function: ease-out;
+  transition-duration: 1.0s;
+}
+.Available .DeathNoticeBGBorder, .Available .DeathNoticeContent, .Available .DeathNoticeWipeContainer {
+  opacity: 0;
+  transition-duration: .2s;
+}
+.DeathNoticeBG {
+  width: 100%;
+  height: 100%;
+  background-color: black;
+  opacity: 0.65;
+}
+.DeathNoticeBGGradient {
+  width: 100%;
+  height: 100%;
+  opacity: 0.0;
+}
+.DeathNotice_Victim .DeathNoticeBG {
+  --vis: initial;
+  background-color: #a81313;
+  opacity: 0.7;
+  box-shadow: inset #e10000e6 0px 0px 1px;
+}
+.DeathNotice_Killer .DeathNoticeBGBorder {
+  border: 2px solid #e10000;
+}
+.DeathNotice_Killer .DeathNoticeBGGradient {
+  --vis: none;
+}
+.DeathNotice_Killer .DeathNoticeBG {
+  --vis: initial;
+  background-color: black;
+  opacity: 0.65;
+}
+.DeathNoticeContent {
+  --disp: flex;
+  flex-direction: row;
+  --flow: row;
+  padding: 6px 10px 3px 10px;
+  mix-blend-mode: plus-lighter;
+  transition-property: opacity;
+  transition-timing-function: ease-out;
+  transition-duration: 1.0s;
+}
+.DeathNoticeContent p-label {
+  font-size: 18px;
+  font-weight: 700;
+  margin-left: 2px;
+  margin-right: 2px;
+  margin-bottom: 2px;
+  letter-spacing: 0.45px;
+  text-shadow: 1px 1px 0px #000000;
+  max-height: 30px;
+  max-width: 300px;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.DeathNoticeCTColor {
+  color: #6f9ce6;
+}
+.DeathNoticeTColor {
+  color: #eabe54;
+}
+.DeathNoticeFadedColor {
+  color: #888888;
+}
+.DeathNoticeIcon {
+  height: 24px;
+  --va: center;
+  --vis: none;
+  margin: -2px 2px 0px 2px;
+}
+#Weapon {
+  --vis: initial;
+}
+.DeathNoticeSuicide #Weapon {
+  --vis: none;
+}
+#AssistParent {
+  --vis: none;
+  --va: center;
+  --disp: flex;
+  flex-direction: row;
+  --flow: row;
+}
+.DeathNoticeWipeContainer {
+  --vis: none;
+  width: 100%;
+  --disp: flex;
+  flex-direction: row-reverse;
+  --flow: row-reverse;
+  margin-top: 30px;
+  padding: 0px 10px 0px 10px;
+  mix-blend-mode: plus-lighter;
+  transition-property: opacity;
+  transition-timing-function: ease-out;
+  transition-duration: 1.0s;
+  background-image: linear-gradient(315deg, #e10000e6 0%, #e10000e6 20%, #e1000066 40%, #e1000011 80%, #e1000000 100%);
+  border-radius: 3px;
+}
+.DeathNoticeWipeContainer p-label {
+  font-size: 16px;
+  font-weight: 700;
+  margin-left: 2px;
+  margin-right: 2px;
+  margin-bottom: 2px;
+  letter-spacing: 0.45px;
+  text-shadow: 1px 1px 0px #000000;
+  max-height: 22px;
+  max-width: 300px;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.DeathNoticeWipeIcon {
+  height: 16px;
+  --va: center;
+  margin: -2px 1px 0px 1px;
+}
+.DeathNoticeWipe .DeathNoticeWipeContainer, .DeathNoticeRevenge #Revenge, .DeathNoticeDomination #Domination, .DeathNoticePenetrate #Penetrate, .DeathNoticeHeadShot #HeadShot, .DeathNoticeFlashbang #Flashbang, .DeathNoticeSuicide #Suicide, .DeathNoticeAssist #AssistParent {
+  --vis: initial;
+}
+.noscope #NoScopeIcon {
+  --vis: initial;
+}
+.through-smoke #ThroughSmokeIcon {
+  --vis: initial;
+}
+.attacker-blind #AttackerBlindIcon {
+  --vis: initial;
+}
+/*@keyframes*/
+

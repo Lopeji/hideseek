@@ -1,0 +1,533 @@
+/* converted by tools/export_ui.py from panorama/styles/hud/hudwinpanel_roundimpactscore.css */
+.winpanelrow--ris {
+  --ha: center;
+  height: 300px;
+}
+.winpanelrow--ris.hidden {
+  --vis: none;
+}
+.ris__main {
+  width: 750px;
+  margin-top: 45px;
+  --disp: flex;
+  flex-direction: column;
+  --flow: column;
+  background-color: #333333d0;
+  border-radius: 0px;
+}
+.ris__main.hidden {
+  --vis: none;
+}
+.ris__main--bg {
+  background-color: #333333d0;
+  border-radius: 0px;
+  margin-top: 30px;
+  height: 100%;
+  width: 100%;
+}
+.ris__top {
+  width: 100%;
+  height: 40px;
+  border-radius: 0px 0px 0px 0px;
+  background-color: rgba( 40,40,40,0.9);
+  --disp: flex;
+  flex-direction: row;
+  --flow: row;
+  padding-left: 8px;
+}
+.ris__center {
+  width: 100%;
+  height: auto;
+  --ha: center;
+  --va: start;
+  z-index: 1;
+}
+.ris__center__graph {
+  --va: start;
+  --ha: center;
+  --x: 50px;
+  overflow: visible;
+}
+.ris__center__graph--bg__margin {
+  height: 100%;
+  width: 50px;
+  background-image: linear-gradient(270deg, #00000030 0%, #00000000 20%, #00000000 100%);
+}
+.ris__center__graph--bg {
+  width: 100%;
+  height: 100%;
+  background-color: rgba( 40,40,40,0.8);
+  --disp: flex;
+  flex-direction: row;
+  --flow: row;
+}
+.ris__center__graph--bg__interval {
+  height: 50%;
+  width: 100%;
+  --ha: start;
+  border-top: 1px solid rgba( 200,200,200,0.1);
+  border-bottom: 1px solid rgba( 200,200,200,0.1);
+}
+.ris__center__graph--bg__living {
+  height: 100%;
+  --ha: end;
+  background-image: linear-gradient(90deg, #00000030 0%, #00000000 5%, #00000000 100%);
+}
+#RisCanvas {
+  width: 750px;
+  height: 75px;
+  overflow: visible;
+}
+#RisPlotContainer {
+  width: 750px;
+  height: 100%;
+  overflow: visible;
+}
+.ris__top__logo {
+  width: 20px;
+  height: 20px;
+  --va: center;
+}
+.ris__top__title {
+  text-align: center;
+  font-size: 16px;
+  font-family: Stratum2, "Noto Sans";
+  letter-spacing: 1px;
+  --va: center;
+  margin-left: 5px;
+}
+.show-canvas {
+  animation-name: show-canvas;
+  animation-duration: 5s;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+  animation-iteration-count: 1;
+}
+.ris-starting-odds {
+  height: 100px;
+  width: 50px;
+  transform: translateX( -25px )  translateY( -50px );
+  overflow: visible;
+}
+.ris-starting-odds__dot {
+  padding: 3px;
+  width: 24px;
+  height: 24px;
+  --ha: center;
+  --va: center;
+}
+.ris-starting-odds__dot--bg {
+  width: 100%;
+  height: 100%;
+  border-radius: 30px;
+  background-color: gray;
+}
+.starting-odds__abs {
+  --y: -17px;
+  font-family: Stratum2, "Noto Sans";
+  text-shadow: 0px 0px 0px black;
+  text-align: center;
+  font-size: 12px;
+  --ha: center;
+}
+.ris-starting-odds__dot p-label {
+  text-align: center;
+  font-size: 14px;
+  --ha: center;
+  --va: center;
+  font-family: Stratum2, "Noto Sans";
+  text-shadow: 0px 0px 0px black;
+  color: white;
+  --wash: rgba(0, 0, 0, 0.0);
+  --washtext: initial;
+}
+.ris-event {
+  height: 100px;
+  width: 50px;
+  --va: start;
+  transform: translateX( -25px ) translateY( -50px);
+  overflow: visible;
+}
+.event__main {
+  height: 32px;
+  width: 32px;
+  --va: center;
+  --ha: center;
+  border: 1px solid black;
+  border-radius: 5px;
+  transition-property: opacity, scale, transform;
+  transition-duration: 0.2s;
+  transition-timing-function: ease-out;
+}
+.event--bg {
+  width: 100%;
+  height: 100%;
+  --va: center;
+  --ha: center;
+  background-color: #777777;
+  border-radius: 5px;
+}
+.event__avatar {
+  height: 32px;
+  width: 32px;
+  --va: center;
+  --ha: center;
+}
+.event__teamcolor {
+  width: 50%;
+  height: 20px;
+  --ha: center;
+}
+.event__death {
+  height: 12px;
+  width: 12px;
+  --va: center;
+  --ha: center;
+  transform: translateY( 8px) translateX( 8px);
+  --ish: 1px 1px 1px black;
+  transition-property: opacity, scale, transform;
+  transition-duration: 0.2s;
+  transition-timing-function: ease-out;
+  --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur));
+}
+.event__team {
+  width: 100%;
+  aspect-ratio: 1;
+  height: auto;
+  --va: center;
+  opacity: 0.2;
+}
+.event__death.prereveal {
+  opacity: 0;
+}
+.event__main.prereveal {
+  opacity: 0;
+  scale: 2;
+}
+.event__icon {
+  width: 26px;
+  aspect-ratio: 1;
+  height: auto;
+  --ha: center;
+  --va: center;
+  overflow: visible;
+  --ish: 0px 2px 1px black;
+  color: white;
+  padding: 2px;
+  opacity: 0.4;
+  transition-property: opacity, scale, transform;
+  transition-duration: 0.2s;
+  transition-timing-function: ease-out;
+  --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur));
+}
+.event__icon--objective {
+  opacity: 1;
+}
+.event__chance {
+  --va: center;
+  --ha: center;
+  --disp: flex;
+  flex-direction: row;
+  --flow: row;
+  --x: 0px;
+  --y: -27px;
+  transform: translateY( 0px );
+  transition-property: opacity, scale, transform;
+  transition-duration: 0.2s;
+  transition-timing-function: ease-out;
+  padding: 2px;
+}
+.event__chance__abs {
+  font-size: 12px;
+  text-align: center;
+  text-transform: uppercase;
+  font-family: "Stratum2 Bold", "Noto Sans";
+  text-shadow: 1px 1px 0px black;
+  color: gray;
+}
+.event__chance__delta {
+  font-size: 14px;
+  text-align: center;
+  font-family: Stratum2, "Noto Sans";
+  text-shadow: 1px 1px 0px black;
+}
+.event__chance.prereveal {
+  opacity: 0;
+  transform: translateY( 20px );
+}
+.hidden {
+  --vis: none;
+}
+.ris__bottom {
+  width: 100%;
+  height: 67px;
+}
+.ris__bottom--bg {
+  width: 100%;
+  height: 100%;
+  border-radius: 0px 0px 0px 0px;
+  background-color: rgba( 40,40,40,0.9);
+}
+.ris__bottom__damage-container {
+  --ha: center;
+  --va: end;
+  width: 750px;
+  transform: translateX( 50px );
+  overflow: visible;
+}
+.ris-damage {
+  --va: end;
+  height: 35px;
+  width: 60px;
+  transform: translateX( -30px);
+  overflow: visible;
+}
+.ris-damage.prereveal {
+  opacity: 0;
+}
+.ris-dmg {
+  --disp: flex;
+  flex-direction: row;
+  --flow: row;
+  --ha: center;
+  --va: center;
+}
+.ris-dmg__value {
+  --disp: flex;
+  flex-direction: row;
+  --flow: row;
+  padding-left: 2px;
+  padding-right: 2px;
+}
+.ris-dmg--given {
+  --va: start;
+  --vis: none;
+}
+.ris-dmg--given .ris-dmg__value {
+  background-color: rgba( 0,255,0,0.05);
+}
+.ris-dmg__given__arrow {
+  width: 6px;
+  height: 5px;
+  --va: center;
+  margin: 2px;
+  --wash: rgba(50, 255, 50, 1);
+  --washtext: rgba(50, 255, 50, 1);
+  mix-blend-mode: plus-lighter;
+  opacity: 0.5;
+}
+.ris-dmg--taken {
+  --va: end;
+  --wash: rgba(255, 0, 0, 0.6);
+  --washtext: rgba(255, 0, 0, 1);
+  mix-blend-mode: plus-lighter;
+  --vis: none;
+}
+.ris-dmg--taken .ris-dmg__value {
+  background-color: rgba( 255,0,0,0.05);
+  mix-blend-mode: plus-lighter;
+}
+.ris-dmg__taken__arrow {
+  width: 6px;
+  height: 5px;
+  --va: center;
+  margin: 2px;
+  --wash: rgba(255, 50, 50, 1);
+  --washtext: rgba(255, 50, 50, 1);
+  mix-blend-mode: plus-lighter;
+  transform: rotate( 180deg );
+  opacity: 0.5;
+}
+.ris-dmg__value p-label {
+  --ha: end;
+  text-align: right;
+  font-size: 12px;
+  white-space: nowrap;
+  font-family: "Stratum2 Bold Monodigit", "Noto Sans";
+}
+.ris-dmg__hits {
+  padding-left: 2px;
+  --ha: center;
+  text-align: center;
+  font-size: 12px;
+  white-space: nowrap;
+  font-family: "Stratum2 Bold Monodigit", "Noto Sans";
+}
+.ris-graph__bar {
+  width: 28px;
+  --va: end;
+  background-image: linear-gradient(0deg, #ffffff00 0%, #ffffff05 60%, #ffffff20 100%);
+  transform: translateX( -14px ) translateY( 69px);
+  transform-origin: 0% 0%;
+  transition-property: opacity, transform;
+  transition-duration: 0s;
+  transition-timing-function: ease-out;
+  z-index: -1;
+}
+.ris-graph__bar.color-ct {
+  background-image: linear-gradient(0deg, #B5D4EE00 0%, #B5D4EE10 60%, #B5D4EE40 100%);
+}
+.ris-graph__bar.color-t {
+  background-image: linear-gradient(0deg, #EAD18A00 0%, #EAD18A10 60%, #EAD18A40 100%);
+}
+.ris-graph__bar.prereveal {
+  opacity: 0;
+  transform: translateX( -16px) scaleY( 0 );
+  transition-property: opacity, transform;
+  transition-duration: 0.25s;
+  transition-timing-function: ease-out;
+}
+.color-ct {
+  --wash: rgba(181, 212, 238, 1);
+  --washtext: rgba(181, 212, 238, 1);
+  color: #B5D4EE;
+}
+.color-t {
+  --wash: rgba(234, 209, 138, 1);
+  --washtext: rgba(234, 209, 138, 1);
+  color: #EAD18A;
+}
+.ris__winner-plaque {
+  width: 750px;
+  height: 40px;
+  --va: start;
+  --ha: center;
+  overflow: hidden;
+  transition-property: opacity, scale, transform;
+  transition-duration: 0.0s;
+  transition-timing-function: ease-out;
+}
+.ris__winner-plaque.prereveal {
+  opacity: 0;
+  scale: 2;
+  transition-duration: 0.2s;
+}
+.ris__winner-plaque--bg {
+  width: 100%;
+  height: 100%;
+  background-image: linear-gradient(90deg, #00000000 0%, #333333f0 20%, #333333f0 80%, #00000000 100%);
+}
+.winner-plaque__wins {
+  --va: center;
+  --ha: center;
+  color: white;
+  text-align: center;
+  font-size: 22px;
+  font-family: "Stratum2 Bold", "Noto Sans";
+  text-transform: uppercase;
+}
+.winner-plaque__logo {
+  --va: center;
+  --ha: center;
+  width: 50px;
+  height: 50px;
+  width: 100px;
+  height: 100px;
+  margin-right: 5px;
+  opacity: 0.1;
+  --y: 14px;
+}
+.ris__mvp-root.prereveal {
+  opacity: 0;
+  scale: 2;
+}
+.ris__mvp-root {
+  --va: end;
+  --ha: center;
+  min-width: 100px;
+  width: 750px;
+  height: 50px;
+  border-radius: 5px;
+  --y: -18px;
+  transition-property: opacity, scale, transform;
+  transition-duration: 0.2s;
+  transition-timing-function: ease-out;
+}
+.ris__mvp__avatar {
+  overflow: visible;
+  --ha: start;
+  --va: center;
+}
+.ris__mvp__avatar__bg {
+  width: 100%;
+  height: 50px;
+  background-image: linear-gradient(90deg, #00000000 0%, #333333f0 15%, #333333f0 85%, #00000000 100%);
+  --va: center;
+  border-radius: 5px;
+}
+.ris__mvp__avatar__picture {
+  width: 32px;
+  height: 32px;
+  border-radius: 3px;
+  overflow: visible;
+  --ha: center;
+  --va: center;
+}
+.ris__mvp__avatar__bg__star {
+  aspect-ratio: 1;
+  height: auto;
+  width: 100px;
+  --va: center;
+  --ha: start;
+  color: white;
+  opacity: 0.03;
+  --y: 0px;
+  --x: 500px;
+  transform-origin: 50% 55%;
+  transform: rotate( 66deg );
+}
+.ris__mvp__star {
+  width: 20px;
+  height: 20px;
+  --va: center;
+  --y: -2px;
+  --x: 50px;
+  --wash: rgba(255, 255, 255, 1);
+  --washtext: rgba(255, 255, 255, 1);
+}
+.ris__mvp__avatar__flair {
+  --va: center;
+  --ha: start;
+  width: 28px;
+  height: 28px;
+  --y: -16px;
+  --x: -16px;
+}
+.ris__mvp__text-container {
+  margin-left: 80px;
+  --va: center;
+}
+.ris__mvp__text-container p-label {
+  text-align: center;
+  font-size: 18px;
+  font-family: "Stratum2 Bold", "Noto Sans";
+  letter-spacing: 1px;
+  --va: center;
+}
+#RISMVPPanel .MVP__MusicKit p-label {
+  font-size: 12px;
+  margin-left: 0px;
+  text-shadow: 0px 0px 0px none;
+}
+#RISMVPPanel .MVP__MusicKitIcon {
+  margin-left: -7px;
+  height: 100%;
+  aspect-ratio: 1;
+  width: auto;
+}
+#RISMVPPanel .MVP__MusicKit--Hidden {
+  --vis: none;
+}
+.perma-hide {
+  --vis: none;
+}
+/*@keyframes*/
+@keyframes show-canvas {
+  0% { ; }
+  100% { ; }
+}
+@keyframes rotate-star {
+  0% { transform: rotate( 0deg ); }
+  50% { transform: rotate( 180deg ); }
+  100% { transform: rotate( 360deg ); }
+}

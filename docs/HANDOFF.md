@@ -1,93 +1,95 @@
 # Handoff: hide and seek
 
-Read this first. Written 2026-12-16. `ASSETS_NEEDED.md` lists files; `PLAY.md` covers controls, servers, tests.
+Read this first. Last rewritten 2026-12-16 by the project-manager session. `PLAY.md` covers controls, servers, tests.
+Each workstream's live state is in `docs/reports/<stream>.md` (Status / Done / In progress / Next steps / Decisions /
+Open questions). If you are picking up after an interruption: read this file, then the report of your stream, then
+`git status` and `git log`, and continue from "Next steps".
 
 ## What the owner wants
 
-- A hide-and-seek game, humans against humans, in the browser, that looks and feels like playing CS:GO ("1:1":
-  models, animations, hand placement, doors, sounds, movement, UI).
-- Map: Seek House 2016 (`seek_house`). Items: knife, Zeus, health shot, boost pads (Bump Mine for now).
-  Player agent models.
+- A hide-and-seek game, humans against humans, in the browser, that is a faithful 1:1 remake of playing CS:GO:
+  models, animations, hand placement, doors, sounds, movement, UI. Rebuild or check the game **as a whole**
+  against the original; do not patch pieces.
+- Map: Seek House 2016 (`seek_house`). Items: knife, Zeus, health shot, Bump Mine. Agents: seekers CT `ctm_gign`,
+  hiders T `tm_phoenix`.
 - Building it inside CS:GO as a server plugin was offered and declined.
-- Use subagents to keep context small; keep going without waiting when they step away.
+- Work as a project manager with many parallel agents, each owning files; keep going without waiting when the owner
+  steps away.
 
-## Your first jobs
+## Permission and assets
 
-1. **Check the current logic against CS:GO** (owner's request). Use the game's own data, not memory, and fix
-   what differs. Report each value as confirmed, changed or not checkable.
-   - Movement (`CS_MOVEMENT` in `web/js/house.js`): run 250, walk 52%, crouch 34%, accelerate 5.5, air 12,
-     friction 5.2, stopspeed 80, gravity 800, jump impulse 301.99, hull 72/54, eye 64/46, stamina **off**,
-     no auto bunny hop, no fall damage. Also duck timing, air strafing, ladders, water.
-   - Items: knife 40/65 front, 90/180 back; Zeus 190 units, 30 s recharge; health shot +50, 1.2x speed 4 s,
-     45 s; Bump Mine 2 charges, 25 s, arms after 0.6 s; speed by item: knife 250, Zeus 220, mine 245.
-   - View: sensitivity 2 at 0.022 deg a count, FOV 90 horizontal at 4:3, viewmodel FOV and offsets
-     (`web/js/viewmodel.js` uses a fixed 50 vertical and hand-set poses).
-   - Sounds: which file for which event, volume, falloff, footstep timing. Doors: speed, direction, sounds.
-   - Where to look: `scripts/items/items_game.txt` and `scripts/game_sounds*.txt` in `pak01`; engine settings
-     from the owner's console (`cvarlist`, or `find sv_`).
-   - Hide-and-seek rules (who gets which item, no tagging by touch, 60 s head start) are this game's own
-     design. Keep them unless the owner says otherwise.
-2. Finish the owner's open feedback (table below).
-3. Remove leftover code from an earlier direction that `game.js` and `server.js` still import: corridors
-   (`connectors*.js`), arena editor (`arenaadmin.js`), invisible-barrier editor (`barrierview.js`), see-through
-   doorways (`portals.js`, `portalmath.js`), multi-map worlds (`setworld.js`, check the server first), water,
-   the GoldSrc shader path in `materials.js`, `knife.js`, and the matching UI in `index.html` and `serve.py`.
-
-## Permission and limits
-
-- The owner states they have permission from Valve to use the original game files (told to us 2026-12-16).
-  It is recorded as stated; no written copy is in the project. If there is one, keep it in `docs/`.
-- Agents may read, extract and convert the game files the owner provides or points to, for this project.
-- Load what is in those files. Do not draw, model or animate your own imitations of Valve's content or screens.
-  Where a file is missing, hold the model still or use a plainly original stand-in, and list the file as missing.
-- Seek House belongs to its author (Steam Workshop 585629102, by Galactiq). Its page carries a copyright notice
-  and grants no reuse. Valve's permission does not cover it.
-- Keep assets on this machine. Do not publish, host or commit them without asking. `.gitignore` covers them;
-  check `git status` before any commit.
-- Game install folders are read-only. Commit only when asked. Stop only servers you started (the owner often
-  has `tools/serve.py` on port 8000).
+- The owner states written permission from Valve and from the Seek House author (Galactiq, Workshop 585629102), and
+  wants the game files used **like any other asset and committed into this repo**. (Earlier no-commit rules are void.)
+  If a written copy is provided, keep it in `docs/`.
+- Load the real files; do not draw, model or animate imitations of Valve's content or screens.
+- Game install folders are read-only. Stop only servers you started (the owner often runs `tools/serve.py` on 8000).
 
 ## Where things are
 
 | What | Where |
 |---|---|
-| Project | `~\projects\hideseek` (git initialised, nothing committed, no remote) |
-| Owner's asset archive | `assets.7z`, unpacked to `maps_src/cs/assets/` (7-Zip: `C:\Program Files\7-Zip\7z.exe`) |
-| Map file | `maps_src/csgo/x/seek_house.bsp` |
-| Full CS:GO `csgo` folder | **not provided yet; ask for the path.** C: is nearly full, so likely another drive |
+| Project | `D:\projects\hideseek` (git, no remote; the PM session commits) |
+| CS:GO install (legacy) | `D:\SteamLibrary\steamapps\common\csgo legacy\csgo` (pak01 VPKs; loose `scripts/items/items_game.txt`, `panorama/code.pbin`, `bin/*.dll`) |
+| Map source | `C:\Program Files (x86)\Steam\steamapps\common\Counter-Strike Global Offensive\csgo\maps\workshop\585629102\seek_house_2016.bsp` |
+| Owner's CS:GO config | `C:\Program Files (x86)\Steam\userdata\1078807774\730\local\cfg\config.cfg` |
+| Extracted game files | `game/csgo/<Source path>`, from `game/manifest.txt` by `python tools/extract_game.py` (copies dependencies: materials, textures, $includemodels; reports gaps in `game/missing.txt`). Add a line and rerun to get more. |
+| Converted files the browser loads | `web/maps`, `web/data`, `web/models`, `web/sounds`, `web/ui` (committed) |
 
-## Code map
+## Tools
 
-- `tools/vbsp.py` map converter (reads VTF; no VPK reader yet). `tools/srcmodel.py` MDL/VVD/VTX reader.
-  `tools/export_models.py` items and players. `tools/glb.py` writer.
-- `web/js/game.js` main loop. `house.js` doors, teleports, movement values. `viewmodel.js` first-person items.
-  `players.js` other players. `materials.js` shaders. `hud.js`, `sound.js`.
-- `server/server.js` + `round.js` run matches.
+- `tools/vpk.py` VPK reader (`GameFiles` = loose folder + VPKs). `tools/extract_game.py` manifest extractor.
+- `tools/cvars.py` reads cvar defaults from the game DLLs: `python tools/cvars.py <cvar ...>` or `-- --prefix cl_`.
+- `tools/vbsp.py` map converter. `tools/srcmodel.py` MDL/VVD/VTX reader. `tools/srcanim.py` Source animation
+  decoder (API at the top: `srcanim.load(mdl)`, sequences, activities, `pose()`, deltas, events; `python
+  tools/srcanim.py <mdl>` lists bones/sequences/events). `tools/export_models.py` items and viewmodels.
+  `tools/export_players.py` agents. `tools/glb.py` writer. `tools/serve.py` static server.
+- Web: `web/js/game.js` main loop, `house.js` doors/teleports + `CS_MOVEMENT`, `viewmodel.js`, `players.js`,
+  `materials.js`, `hud.js`, `sound.js`, `net.js`, `round.js`, `hullworld.js`. Movement: `web/vendor/cs-movement`
+  (Apache-2.0; list changes in its MODIFICATIONS.txt). Server: `server/server.js` + `round.js`.
 
-## State
+## Workstreams (started 2026-12-16)
 
-Built by agents and passing their tests; the owner has not accepted it. A browser fix pass was stopped partway,
-so nothing below is confirmed fixed.
+| Stream | Report | Owns | Job |
+|---|---|---|---|
+| cleanup | `reports/cleanup.md` | — | **Done.** Removed corridors, arena/barrier editors, portals, setworld, water.js, GoldSrc shader path, knife.js. |
+| map | `reports/map.md` | `tools/vbsp.py`, `test/vbsp.test.py`, `web/maps`, `web/data` (map), `hullworld.js`, door/world parts of `house.js`, map parts of `materials.js` | Rebuild map from game/csgo with real textures, model textures, skybox; animate doors from entity settings + sounds; fix "stuck in the basement" + auto-unstuck; teleports, breakables, ladders. Also: move hider spawns into `web/data/seek_house.json` (stop writing `web/arenas/`), drop unused `changes`/`landmarks`/`spawns` fields, remove GoldSrc support from `hullworld.js`. |
+| viewmodel | `reports/viewmodel.md` | `tools/srcmodel.py`, `tools/srcanim.py`, `tools/export_models.py`, `web/models/v_*`/`w_*`, `viewmodel.js`, srcmodel/srcanim tests | Animation decoder; real viewmodels with bonemerged arms (tm_phoenix: `v_glove_fullfinger`, no sleeve; ctm_gign: `v_glove_hardknuckle_blue` + `v_sleeve_gign`, from client.dll's arm table) and all sequences; Source camera-space placement, bob, lag; sequence playback with animation sound events. |
+| players | `reports/players.md` | `tools/export_players.py`, `web/models/players/*`, `players.js`, `test/players*` | Third-person agents with animsets, pose-parameter blends, aim matrix, held w_ model; network fields. |
+| rules | `reports/rules.md`, `CSGO_AUDIT.md` | `CS_MOVEMENT` in `house.js`, `web/vendor/cs-movement`, `sound.js`, `tools/export_sounds.py`, `web/sounds`, `web/data/sounds.json`, `server/round.js` + item rules, csmove/items/sound/round/server tests | Audit every movement/item/view/sound value against the game (confirmed / changed / not checkable, with source) and fix; sound system from game_sounds; remove the non-CS mode (touch tagging, speed readout, full-bright key) and rewrite `server.test.mjs` on map brush data. |
+| hud | `reports/hud.md` | `tools/pbin.py`, UI export tool, `web/ui/`, `hud.js`, HUD/menu markup+styles in `index.html`, `test/hud.test.mjs` | Panorama HUD from `code.pbin` layouts/CSS/icons and the Stratum2 fonts; scoreboard, killfeed, timers, item slots, menus, settings. |
+| QA / integration | — | — | **Not started.** After the streams land: play the whole game in a browser against the owner's feedback list below, run every test, check multiplayer with 2+ clients. |
 
-| Owner said | State |
+Shared files (`game.js`, `index.html`, `server/server.js`, `house.js`, `materials.js`): small targeted edits only,
+re-read before editing, never revert others' changes. Agents do not run git checkout/reset/stash/commit; the PM commits.
+Server ports per stream: cleanup 81xx, map 82xx, viewmodel 83xx, rules 84xx, players 85xx, hud 86xx.
+
+## Decisions so far
+
+- Defaults are the **owner's config values**; the game's own defaults are documented next to them in `CSGO_AUDIT.md`:
+  sensitivity 0.6, m_yaw/m_pitch 0.022, viewmodel_fov 68, viewmodel_offset 2.5 / 0 / -1.5, viewmodel_presetpos 3,
+  cl_righthand 1, cl_bob_lower_amt 21, cl_bobamt_lat 0.1, cl_bobamt_vert 0.14, cl_bobcycle 0.98, crosshair style 4
+  size 1 gap -4 thickness 1 white alpha 255 no dot no T, volume 0.416, music volumes 0. (Game defaults:
+  viewmodel_fov 54, offsets 0/0/0, presetpos 1, sensitivity 2.5.)
+- Sound API: `sound.play(name, opts)` takes **game_sounds soundscript names unchanged** (e.g. `Weapon_Knife.Deploy`,
+  `Healthshot.Thud`); wave, volume, pitch, attenuation come from the scripts via `web/data/sounds.json`.
+- The local player's first-person item sounds come from viewmodel animation events
+  (`createViewModel(THREE, GLTFLoader, { sound })`); the old timed equip/thud sounds in `game.js` go. Sounds other
+  players hear come from network events (rules stream). Doors call the same API (map stream).
+- Health shot: the inject sequence applies the heal at `AE_WPN_HEALTHSHOT_INJECT`, 0.65 s (76 frames at 40 fps);
+  `SHOT.delay` was 1.5 — rules stream sets it from the game.
+- Hide-and-seek rules (who gets which item, no tagging by touch, 60 s head start) are this game's own design; keep.
+
+## Owner's open feedback (to be confirmed fixed in QA)
+
+| Owner said | Stream |
 |---|---|
-| Map is OK | keep |
-| UI is horrible | open (at most partly reworked) |
-| Models in hands and their placement are horrible | open: place viewmodels in camera space as Source does |
-| Animations are goofy; use the given models | open: knife and mine moves and gloves are still made up |
-| Bump Mine is not the original | only the floor model `w_eq_bumpmine` was supplied, without textures |
-| Stuck in the basement | open, find and fix; add an auto-unstuck |
-| Doors have no animation | open: animate from each door's own map settings |
+| Map is OK | keep (map rebuild must not regress it) |
+| UI is horrible | hud |
+| Models in hands and their placement are horrible | viewmodel |
+| Animations are goofy; use the given models | viewmodel, players |
+| Bump Mine is not the original | viewmodel (real `v_bumpmine`/`w_eq_bumpmine` now available) |
+| Stuck in the basement | map (fix + auto-unstuck) |
+| Doors have no animation | map |
 
-## What is missing for 1:1
-
-Details in `ASSETS_NEEDED.md`. CS2 files are a different format and do not help.
-
-1. Best: the whole CS:GO `csgo` folder (with every `pak01_*.vpk`).
-2. Or: `models/weapons`, `models/player`, `materials/models`, `materials/panorama/images/icons`,
-   `scripts/items/items_game.txt`.
-3. The owner's `viewmodel_fov`, `viewmodel_offset_x/y/z`, `cl_righthand`, sensitivity, resolution, crosshair
-   code, and a screenshot of each item in hand.
-
-A browser renderer will differ from Source in lighting, reflections, particles and animation blending.
-Say so when reporting, and compare against the owner's screenshots.
+A browser renderer will differ from Source in lighting, reflections, particles and animation blending. Say so when
+reporting, and compare against the owner's screenshots (none received yet).

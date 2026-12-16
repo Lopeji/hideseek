@@ -6,9 +6,9 @@
  */
 export declare const HULL_HALF_WIDTH = 16;
 export declare const HULL_STAND_HEIGHT = 72;
-export declare const HULL_DUCK_HEIGHT = 36;
-export declare const EYE_STAND = 64.09;
-export declare const EYE_DUCK = 30;
+export declare const HULL_DUCK_HEIGHT = 54;
+export declare const EYE_STAND = 64;
+export declare const EYE_DUCK = 46;
 /**
  * Airborne duck/unduck moves the feet by half the hull-height difference
  * (CCSGameMovement::FinishDuck / FinishUnDuck: viewDelta = -0.5 * (stand hull

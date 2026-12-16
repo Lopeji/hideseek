@@ -1,0 +1,104 @@
+/* The Panorama layout model in browser CSS, for the sheets tools/export_ui.py converts (web/ui/css).
+   Written for this project (it is the engine's behaviour, not a Valve file). web/js/panorama.js builds each
+   panel as an element <p-type p>, e.g. <p-label p>, <p-image p>.
+
+   Panorama            browser
+   flow-children none  display grid, every child in the one cell (stacked, aligned by horizontal/vertical-align)
+   flow-children right display flex (row); down: column; left/up: reversed
+   horizontal-align    --ha (justify-self in a stack, align-self in a column)
+   vertical-align      --va (align-self in a stack or a row)
+   x, y, position      --x, --y (translate)
+   visibility collapse --vis: none (display none)
+   wash-color          --wash (painted over images, masked by them), --washtext (label colour)
+   brightness, blur... --br, --sat, --con, --hue, --blur, --ish -> filter
+   fill-parent-flow(n) --fpf-width / --fpf-height (flex-grow inside a flow)
+   1 px                1/1080 of the screen height (the root is laid out 1080 px tall and scaled) */
+
+@property --ha { syntax: '*'; inherits: false; }
+@property --va { syntax: '*'; inherits: false; }
+@property --vis { syntax: '*'; inherits: false; }
+@property --disp { syntax: '*'; inherits: false; }
+@property --flow { syntax: '*'; inherits: false; }
+@property --x { syntax: '<length-percentage>'; inherits: false; initial-value: 0px; }
+@property --y { syntax: '<length-percentage>'; inherits: false; initial-value: 0px; }
+@property --fpf-width { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --fpf-height { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --br { syntax: '<number>'; inherits: false; initial-value: 1; }
+@property --sat { syntax: '<number>'; inherits: false; initial-value: 1; }
+@property --con { syntax: '<number>'; inherits: false; initial-value: 1; }
+@property --hue { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@property --blur { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --ish { syntax: '*'; inherits: false; initial-value: 0 0 0 transparent; }
+@property --filt { syntax: '*'; inherits: false; initial-value: none; }
+@property --wash { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --iw { syntax: '*'; inherits: false; initial-value: auto; }
+@property --ih { syntax: '*'; inherits: false; initial-value: auto; }
+
+.p-root {
+  position: fixed;
+  left: 0;
+  top: 0;
+  height: 1080px;
+  transform-origin: 0 0;
+  overflow: hidden;
+  pointer-events: none;
+  color: #fff;
+  font-family: Stratum2, "Noto Sans", sans-serif;
+  font-size: 16px;
+  line-height: 1.2;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+:where([p]) {
+  display: var(--vis, var(--disp, grid));
+  grid-template-columns: auto;
+  grid-template-rows: auto;
+  grid-area: 1 / 1;
+  position: relative;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 0;
+  flex-shrink: 1;
+  translate: var(--x) var(--y);
+  filter: var(--filt);
+  justify-self: var(--ha, start);
+  align-self: var(--va, start);
+  -webkit-text-fill-color: var(--washtext, currentColor);
+}
+
+/* in a flow the cross axis takes the alignment */
+@container style(--flow: row) { :where([p]) { flex-grow: var(--fpf-width); align-self: var(--va, start); } }
+@container style(--flow: row-reverse) { :where([p]) { flex-grow: var(--fpf-width); align-self: var(--va, start); } }
+@container style(--flow: column) { :where([p]) { flex-grow: var(--fpf-height); align-self: var(--ha, start); } }
+@container style(--flow: column-reverse) { :where([p]) { flex-grow: var(--fpf-height); align-self: var(--ha, start); } }
+
+:where(p-label[p]) {
+  display: var(--vis, block);
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+:where(p-image[p]) {
+  display: var(--vis, block);
+  width: var(--iw);
+  height: var(--ih);
+  background-image: linear-gradient(var(--wash), var(--wash)), var(--src, none);
+  background-position: center;
+  background-size: var(--fit, contain);
+  background-repeat: no-repeat;
+  -webkit-mask-image: var(--src, none);
+  -webkit-mask-position: center;
+  -webkit-mask-size: var(--fit, contain);
+  -webkit-mask-repeat: no-repeat;
+}
+
+/* ProgressBar: two children made by panorama.js; the left one is --value wide */
+:where(p-progressbar[p]) { display: var(--vis, flex); flex-direction: row; overflow: hidden; }
+:where(p-progressbar[p]) > .ProgressBarLeft { width: calc(var(--value, 0) * 100%); height: 100%; flex: none; }
+:where(p-progressbar[p]) > .ProgressBarRight { flex: 1 1 0; height: 100%; }
+
+/* things a Panorama label may hold when html="true" */
+:where(p-label[p]) b, :where(p-label[p]) strong { font-weight: bold; }
+
+.p-hittest, .p-hittest :where([p]) { pointer-events: auto; }

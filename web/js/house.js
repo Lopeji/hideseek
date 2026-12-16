@@ -71,46 +71,66 @@ export function teleportAt(datas, o) {
 // converted Source maps carry their own brushes
 export const isCsGame = datas => datas.some(d => !!d.solids?.length);
 
-// CS:GO's cvars where they differ from the library defaults. The rest
-// (sv_accelerate 5.5, sv_friction 5.2, sv_stopspeed 80, sv_gravity 800, hull 72, eye 64) already match.
+// CS:GO's movement where it differs from the library defaults; every value and its source is in
+// docs/CSGO_AUDIT.md (read from the game: python tools/cvars.py <cvar>). The library already has
+// sv_accelerate 5.5, sv_friction 5.2, sv_stopspeed 80, sv_gravity 800, sv_stepsize 18, sv_maxvelocity 3500,
+// sv_ladder_scale_speed 0.78, sv_timebetweenducks 0.4, hull 32x32x72 / 54, eye 64 / 46, sv_air_max_wishspeed 30.
+export const CS_SPEED = { walk: 0.52, duck: 0.34 };      // of the weapon's max speed: shift walk, crouch
 export const CS_MOVEMENT = {
-  sensitivity: 2,
-  airAccelerate: 12,
-  autobhop: false,                              // jump on the press: wheel or a timed Space
+  sensitivity: 0.6,                             // the owner's config.cfg (game default 2.5); m_yaw 0.022
+  airAccelerate: 12,                            // sv_airaccelerate
+  autobhop: false,                              // sv_autobunnyhopping 0: jump on the press
   bhopSpeedClamp: true,                         // sv_enablebunnyhopping 0
-  runSpeed: 250, walkSpeed: 130, crouchSpeed: 85,   // knife; walk 52 %, crouch 34 %
-  jumpHeight: 57,                               // sv_jump_impulse 301.99
-  duckHeight: 54, eyeDuck: 46.04,
+  runSpeed: 250, walkSpeed: 250 * CS_SPEED.walk, crouchSpeed: 250 * CS_SPEED.duck,   // knife "max player speed" 250
+  jumpHeight: 57,                               // sv_jump_impulse 301.993377 = sqrt(2 * 800 * 57)
+  duckHeight: 54, eyeDuck: 46,                  // g_CSViewVectors in server.dll
+  // sv_staminamax 80, sv_staminajumpcost .080, sv_staminalandcost .050, sv_staminarecoveryrate 60 (on by default)
+  stamina: { enabled: true, max: 80, jumpCost: 0.08, landCost: 0.05, recoveryRate: 60 },
 };
 
-export const movementSettings = cs => ({ ...structuredClone(DEFAULT_SETTINGS), ...(cs ? CS_MOVEMENT : {}) });
+export const movementSettings = () => ({ ...structuredClone(DEFAULT_SETTINGS), ...structuredClone(CS_MOVEMENT) });
+
+// fall damage, CCSGameRules::FlPlayerFallDamage (server.dll): (fall speed - 580) * 100 / 420 * sv_falldamage_scale
+export const FALL = { safe: 580, perUnit: 100 / 420, scale: 1, landSound: 260 };   // landSound: sv_min_jump_landing_sound
+export const fallDamage = speed => speed > FALL.safe ? (speed - FALL.safe) * FALL.perUnit * FALL.scale : 0;
 
 export const MAX_HEALTH = 100;
-// slot order. speed: max run speed holding it. max/recharge: uses held and seconds to get one back.
+// slot order. speed: "max player speed" in items_game.txt. max/recharge: uses held and seconds to get one back
+// (this game's rule; CS:GO only recharges the zeus, with mp_taser_recharge_time).
 // role: who may use it in a round (in the lobby and alone, everything works)
-// draw: seconds after taking it out before it works (the length of the view model's draw)
+// draw: seconds after taking it out before it works: the view model's draw sequence (30 frames at 30 fps)
 export const ITEMS = [
-  { id: 'knife', name: 'Knife', speed: 250, draw: 0.5 },
-  { id: 'taser', name: 'Zeus', speed: 220, draw: 0.85, max: 1, recharge: 30, role: 'seeker' },
-  { id: 'healthshot', name: 'Health shot', speed: 250, draw: 0.85, max: 1, recharge: 45, role: 'hider' },
-  { id: 'bumpmine', name: 'Boost mine', speed: 245, draw: 0.5, max: 2, recharge: 25 },
+  { id: 'knife', name: 'Knife', speed: 250, draw: 1 },
+  { id: 'taser', name: 'Zeus', speed: 220, draw: 1, max: 1, recharge: 30, role: 'seeker' },
+  { id: 'healthshot', name: 'Health shot', speed: 250, draw: 1, max: 1, recharge: 45, role: 'hider' },
+  { id: 'bumpmine', name: 'Boost mine', speed: 245, draw: 1, max: 3, recharge: 25 },
 ];
-// reach is from the eye to the victim's hull grown by `margin` (CS traces a small box)
+// CKnife::SwingOrStab (server.dll). reach is from the eye to the victim's hull grown by `margin` (CS traces a
+// line, then a small box). damage: the first slash; chain: a slash within 0.4 s of the knife being ready again.
+// miss/hit: seconds to the next attack of the same kind; other: to the next attack of the other kind
 export const KNIFE = {
-  slash: { damage: 40, back: 90, reach: 48, interval: 0.45 },
-  stab: { damage: 65, back: 180, reach: 32, interval: 1.0 },
+  slash: { damage: 40, chain: 25, back: 90, reach: 48, miss: 0.4, hit: 0.5, other: 0.5 },
+  stab: { damage: 65, back: 180, reach: 32, miss: 1.0, hit: 1.1, other: 1.0 },
+  chainWindow: 0.4,
 };
 export const HIT_MARGIN = 16;
-export const ZEUS = { damage: 500, range: 190, margin: 4, interval: 1 };
-export const SHOT = { heal: 50, delay: 1.5, speed: 1.2, boost: 4, interval: 1.9 };
-export const MINE = { up: 560, forward: 150, arm: 0.6, radius: 36, height: 40, throwSpeed: 450, interval: 0.8 };
+// weapon_taser_prefab: damage 500, range 190, range modifier 0.0049, cycletime 0.15 (statted_item_base)
+export const ZEUS = { damage: 500, range: 190, rangeModifier: 0.0049, margin: 4, interval: 0.15 };
+// bullet damage falls off as damage * rangeModifier ^ (distance / 500)
+export const zeusDamage = distance => ZEUS.damage * ZEUS.rangeModifier ** (distance / 500);
+// healthshot_health 50; v_healthshot inject: 76 frames at 40 fps (1.875 s), AE_WPN_HEALTHSHOT_INJECT at cycle 0.347.
+// boost: gamemode_survival.cfg (healthshot_healthboost_time 6.5, _speed_multiplier 1.2, _damage_multiplier 0.9)
+export const SHOT = { heal: 50, delay: 0.347 * 75 / 40, speed: 1.2, boost: 6.5, damageTaken: 0.9, interval: 75 / 40 };
+// weapon_bumpmine_prefab: throw velocity 750; sv_bumpmine_arm_delay 0.3, sv_bumpmine_detonate_delay 0.25;
+// v_bumpmine fire: 11 frames at 20 fps. up/forward/radius/height are not in the game's data (see the audit)
+export const MINE = { up: 560, forward: 150, arm: 0.3, detonate: 0.25, radius: 36, height: 40, throwSpeed: 750, interval: 0.5 };
 
 export const itemById = id => ITEMS.find(i => i.id === id) ?? null;
 export const allowed = (id, role) => !!itemById(id) && (!itemById(id).role || !role || itemById(id).role === role);
 
 // what one player carries. Times are seconds on the caller's clock.
 export const newKit = () => ({
-  health: MAX_HEALTH, ready: 0,
+  health: MAX_HEALTH, ready: 0, readyAlt: 0,
   stock: Object.fromEntries(ITEMS.filter(i => i.max).map(i => [i.id, i.max])), since: {},
 });
 
@@ -128,18 +148,50 @@ export function recharge(kit, now) {
 export const fill = (kit, now) => Object.fromEntries(ITEMS.filter(i => i.max).map(i =>
   [i.id, kit.since[i.id] === undefined ? 1 : Math.min(1, Math.max(0, (now - kit.since[i.id]) / i.recharge))]));
 
-// uses `id` once (knife: kind is 'slash' or 'stab'); false while busy or empty. slack forgives network jitter
+// uses `id` once (knife: kind is 'slash' or 'stab'); false while busy or empty. slack forgives network jitter.
+// kit.ready: the next primary attack, kit.readyAlt: the next secondary (knife stab), as m_flNext*Attack.
+// A knife swing is timed as a miss here; knifeHit() makes it a hit. kit.swing tells what the last swing was.
 export function spend(kit, id, now, kind = 'slash', slack = 0) {
   recharge(kit, now);
   const item = itemById(id);
-  if (!item || now < kit.ready - slack) return false;
+  const stab = id === 'knife' && kind === 'stab';
+  if (!item || now < (stab ? kit.readyAlt ?? 0 : kit.ready) - slack) return false;
   if (item.max) {
     if (!(kit.stock[id] >= 1)) return false;
     kit.stock[id]--;
     kit.since[id] ??= now;
   }
-  kit.ready = now + (id === 'knife' ? KNIFE[kind].interval : { taser: ZEUS, healthshot: SHOT, bumpmine: MINE }[id].interval);
+  if (id === 'knife') {
+    const k = KNIFE[kind];
+    kit.swing = { kind, at: now, first: kind === 'stab' || now > kit.ready + KNIFE.chainWindow };
+    kit.ready = now + k.miss;
+    kit.readyAlt = now + (stab ? k.miss : k.other);
+  } else {
+    kit.ready = kit.readyAlt = now + { taser: ZEUS, healthshot: SHOT, bumpmine: MINE }[id].interval;
+  }
   return true;
+}
+
+// the last knife swing hit something: CS waits a little longer before the next one
+export function knifeHit(kit) {
+  const s = kit.swing;
+  if (!s) return;
+  const k = KNIFE[s.kind];
+  kit.ready = s.at + k.hit;
+  kit.readyAlt = s.at + (s.kind === 'stab' ? k.hit : k.other);
+}
+
+// damage of the last knife swing: front or back, first slash or a chained one
+export const knifeDamage = (kit, back) => {
+  const s = kit.swing ?? { kind: 'slash', first: true }, k = KNIFE[s.kind];
+  return back ? k.back : s.first ? k.damage : k.chain;
+};
+
+// a new item in hand: neither attack works until its draw is over
+export function draw(kit, id, now) {
+  const t = now + (itemById(id)?.draw ?? 0);
+  kit.ready = Math.max(kit.ready, t);
+  kit.readyAlt = Math.max(kit.readyAlt ?? 0, t);
 }
 
 export function aimDir(yaw, pitch) {

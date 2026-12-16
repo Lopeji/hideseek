@@ -1,0 +1,776 @@
+/* converted by tools/export_ui.py from panorama/styles/hud/hudwinpanel.css */
+p-csgohudwinpanel p-label {
+  font-family: Stratum2, "Noto Sans";
+}
+.WinPanelRoot {
+  width: 1020px;
+  height: 500px;
+  --ha: center;
+  --y: 210px;
+  --disp: flex;
+  flex-direction: column;
+  --flow: column;
+}
+.WinPanelRoot.ShowRoundEndReport {
+  --y: 120px;
+}
+.ShowRoundEndReport #RoundImpactScoreReport, .ShowRoundEndReport #RoundImpactScoreMain {
+  --vis: initial;
+}
+.ShowRoundEndReport #WinPanelRow, .ShowRoundEndReport #TeamLogoDefault, .ShowRoundEndReport #TeamLogo, .ShowRoundEndReport #Funfact {
+  --vis: none;
+}
+.WinPanelRoot--SurvivalVictory.WinPanelRoot, .WinPanelRoot--SurvivalDeath.WinPanelRoot {
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.281);
+  --y: 0px;
+}
+.WinPanelFadeParent {
+  width: 100%;
+  height: 100%;
+  --disp: flex;
+  flex-direction: column;
+  --flow: column;
+}
+.WinPanelRoot--ShowAnim .WinPanelFadeParent {
+  opacity: 1.0;
+  animation-name: WinPanelRootShowAnim;
+  animation-duration: 0.2s;
+  animation-timing-function: linear;
+  animation-iteration-count: 1;
+}
+.WinPanelRoot--SurvivalVictory.WinPanelRoot--ShowAnim .WinPanelFadeParent, .WinPanelRoot--SurvivalDeath.WinPanelRoot--ShowAnim .WinPanelFadeParent {
+  opacity: 1.0;
+  animation-name: WinPanelRootShowAnimSurvival;
+  animation-duration: 0.5s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: 1;
+}
+.WinPanelRoot--HideAnim .WinPanelFadeParent {
+  opacity: 0.0;
+  animation-name: WinPanelRootHideAnim;
+  animation-duration: 0.2s;
+  animation-timing-function: linear;
+  animation-iteration-count: 1;
+}
+.WinPanelRoot--ForceHide {
+  --vis: none;
+}
+.WinPanelRow {
+  width: 100%;
+  margin-bottom: 0px;
+  --vis: initial;
+}
+.WinPanelRow--Hidden, .WinPanelRoot--SurvivalVictory .WinPanelRow--Main, .WinPanelRoot--SurvivalDeath .WinPanelRow--Main {
+  --vis: none;
+}
+.WinPanelRow--Main {
+  height: 78px;
+}
+.WinPanelRow--FlowDown {
+  --disp: flex;
+  flex-direction: column;
+  --flow: column;
+}
+.WinPanelRow--Anim {
+  opacity: 1.0;
+  animation-name: WinPanelRowAnim;
+  animation-duration: 0.0s;
+  animation-timing-function: linear;
+  animation-iteration-count: 1;
+}
+.WinPanelRow__Title {
+  width: 100%;
+  background-image: linear-gradient(270deg, #00000000 0%, #00000033 20%, #00000066 50%, #00000033 80%, #00000000 100%);
+  padding: 5px;
+  font-size: 18px;
+  font-weight: 400;
+  color: #ffffff;
+  text-align: center;
+  text-shadow: 2px 1px 0px #000000bf;
+}
+.WinPanelRow__Body {
+  width: 100%;
+  background-color: #00000060;
+  padding: 5px;
+}
+.WinPanelRow__Body--FlowDown {
+  --disp: flex;
+  flex-direction: column;
+  --flow: column;
+}
+.WinPanelTeam {
+  width: 100%;
+  height: 100%;
+  --vis: none;
+}
+.WinPanelRoot--CTWin .WinPanelTeam, .WinPanelRoot--TWin .WinPanelTeam, .WinPanelRoot--Draw .WinPanelTeam {
+  --vis: initial;
+}
+.TeamBG {
+  width: 100%;
+  height: 100%;
+}
+.TeamBG__hrTop {
+  width: 100%;
+  height: 1px;
+  --va: start;
+  z-index: 5;
+}
+.TeamBG__hrMid {
+  width: 100%;
+  height: 1px;
+  --y: 80px;
+  z-index: 5;
+}
+.TeamBG__hrBot {
+  width: 100%;
+  height: 1px;
+  --va: end;
+  z-index: 5;
+}
+.TeamBG__Border {
+  width: 100%;
+  height: 100%;
+  padding: 3px;
+}
+.TeamBG__MainBG {
+  width: 100%;
+  height: 100%;
+  z-index: 4;
+}
+.TeamBG__TitleBG {
+  width: 100%;
+  height: 39px;
+  --y: 4px;
+}
+.TeamBG__DefaultLogo {
+  width: 88px;
+  height: 88px;
+  --ha: center;
+  --va: start;
+  margin-top: -82px;
+  opacity: 1;
+  background-size: contain;
+  background-repeat: no-repeat;
+  --vis: initial;
+  z-index: 10;
+}
+.WinPanelRoot--ShowTeamLogo .TeamBG__DefaultLogo {
+  --vis: none;
+}
+.TeamBG__TeamLogo {
+  width: 94px;
+  height: 94px;
+  --ha: center;
+  --va: start;
+  margin-top: -84px;
+  opacity: 1;
+  background-size: contain;
+  background-repeat: no-repeat;
+  z-index: 10;
+  --vis: none;
+  --ish: 0px 0px 1px #000000AA;
+  --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur));
+}
+.WinPanelRoot--ShowTeamLogo .TeamBG__TeamLogo {
+  --vis: initial;
+}
+.WinPanelRoot--CTWin .TeamBG__hrTop {
+  background-image: linear-gradient(270deg, #00000000 0%, #000000cc 20%, #000000ff 50%, #000000cc 80%, #00000000 100%);
+}
+.WinPanelRoot--CTWin .TeamBG__hrBot {
+  background-image: linear-gradient(270deg, #00000000 0%, #000000cc 20%, #000000ff 50%, #000000cc 80%, #00000000 100%);
+}
+.WinPanelRoot--CTWin .TeamBG__Border {
+  background-image: linear-gradient(180deg, #5A7182 0%, #1F2A31 100%);
+}
+.WinPanelRoot--CTWin .TeamBG__MainBG {
+  background-image: linear-gradient(270deg, #0c101300 0%, #18202599 20%, #182025e6 50%, #18202599 80%, #18202500 100%);
+}
+.WinPanelRoot--CTWin .TeamBG__DefaultLogo {
+  background-image: url("ui/images/icons/ct_logo.svg");
+  --ha: center;
+}
+.WinPanelRoot--CTWin .TeamFG__Title {
+  color: #B5D4EE;
+}
+.WinPanelRoot--TWin .TeamBG__hrTop {
+  background-image: linear-gradient(270deg, #5A4C2F00 0%, #5A4C2F00 20%, #5A4C2F45 50%, #5A4C2F00 80%, #5A4C2F00 100%);
+}
+.WinPanelRoot--TWin .TeamBG__hrBot {
+  background-image: linear-gradient(270deg, #00000000 0%, #000000cc 20%, #000000ff 50%, #000000cc 80%, #00000000 100%);
+}
+.WinPanelRoot--TWin .TeamBG__MainBG {
+  background-image: linear-gradient(270deg, #261A0900 0%, #2d231599 20%, #2d2315e6 50%, #2d231599 80%, #261A0900 100%);
+}
+.WinPanelRoot--TWin .TeamBG__DefaultLogo {
+  background-image: url("ui/images/icons/t_logo.svg");
+  --ha: center;
+}
+.WinPanelRoot--TWin .TeamFG__Title {
+  color: #EAD18A;
+}
+.WinPanelRoot--Draw .TeamBG__Border {
+  background-image: linear-gradient(180deg, #5A7182 0%, #1F2A31 100%);
+}
+.WinPanelRoot--Draw .TeamBG__MainBG {
+  background-image: linear-gradient(270deg, #00000000 0%, #00000099 20%, #000000e6 50%, #00000099 80%, #00000000 100%);
+}
+.WinPanelRoot--SurvivalVictory.WinPanelRoot--Draw .TeamBG__MainBG, .WinPanelRoot--SurvivalDeath.WinPanelRoot--Draw .TeamBG__MainBG {
+  background-image: linear-gradient(270deg, #56492200 0%, #56492299 20%, #564922e6 50%, #56492299 80%, #56492200 100%);
+}
+.WinPanelRoot--Draw .TeamBG__DefaultLogo {
+  --vis: none;
+}
+.TeamFG {
+  width: 100%;
+  height: 100%;
+}
+.TeamFG__Title {
+  width: 100%;
+  --va: start;
+  font-weight: 700;
+  font-size: 26px;
+  color: #dadada;
+  letter-spacing: 0.5px;
+  text-align: center;
+  --y: 6px;
+}
+.WinPanelRoot--SurvivalVictory .TeamFG__Title, .WinPanelRoot--SurvivalDeath .TeamFG__Title {
+  font-size: 46px;
+  color: #ffffff;
+}
+.TeamFG__Surrender {
+  --y: 34px;
+  width: 100%;
+  font-size: 16px;
+  color: white;
+  letter-spacing: 0px;
+  text-align: center;
+  --va: start;
+}
+.WinPanelGunGame {
+  width: 100%;
+  height: 100%;
+  --vis: none;
+}
+.WinPanelRoot--GunGame .WinPanelGunGame {
+  --vis: initial;
+}
+.GunGameBG {
+  width: 100%;
+  height: 100%;
+  opacity: 0.98;
+}
+.GunGameBG__Border {
+  width: 100%;
+  height: 100%;
+  padding: 3px;
+  background-image: linear-gradient(180deg, #5A7182 0%, #1F2A31 100%);
+}
+.GunGameBG__MainBG {
+  width: 100%;
+  height: 100%;
+  background-image: linear-gradient(270deg, #00000000 0%, #000000cc 20%, #000000ff 50%, #000000cc 80%, #00000000 100%);
+}
+.GunGameBG__TitleBG {
+  width: 100%;
+  height: 39px;
+  --y: 4px;
+  background-image: linear-gradient(270deg, #00000000 0%, #000000cc 20%, #000000ff 50%, #000000cc 80%, #00000000 100%);
+}
+.GunGameFG {
+  width: 100%;
+  height: 100%;
+}
+.GunGameFG__Title {
+  width: 100%;
+  --va: start;
+  font-weight: 700;
+  font-size: 30px;
+  color: #a7a7a7;
+  letter-spacing: 0.5px;
+  text-align: center;
+  --y: 6px;
+}
+.MVP_content {
+  --va: end;
+  --ha: center;
+  --vis: initial;
+  margin-bottom: 6px;
+}
+.MVP {
+  --disp: flex;
+  flex-direction: row;
+  --flow: row;
+  width: auto;
+  --ha: center;
+  --va: center;
+}
+.MVP--Hidden {
+  --vis: none;
+}
+.MVP__Layout--Hidden {
+  --vis: none;
+}
+.MVP__Layout--Right {
+  width: auto;
+}
+.MVP__Winner {
+  width: auto;
+  --disp: flex;
+  flex-direction: row;
+  --flow: row;
+}
+.MVP__WinnerStar {
+  height: 16px;
+  --va: center;
+  margin: 0px 2px 3px 0px;
+}
+.WinPanelRoot--SurvivalVictory .MVP__WinnerStar, .WinPanelRoot--SurvivalDeath .MVP__WinnerStar, .WinPanelRoot--GunGame .MVP__WinnerStar {
+  --vis: none;
+}
+.MVP__WinnerName {
+  --va: center;
+  padding-left: 2px;
+  font-size: 18px;
+  font-weight: 400;
+  color: #ffffff;
+}
+.WinPanelRoot--SurvivalVictory .MVP__WinnerName, .WinPanelRoot--SurvivalDeath .MVP__WinnerName {
+  font-size: 34px;
+  color: #ffffff;
+}
+.WinPanelRoot--GunGame .MVP__WinnerName {
+  color: #ffffff;
+}
+.MVP__Avatar {
+  width: 32px;
+  height: 32px;
+  --va: center;
+  margin-right: 8px;
+  background-image: linear-gradient(180deg, #6d6d6d 0%, #464646 100%);
+}
+.MVP__Avatar .AvatarImage {
+  padding: 2px;
+}
+.MVP__Avatar--ExtraMargin {
+  margin-left: 10px;
+  margin-right: 10px;
+}
+.MVP__AvatarText {
+  --va: center;
+  font-size: 20px;
+  font-weight: 700;
+  color: #999999;
+}
+.MVP__MusicKit {
+  --disp: flex;
+  flex-direction: row;
+  --flow: row;
+  width: auto;
+  --va: center;
+}
+.WinPanelRoot--SurvivalVictory .MVP__MusicKit, .WinPanelRoot--SurvivalDeath .MVP__MusicKit, .MVP__MusicKit--Hidden {
+  --vis: none;
+}
+.MVP__MusicKitAnim {
+  --vis: none;
+  --disp: flex;
+  flex-direction: row;
+  --flow: row;
+  width: auto;
+  --va: center;
+  margin-left: 20px;
+}
+.MVP__MusicKitAnim--Scroll {
+  animation-name: MusicKitScrollAnim;
+  animation-duration: 0.0s;
+  animation-timing-function: linear;
+  animation-iteration-count: 1;
+}
+.MVP__MusicKitIcon {
+  width: auto;
+  height: 30px;
+  --va: center;
+  margin-left: 15px;
+}
+.MVP__MusicKitText {
+  font-size: 18px;
+  color: #ffffff;
+  --va: center;
+  text-overflow: clip;
+  padding-left: 4px;
+}
+.MVP__MusicKitName {
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+  max-width: 400px;
+}
+.MVP__MusicKitInfoText {
+  --vis: none;
+  width: auto;
+  font-size: 18px;
+  color: #ffffff;
+  --va: center;
+}
+.MVP__MusicKitText--Hidden {
+  --vis: none;
+}
+.MVP__MusicKitText--AnimFadeOut {
+  opacity: 0.0;
+  animation-name: MusicKitFadeOutAnim;
+  animation-duration: 0.0s;
+  animation-timing-function: linear;
+  animation-iteration-count: 1;
+  width: auto;
+}
+.MVP__MusicKitText--AnimFadeIn {
+  opacity: 1.0;
+  animation-name: MusicKitFadeInAnim;
+  animation-duration: 0.0s;
+  animation-timing-function: linear;
+  animation-iteration-count: 1;
+}
+.MVP__GunGameAvatars {
+  --disp: flex;
+  flex-direction: row;
+  --flow: row;
+  --va: center;
+  margin-left: 10px;
+}
+.MVP__GunGameAvatars--Hidden {
+  --vis: none;
+}
+.MVP__GunGameAvatars--ScrollAnim {
+  opacity: 1.0;
+  animation-name: AvatarScrollAnim;
+  animation-duration: 1.0s;
+  animation-timing-function: linear;
+  animation-iteration-count: 1;
+}
+.Medals {
+  --ha: center;
+  --disp: flex;
+  flex-direction: row;
+  --flow: row;
+}
+.Medals__Icon {
+  height: 56px;
+  margin-right: 10px;
+}
+.Medals__Icon--Hidden {
+  --vis: none;
+}
+.Medals__Icon--Anim {
+  opacity: 1.0;
+  animation-name: MedalsIconAnim;
+  animation-duration: 0.8s;
+  animation-delay: 0.1s;
+  animation-timing-function: linear;
+  animation-iteration-count: 1;
+}
+.MedalStats {
+  width: 100%;
+  background-image: linear-gradient(270deg, #00000000 0%, #00000099 20%, #000000e6 50%, #00000099 80%, #00000000 100%);
+  padding: 5px;
+  --disp: flex;
+  flex-direction: row;
+  --flow: row;
+}
+.MedalStats__Icon {
+  height: 30px;
+  margin-right: 20px;
+}
+.MedalStats__Text {
+  font-size: 20px;
+  font-weight: 400;
+  color: white;
+}
+.RankUp {
+  background-image: linear-gradient(270deg, #00000000 0%, #00000099 20%, #000000e6 50%, #00000099 80%, #00000000 100%);
+  padding: 15px 5px 15px 40px;
+}
+.RankUp__Text {
+  font-size: 22px;
+  font-weight: 400;
+  --vis: none;
+}
+.RankUp__Text--Bold {
+  font-weight: 700;
+}
+.RankUp__Text--Show, .RankUp--SingleRank .RankUp__Text--SingleRank, .RankUp--Coin .RankUp__Text--Coin, .RankUp--MultiRank .RankUp__Text--MultiRank {
+  --vis: initial;
+}
+.GunGameExtra {
+  background-image: linear-gradient(270deg, #00000000 0%, #00000080 30%, #000000a6 50%, #00000080 70%, #00000000 100%);
+  padding: 5px;
+}
+.GunGameExtra__Center {
+  --disp: flex;
+  flex-direction: row;
+  --flow: row;
+  --ha: center;
+}
+.GunGameExtra__Text {
+  font-size: 18px;
+  font-weight: 400;
+}
+.GunGameExtra__Text--Bold {
+  font-weight: 700;
+}
+.GunGameExtra__Icon {
+  --wash: rgba(255, 255, 255, 1);
+  --washtext: rgba(255, 255, 255, 1);
+  padding: 5px;
+}
+.survival-winner-container {
+  --vis: none;
+  height: 100%;
+  width: 100%;
+}
+.WinPanelRoot--SurvivalVictory .survival-winner-container, .WinPanelRoot--SurvivalDeath .survival-winner-container {
+  --vis: initial;
+}
+.survival-winner {
+  width: 512px;
+  height: 512px;
+  --ha: center;
+  --va: center;
+  transform-origin: 50% 50%;
+  background-color: rgba(0, 0, 0, 0.95);
+  mask-image: url("ui/images/masks/survival-eom.png");
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+}
+.survival-winner__movie {
+  width: 500px;
+  height: 500px;
+  --ha: center;
+  --va: center;
+  opacity: 1;
+  transition-delay: 1.25s;
+  transition-property: opacity;
+  transition-duration: .25s;
+  transition-timing-function: ease-in;
+}
+.survival-winner__movie--fadeout {
+  opacity: 0;
+}
+#id-survival-border-1, #id-survival-border-2, #id-survival-border-3, #id-survival-border-4 {
+  --vis: none;
+}
+.survival-winner--placement-1 #id-survival-border-1 {
+  --vis: initial;
+}
+.survival-winner--placement-2 #id-survival-border-2 {
+  --vis: initial;
+}
+.survival-winner--placement-3 #id-survival-border-3 {
+  --vis: initial;
+}
+.survival-winner--placement-4 #id-survival-border-4 {
+  --vis: initial;
+}
+.survival-winner__ring {
+  width: 400px;
+  height: 400px;
+  --ha: center;
+  --va: center;
+  transform: scale3d( 1, 1, 1 );
+  border-radius: 50%;
+  border: 3px solid white;
+  --blur: 2px;
+  mix-blend-mode: screen;
+  opacity: 0;
+  --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur));
+}
+.survival-winner__ring--flash {
+  animation-name: survival-eom-flash;
+  animation-delay: 0.50s;
+  animation-duration: .4s;
+  animation-timing-function: ease-in;
+  animation-iteration-count: 1;
+  animation-fill-mode: both;
+}
+.survival-winner__data {
+  --disp: flex;
+  flex-direction: column;
+  --flow: column;
+  --ha: center;
+  --va: center;
+}
+.survival-winner__text-large {
+  --ha: center;
+  text-align: center;
+  font-size: 32px;
+  font-weight: 500;
+  text-transform: uppercase;
+  mix-blend-mode: screen;
+  max-width: 350px;
+  text-overflow: clip;
+}
+.survival-winner__text-small {
+  --ha: center;
+  text-align: center;
+  font-size: 20px;
+  font-weight: 500;
+  text-transform: none;
+  mix-blend-mode: screen;
+  max-width: 350px;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  height: 32px;
+}
+.survival-winner--placement-1 .survival-winner__text-large, .survival-winner--placement-1 .survival-winner__text-small {
+  color: #f5f3ba;
+}
+.survival-winner--placement-1 .survival-winner__text-large {
+  text-shadow: 0px 0px 6px #bdbb8f;
+}
+.survival-winner--placement-2 .survival-winner__text-large, .survival-winner--placement-2 .survival-winner__text-small {
+  color: #c4c1b5;
+}
+.survival-winner--placement-2 .survival-winner__text-large {
+  text-shadow: 0px 0px 6px #8d8c83;
+}
+.survival-winner--placement-3 .survival-winner__text-large, .survival-winner--placement-3 .survival-winner__text-small {
+  color: #ab836e;
+}
+.survival-winner--placement-3 .survival-winner__text-large {
+  text-shadow: 0px 0px 6px #816352;
+}
+.survival-winner--placement-4 .survival-winner__text-large, .survival-winner--placement-4 .survival-winner__text-small {
+  color: #b12b2b;
+}
+.survival-winner--placement-4 .survival-winner__text-large {
+  text-shadow: 0px 0px 6px #7e1f1f;
+}
+.survival-winner__avatar {
+  width: 154px;
+  height: 154px;
+  --ha: center;
+  mask-image: url("ui/images/masks/hex.png");
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+}
+.survival-winner--placement-1 .survival-winner__avatar-bg {
+  width: 158px;
+  height: 158px;
+  background-image: linear-gradient(180deg, #f5f3ba 0%, #afad6b 100%);
+  mask-image: url("ui/images/masks/hex.png");
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+}
+.survival-winner--placement-2 .survival-winner__avatar-bg {
+  width: 158px;
+  height: 158px;
+  background-image: linear-gradient(180deg, #afada2 0%, #757570 100%);
+  mask-image: url("ui/images/masks/hex.png");
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+}
+.survival-winner--placement-3 .survival-winner__avatar-bg {
+  width: 158px;
+  height: 158px;
+  background-image: linear-gradient(180deg, #ab836e 0%, #856452 100%);
+  mask-image: url("ui/images/masks/hex.png");
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+}
+.survival-winner--placement-4 .survival-winner__avatar-bg {
+  width: 158px;
+  height: 158px;
+  background-image: linear-gradient(180deg, #da3d3d 0%, #741717 100%);
+  mask-image: url("ui/images/masks/hex.png");
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+}
+#id-survival-avatar-container {
+  opacity: 0;
+  transition-property: opacity;
+  transition-delay: .80s;
+  transition-duration: 0.1s;
+  transition-timing-function: ease-in-out;
+}
+#id-survival-avatar-container.reveal {
+  opacity: 1;
+}
+.survival-winner--reveal {
+  animation-name: survival-eom-enter, survival-eom-shrink;
+  animation-duration: .75s, 1s;
+  animation-delay: 0s, 5s;
+  animation-timing-function: ease-in;
+  animation-iteration-count: 1;
+  animation-fill-mode: both;
+}
+.survival-winner--shrink {
+  animation-name: survival-eom-shrink;
+  animation-duration: 1s;
+  animation-delay: 5s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: 1;
+}
+/*@keyframes*/
+@keyframes WinPanelRootShowAnim {
+  0% { opacity: 0.0; }
+  100% { opacity: 1.0; }
+}
+@keyframes WinPanelRootShowAnimSurvival {
+  0% { transform: Scale3d( 3.0, 3.0, 3.0 ) translateY( 500px ); opacity: 0.0; }
+  20% { opacity: 1.0; }
+  100% { transform: Scale3d( 1, 1, 1 ) translateY( 0px ); opacity: 1.0; }
+}
+@keyframes WinPanelRootHideAnim {
+  0% { opacity: 1.0; }
+  100% { opacity: 0.0; }
+}
+@keyframes WinPanelRowAnim {
+  0% { opacity: 0.0; transform: translateY( 300px ); }
+  100% { opacity: 1.0; transform: translateY( 0px ); }
+}
+@keyframes MusicKitScrollAnim {
+  0% { opacity: 0.0; transform: translateX( -300px ); }
+  25% { opacity: 1.0; transform: translateX( 0px ); }
+  100% { opacity: 1.0; transform: translateX( 0px ); }
+}
+@keyframes MusicKitFadeOutAnim {
+  0% { opacity: 1.0; }
+  68% { opacity: 1.0; }
+  86% { opacity: 0.0; }
+  100% { opacity: 0.0; }
+}
+@keyframes MusicKitFadeInAnim {
+  0% { opacity: 0.0; }
+  86% { opacity: 0.0; }
+  100% { opacity: 1.0; }
+}
+@keyframes AvatarScrollAnim {
+  0% { opacity: 0.0; transform: translateX( -200px ); }
+  50% { opacity: 0.0; transform: translateX( -200px ); }
+  100% { opacity: 1.0; transform: translateX( 0px ); }
+}
+@keyframes MedalsIconAnim {
+  0% { opacity: 0.0; --br: 1.0; --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur)); }
+  33% { opacity: 1.0; --br: 1.0; --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur)); }
+  66% { opacity: 1.0; --br: 4.0; --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur)); }
+  100% { opacity: 1.0; --br: 1.0; --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur)); }
+}
+@keyframes survival-eom-flash {
+  0% { transform: scale3d( 1, 1, 1 ); opacity: 0; }
+  1% { transform: scale3d( 1, 1, 1 ); opacity: 1; }
+  100% { transform: scale3d( 1.8, 1.8, 1.8 ); opacity: 0; }
+}
+@keyframes survival-eom-enter {
+  0% { transform: scale3d( 3, 3, 3 ); opacity: 0; }
+  80% { transform: scale3d( 1, 1, 1 ); opacity: 1; --br: 1; --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur)); }
+  90% { transform: scale3d( 1.015, 1.015, 1.015 ); --br: 50; --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur)); }
+  100% { transform: scale3d( 1, 1, 1 ); --br: 1.0; --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur)); }
+}
+@keyframes survival-eom-shrink {
+  0% { transform: scale3d( 1, 1, 1 ); }
+  100% { transform: scale3d( .5, .5, .5 ) translatey( -300px ); }
+}

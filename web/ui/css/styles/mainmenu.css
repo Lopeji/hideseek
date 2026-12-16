@@ -1,0 +1,772 @@
+/* converted by tools/export_ui.py from panorama/styles/mainmenu.css */
+p-csgomainmenu, #MainMenuInput, #MainMenuCore, #MainMenuForeground, #MainMenuBackground, #TooltipManager, #ContextMenuManager, #PopupManager, #ItemPreviewDebugManager, .MainMenuBackground-Cloud, .MainMenu-FullscreenPanel, #MainMenuFriendsAndParty, .MainMenuContainer, #MainMenuVanityParent {
+  width: 100%;
+  height: 100%;
+}
+#MainMenuCore, #MainMenuBackground {
+  --blur: 8px;
+  mix-blend-mode: normal;
+  --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur));
+}
+p-csgomainmenu.PopupBackgroundBlur #MainMenuCore {
+  --blur: 0px;
+  --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur));
+}
+#MainMenuInput {
+  transition-property: --blur;
+  transition-duration: .15s;
+  transition-timing-function: ease-in-out;
+}
+p-csgomainmenu.PopupBackgroundBlur #MainMenuInput {
+  --blur: 4px;
+  --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur));
+}
+#MainMenuFullScreenBlackCoverPlaque {
+  width: 100%;
+  height: 100%;
+  background-color: black;
+  color: black;
+}
+.MainMenuContainer {
+  --disp: flex;
+  flex-direction: column;
+  --flow: column;
+  opacity: 0;
+  transition-property: opacity;
+  transition-duration: 2s;
+  transition-timing-function: ease-in-out;
+}
+.MainMenuContainer.show {
+  opacity: 1;
+}
+.MainMenuNotification {
+  width: 100%;
+  height: 32px;
+}
+.MainMenuNotification.hidden {
+  --vis: none;
+}
+.MainMenuNotification p-label {
+  --ha: center;
+  --va: center;
+  font-size: 20px;
+  font-weight: 500;
+  color: black;
+}
+.MainMenuNotification.NotificationLoggingOn {
+  background-image: linear-gradient(135deg, #0193CD 0%, #66D4E5 25%, #0193CD 50%, #66D4E5 75%, #0193CD 100%);
+  animation-name: NotificationLoggingOnSliderLeftRight;
+  animation-duration: 3s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+.MainMenuNotification.NotificationLoggingOn p-label {
+  color: white;
+}
+.MainMenuNotification.NotificationRed {
+  background-color: #BE0000;
+}
+.MainMenuNotification.NotificationYellow {
+  background-color: #E1C111;
+}
+.MainMenuNotification.NotificationGreen {
+  background-color: #91AF49;
+}
+#MainMenuBackground {
+  --ha: center;
+  --va: center;
+  --br: 1;
+  transition-property: --br;
+  transition-duration: .25s;
+  transition-timing-function: ease-in-out;
+  --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur));
+}
+.mainmenu-movie {
+  width: 1920px;
+  height: 1080px;
+  overflow: visible;
+}
+.AspectRatio4x3 .mainmenu-movie, .AspectRatio5x4 .mainmenu-movie {
+  transform: translateX( -17% );
+  overflow: visible;
+}
+.AspectRatio16x10 .mainmenu-movie {
+  transform: translateX( -10% );
+  overflow: visible;
+}
+.AspectRatio21x9 .mainmenu-movie {
+  width: 2520px;
+  height: 1080px;
+  transform: scaleY( 1.3 ) translateY( -15% );
+  overflow: visible;
+}
+.mainmenu-vanity {
+  --ha: end;
+  width: 1400px;
+  height: 1080px;
+  opacity: 1;
+  z-index: 1;
+  overflow: visible;
+}
+#VanityControls {
+  opacity: 0.5;
+  --va: end;
+  --ha: center;
+  --disp: flex;
+  flex-direction: row;
+  --flow: row;
+  margin-left: 300px;
+  margin-bottom: 14px;
+  transition-property: opacity, --br;
+  transition-duration: 0.25s;
+  transition-timing-function: ease-in-out;
+}
+#VanityControls:hover {
+  opacity: 1;
+}
+#VanityControls p-button {
+  --va: center;
+  --br: 0.5;
+  width: 60px;
+  background-color: #404040ff;
+  border-radius: 10px;
+  padding: 10px;
+  margin: 10px;
+  transition-property: --br, opacity;
+  transition-duration: .25s;
+  transition-timing-function: ease-in-out;
+  --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur));
+}
+#VanityControls p-button.hidden {
+  --vis: none;
+}
+#VanityControls p-button p-image {
+  --va: center;
+  --ha: center;
+}
+#VanityControls p-button:hover {
+  --br: 2;
+  --va: center;
+  --wash: rgba(255, 255, 255, 1);
+  --washtext: rgba(255, 255, 255, 1);
+  --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur));
+}
+#id-mainmenu-vanity-hover {
+  width: 300px;
+  height: 800px;
+  --va: center;
+  --ha: center;
+  --x: 0px;
+  --y: 100px;
+}
+#VanityControls.pulse-vanity-controls {
+  --br: 2;
+  opacity: 1;
+  --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur));
+}
+.AspectRatio16x10 .mainmenu-vanity {
+  transform: translateX(10%) translateY(0);
+}
+.AspectRatio16x9 .mainmenu-vanity {
+  transform: translateX(8%) translateY(0);
+}
+.AspectRatio21x9 .mainmenu-vanity {
+  transform: translateX(0%) translateY(0);
+}
+.mainmenu-vanity {
+  transform: translateX(22%) translateY(0);
+  width: 1200px;
+}
+.AspectRatio4x3 .mainmenu-vanity {
+  transform: translateX(17%) translateY(0);
+  width: 1200px;
+}
+#JsMainmenu_Vanity.hidden {
+  opacity: 0;
+}
+.mainmenu-vanity__vignette {
+  width: 100%;
+  height: 25%;
+  --va: end;
+  background-image: linear-gradient(0deg, #000000DD 0%, #00000000 100%);
+  z-index: 2;
+}
+.mainmenu-vanity__settings {
+  --ha: start;
+  --va: end;
+  height: 96px;
+  z-index: 2;
+  margin-left: 32px;
+}
+.mainmenu-panel {
+  width: 100%;
+  padding-right: 96px;
+  height: 100%;
+  --disp: flex;
+  flex-direction: row;
+  --flow: row;
+  opacity: 1;
+  transform: translatex( 0px );
+  transition-property: opacity, --blur, transform;
+  transition-duration: .25s;
+  transition-timing-function: ease-in-out;
+}
+.mainmenu-panel--Hide {
+  opacity: 0;
+  transform: translatex( 200px );
+  transition-property: opacity, --blur, transform;
+  transition-duration: .25s;
+  transition-timing-function: ease-in-out;
+}
+.mainmenu-navbar-container {
+  width: 96px;
+  height: 100%;
+  z-index: 2;
+  border-right: 1px solid rgba(212, 212, 212, 0.05);
+}
+.mainmenu-navbar {
+  --disp: flex;
+  flex-direction: column;
+  --flow: column;
+  --ha: center;
+  height: 100%;
+  background-color: rgba(40, 40, 40, 0.3);
+}
+.mainmenu-navbar .RadioBox {
+  --vis: none;
+}
+.mainmenu-navbar--title-only {
+  margin-left: 64px;
+  width: 100%;
+}
+.mainmenu-navbar .horizontal-separator {
+  width: 50%;
+}
+.mainmenu-navbar__btn-small {
+  width: 96px;
+  height: 96px;
+  --ha: center;
+  --wash: rgba(255, 255, 255, 1);
+  --washtext: rgba(255, 255, 255, 1);
+  --disp: grid;
+  transition-property: --wash;
+  transition-duration: .25s;
+  transition-timing-function: ease-in-out;
+}
+.mainmenu-navbar__btn-play {
+  width: 96px;
+  height: 96px;
+  transition-property: --wash, border;
+  transition-duration: .25s;
+  transition-timing-function: ease-in-out;
+}
+.mainmenu-navbar__btn-home {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.mainmenu-navbar__btn-play p-image {
+  --ha: center;
+  --va: center;
+}
+.mainmenu-navbar__btn-small--hidden, .MainMenuRootPanel--PauseMenuMode .PauseMenuModeOnly.mainmenu-navbar__btn-small--hidden, .MainMenuModeOnly.mainmenu-navbar__btn-small--hidden {
+  --vis: none;
+}
+.mainmenu-navbar__btn-small p-image {
+  margin: 0px 0px 0px 0px;
+  --ha: center;
+  --va: center;
+}
+.mainmenu-navbar__btn-small[selected] p-image, .mainmenu-navbar__btn-small:not([disabled]):hover p-image, .mainmenu-navbar__btn-small:not([disabled]):hover p-image, .chat-panel[selected] .chat-panel-icon p-image, .mainmenu-navbar__btn-play[selected] p-image {
+  --wash: rgba(24, 24, 24, 1);
+  --washtext: rgba(24, 24, 24, 1);
+  background-color: none;
+  box-shadow: none;
+  transition-property: --wash, background-color, --br;
+  transition-duration: .25s;
+  transition-timing-function: ease-in-out;
+}
+.mainmenu-navbar__btn-small.colored-icon[selected] p-image, .mainmenu-navbar__btn-small.colored-icon:not([disabled]):hover p-image, .mainmenu-navbar__btn-small.colored-icon:not([disabled]):hover p-image {
+  --br: .3;
+  --wash: none;
+  --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur));
+}
+.mainmenu-navbar__btn-play[selected] {
+  background-color: none;
+  box-shadow: none;
+  transition-duration: .25s;
+  transition-timing-function: ease-in-out;
+}
+.mainmenu-navbar__btn-small[disabled] {
+  --wash: rgba(90, 90, 90, 1.0);
+  --washtext: rgba(90, 90, 90, 1);
+}
+.mainmenu-sidebar {
+  --disp: flex;
+  flex-direction: row-reverse;
+  --flow: row-reverse;
+  --ha: end;
+  width: auto;
+  height: 100%;
+  --x: 0px;
+  --y: 0px;
+  z-index: 3;
+  transition-property: translate;
+  transition-duration: .25s;
+  transition-timing-function: ease-in-out;
+}
+.mainmenu-sidebar:hover {
+  height: 100%;
+}
+.mainmenu-sidebar--minimized {
+  --x: 288px;
+  --y: 0px;
+  transition-property: translate;
+  transition-duration: .25s;
+  transition-timing-function: ease-in-out;
+}
+.mainmenu-sidebar--hidden {
+  --x: 400px;
+  --y: 0px;
+  transition-property: translate;
+  transition-duration: .25s;
+  transition-timing-function: ease-in-out;
+}
+#mainmenu-sidebar__blur-target {
+  width: 384px;
+  height: 100%;
+  opacity: .99;
+  background-color: rgba(40, 40, 40, 0.3);
+}
+.mainmenu-sidebar__seperator {
+  --ha: start;
+  width: 8px;
+  height: 100%;
+  background-image: linear-gradient(270deg, #00000066 0%, #00000000 100%);
+}
+.mainmenu-sidebar__seperator--nav {
+  --ha: end;
+}
+.mainmenu-sidebar__container {
+  --disp: flex;
+  flex-direction: column;
+  --flow: column;
+}
+.mainmenu-sidebar-fullscreen {
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+.mainmenu-content {
+  --ha: start;
+  --va: end;
+  width: 100%;
+  height: 100%;
+  --x: 0px;
+  --y: 0px;
+  --vis: initial;
+  margin-left: 0px;
+  transition-property: translate, clip, height;
+  transition-duration: .25s;
+  transition-timing-function: ease-in-out;
+}
+.mainmenu-content--offscreen {
+  --x: -100%;
+  --y: 0%;
+  transition-property: translate, clip;
+  transition-duration: .25s;
+  transition-timing-function: ease-in-out;
+}
+.mainmenu-content__blur {
+  height: 100%;
+  width: 100%;
+}
+#mainmenu-content__blur-target, #mainmenu-inspect__blur-target {
+  background-color: rgba(40, 40, 40, 0.3);
+  opacity: .9;
+  width: 100%;
+  height: 100%;
+  --va: end;
+}
+#loadingscreen__blur-target {
+  height: 100%;
+  width: 100%;
+  opacity: .9;
+  background-color: rgba(40, 40, 40, 0.3);
+}
+.mainmenu-content__container {
+  --disp: flex;
+  flex-direction: column;
+  --flow: column;
+  width: 100%;
+  height: 100%;
+  opacity: 1;
+  transform: translatex( 0% );
+  padding-right: 96px;
+  padding-left: 96px;
+  transition-property: opacity, transform;
+  transition-duration: .25s;
+  transition-timing-function: ease-in-out;
+}
+.mainmenu-content__container--nopadding {
+  padding-right: 0px;
+  padding-left: 0px;
+  transition-property: none;
+  transition-duration: 0.0s;
+}
+p-csgoendofmatch.mainmenu-content__container {
+  padding-right: 0px;
+  padding-left: 0px;
+}
+.mainmenu-content__container--inspect {
+  padding-right: 0px;
+  padding-left: 0px;
+}
+.mainmenu-content__container p-verticalscrollbar {
+  margin-right: 16px;
+}
+.mainmenu-content--hidden {
+  opacity: 0;
+  transform: translatex( -100% );
+  transition-property: opacity, transform;
+  transition-duration: .25s;
+  transition-timing-function: ease-in-out;
+}
+.mainmenu-content--popuptab {
+  transform: translatey( 0% );
+  height: 100%;
+  width: 100%;
+  margin: 0px;
+  padding: 0px;
+  background-color: rgba(0, 0, 0, 0);
+}
+.mainmenu-content--popuptab.mainmenu-content--hidden {
+  opacity: 0;
+  transform: translatey( 100% );
+  transition-property: opacity, transform;
+  transition-duration: .25s;
+  transition-timing-function: ease-in-out;
+}
+.mainmenu-content--popuptab__title {
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 20px;
+  color: white;
+  --va: center;
+  font-family: Stratum2, "Noto Sans";
+}
+.mainmenu-content--shrunk {
+  height: 984px;
+  transition-property: height;
+  transition-duration: .25s;
+  transition-timing-function: ease-in-out;
+}
+.mainmenu-content__background-color {
+  background-color: rgba(20, 20, 20, 0.4);
+  transition-property: background-color;
+  transition-duration: .25s;
+}
+.mainmenu-content__background-color--dark {
+  background-color: rgba( 20, 20, 20, 0.6 );
+  transition-property: background-color;
+  transition-duration: .25s;
+}
+.mainmenu_news_container {
+  width: 720px;
+  height: 100%;
+  margin: 24px 0px 24px 128px;
+  --x: 0px;
+  --y: 0px;
+  transform: scale3d( 1, 1, 1 );
+  --disp: flex;
+  flex-direction: column;
+  --flow: column;
+  opacity: 1;
+  --vis: initial;
+  transition-property: opacity, transform, translate;
+  transition-duration: .25s;
+  transition-timing-function: ease-in-out;
+}
+.mainmenu_news_container-movedown {
+  --x: 0px;
+  --y: 96px;
+  transition-property: opacity, transform, translate;
+  transition-duration: .25s;
+  transition-timing-function: ease-in-out;
+}
+.mainmenu_news_container.hidden, .mainmenu_active-mission-container.hidden, .mainmenu_stream_container.hidden {
+  opacity: 0;
+  transform: scale3d( .5, .5, 5 );
+  transition-property: opacity, transform;
+  transition-duration: .25s;
+  transition-timing-function: ease-in-out;
+}
+.mainmenu_active-mission-container {
+  background-color: rgba(0, 0, 0, 0.90);
+  margin-left: 128px;
+  margin-top: 32px;
+  transition-property: opacity, transform;
+  transition-duration: .25s;
+  transition-timing-function: ease-in-out;
+}
+.mainmenu_stream_container {
+  z-index: 5;
+  width: auto;
+  height: auto;
+  --ha: center;
+  --va: center;
+  box-shadow: #000000 0px 0px 15px 0px;
+  transition-property: translate, height, width;
+  transition-duration: .25s;
+  transition-timing-function: ease-in-out;
+}
+.mainmenu_stream_container.minimize_stream {
+  --y: 0%;
+  margin-bottom: 24px;
+  margin-left: 864px;
+  --ha: start;
+  --va: end;
+  box-shadow: #00000000 0px 0px 0px 0px;
+  transition-property: translate, height, width;
+  transition-duration: .25s;
+  transition-timing-function: ease-in-out;
+}
+.content-navbar {
+  --disp: flex;
+  flex-direction: row;
+  --flow: row;
+  padding: 0px 0px 0px 32px;
+  height: 96px;
+  width: 100%;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.content-navbar--short {
+  height: 64px;
+}
+.content-navbar--dropdown {
+  padding-left: 18px;
+  --va: center;
+}
+.content-navbar--dropdown p-dropdown {
+  min-width: 300px;
+  background-image: linear-gradient(270deg, #00000000 0%, #00000030 0%, #00000030 100%);
+}
+.content-navbar__title {
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 32px;
+  color: grey;
+  --va: center;
+  mix-blend-mode: plus-lighter;
+  font-family: Stratum2, "Noto Sans";
+}
+.content-navbar__tabs {
+  --disp: flex;
+  flex-direction: row;
+  --flow: row;
+  width: auto;
+  --va: center;
+}
+.content-navbar__tabs p-radiobutton, .content-navbar__tabs p-dropdown, .content-navbar__tabs p-togglebutton, .content-navbar__tabs p-textbutton, .content-navbar__tabs p-button {
+  margin: 0px 28px 0px 0px;
+  width: auto;
+  height: 96px;
+  --ha: center;
+  --va: center;
+  background-image: linear-gradient(0deg, white 0%, #ffffff00 0%, #ffffff00 100%);
+  --disp: flex;
+  flex-direction: row;
+  --flow: row;
+}
+.content-navbar p-radiobutton p-label, p-textbutton p-label, p-togglebutton p-label, .content-navbar p-button p-label {
+  font-size: 20px;
+  font-weight: 500;
+  color: white;
+  margin-left: 8px;
+  font-family: Stratum2, "Noto Sans";
+}
+.content-navbar__tabs--small p-radiobutton, .content-navbar__tabs--small p-dropdown, .content-navbar__tabs--small p-togglebutton, .content-navbar__tabs--small p-textbutton, .content-navbar__tabs--small p-button {
+  height: 64px;
+}
+.content-navbar__tabs--small p-image {
+  height: 18px;
+  width: 18px;
+}
+.content-navbar__tabs--small p-button p-label, .content-navbar__tabs--small p-radiobutton p-label, .content-navbar__tabs--small p-togglebutton p-label {
+  font-size: 16px;
+  text-transform: none;
+}
+.content-navbar__tabs p-radiobutton:not([disabled]):hover, .content-navbar__tabs p-button:not([disabled]):hover, .content-navbar__tabs p-dropdown:not([disabled]):hover, .news-panel-navbar-btn:not([disabled]):hover {
+  background-image: linear-gradient(0deg, white 0%, white 90%, #ffffff00 100%);
+  transition-property: background-color, --wash;
+  transition-duration: .25s;
+  transition-timing-function: ease-in-out;
+}
+.content-navbar__tabs p-radiobutton[selected], .content-navbar__tabs p-button[selected], .news-panel-navbar-btn[selected] {
+  background-image: linear-gradient(0deg, white 0%, white 90%, #ffffff00 100%);
+  transition-property: background-color, --wash;
+  transition-duration: .25s;
+  transition-timing-function: ease-in-out;
+}
+.content-navbar__tabs p-radiobutton[disabled], .news-panel-navbar-btn[disabled] {
+  --wash: rgba(90, 90, 90, 1.0);
+  --washtext: rgba(90, 90, 90, 1);
+}
+.content-navbar__tabs p-radiobutton[disabled] p-label, .news-panel-navbar-btn[disabled] p-label {
+  font-size: 20px;
+}
+.content-navbar__tabs p-radiobutton p-image {
+  --va: center;
+  aspect-ratio: 1;
+  width: auto;
+  height: 48px;
+  --ish: 2px 2px 2px #000000;
+  --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur));
+}
+p-radiobutton.content-navbar__tabs--small-image p-image, p-button.content-navbar__tabs--small-image p-image {
+  height: 28px;
+  aspect-ratio: 1;
+  width: auto;
+  --va: center;
+  --ish: 0px 0px 0px none;
+  --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur));
+}
+.content-navbar__tabs .RadioBox {
+  --vis: none;
+}
+.content-navbar__extra-buttons {
+  --ha: start;
+  --va: center;
+  --disp: flex;
+  flex-direction: row-reverse;
+  --flow: row-reverse;
+  height: 64px;
+  padding: 0px 16px 0px 0px;
+}
+.content-navbar__extra-buttons .PopupButton {
+  margin: 0px 8px;
+}
+.content-navbar__seperator {
+  height: 1px;
+  width: 100%;
+  opacity: .25;
+  background-color: #ffffff;
+}
+.content-navbar__seperator--dark {
+  height: 1px;
+  width: 100%;
+  opacity: .75;
+  background-color: #3E3E3E;
+}
+.content-controls-actions-bar {
+  background-color: rgba(20, 20, 20, 0.4);
+  width: 100%;
+  height: 96px;
+  padding: 0px 64px;
+  --va: end;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+.Language_schinese .TopBarMenuItem p-label {
+  font-size: 32px;
+}
+.Language_russian .TopBarMenuItem p-label {
+  letter-spacing: 0px;
+}
+.MainMenuModeTrunkOnly {
+  --vis: none;
+}
+.TrunkOnly .MainMenuModeTrunkOnly {
+  --vis: initial;
+}
+.popup-blur {
+  --blur: 6px;
+  --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur));
+}
+.blur-background {
+  --blur: 4px;
+  opacity: 0;
+  --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur));
+}
+.content-navbar__seperator-tournament {
+  --x: 0px;
+  --y: 63.9px;
+}
+.margins {
+  padding-right: 96px;
+}
+.party-search-ping {
+  width: 200%;
+  height: 100%;
+  opacity: 1;
+  --x: 0px;
+  --y: 100px;
+}
+.MainMenuRootPanel--PauseMenuMode .party-search-ping {
+  opacity: 0;
+  --vis: none;
+}
+.party-search-ping.hidden {
+  --vis: none;
+}
+.party-search-ping-circle {
+  width: 96px;
+  height: 96px;
+  --x: 0px;
+  --y: 0px;
+  --va: start;
+  --ha: start;
+  border-radius: 50%;
+  background-image: radial-gradient(ellipse 80% 80% at 50% 50%, rgba(0, 0, 0, 0) 0%, rgba(255, 255, 255, 0.308) 100%);
+  border: 3px solid rgba(255, 255, 255, 0.274);
+  mix-blend-mode: screen;
+}
+.party-search-pulse {
+  animation-name: party-search-loop;
+  animation-duration: 1.5s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+.party-search-pulse-fast {
+  animation-name: party-search-loop-fast;
+  animation-duration: 1.5s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+.MainMenuModeOnly {
+  --vis: initial;
+}
+.MainMenuRootPanel--PauseMenuMode .MainMenuModeOnly {
+  --vis: none;
+}
+.PauseMenuModeOnly {
+  --vis: none;
+}
+.MainMenuRootPanel--PauseMenuMode .PauseMenuModeOnly {
+  --vis: initial;
+}
+.GameClientConnectingToGC #MainMenuNavBarOverwatch {
+  --vis: none;
+}
+.settings-notification {
+  --vis: none;
+}
+.settings-notification.has-new-settings {
+  --vis: initial;
+}
+.fairplay-link {
+  text-decoration: underline;
+}
+/*@keyframes*/
+@keyframes NotificationLoggingOnSliderLeftRight {
+  0% { background-image: linear-gradient(135deg, #0193CD 0%, #66D4E5 25%, #0193CD 50%, #66D4E5 75%, #0193CD 100%); }
+  50% { background-image: linear-gradient(135deg, #66D4E5 0%, #0193CD 25%, #66D4E5 50%, #0193CD 75%, #66D4E5 100%); }
+  100% { background-image: linear-gradient(135deg, #0193CD 0%, #66D4E5 25%, #0193CD 50%, #66D4E5 75%, #0193CD 100%); }
+}
+@keyframes party-search-loop {
+  0% { transform: scale3d( .5, .5, .5 ); opacity: 0; }
+  15% { opacity: 1; }
+  100% { opacity: 0; transform: scale3d( 1.0, 1.0, 1.0 ); --blur: 2.5px; --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur)); }
+}
+@keyframes party-search-loop-fast {
+  0% { transform: scale3d( 0.3, 0.3, 0.3 ); opacity: 0; }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: scale3d( 1, 1, 1); --blur: 2.5px; --filt: brightness(var(--br)) saturate(var(--sat)) contrast(var(--con)) hue-rotate(var(--hue)) drop-shadow(var(--ish)) blur(var(--blur)); }
+}
