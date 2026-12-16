@@ -1,0 +1,50 @@
+/**
+ * @license
+ * @unsurf/cs-movement — Counter-Strike style movement physics
+ * Copyright 2026 unsurf
+ * SPDX-License-Identifier: Apache-2.0
+ */
+import type { StaminaSettings } from '../physics/Stamina/Stamina.types.js';
+import type { PerfSettings } from '../physics/PerfBonus/PerfBonus.types.js';
+export type { StaminaSettings, PerfSettings };
+export interface CrosshairSettings {
+    color: string;
+    size: number;
+    thickness: number;
+    gap: number;
+    outline: boolean;
+    dot: boolean;
+    tStyle: boolean;
+}
+export interface Settings {
+    sensitivity: number;
+    mYaw: number;
+    fov: number;
+    tickRate: number;
+    autobhop: boolean;
+    /** sv_enablebunnyhopping 0 — clamp takeoff speed to 1.1 × maxspeed. */
+    bhopSpeedClamp: boolean;
+    /**
+     * "nopre" (stock CS:GO behavior; false disables Source's always-on ground
+     * clamp, for bhop-assist style play): air-strafe/prestrafe speed gain (see airAccelerate) is left
+     * completely unrestricted — this does NOT cap AirMove. Instead it puts a
+     * hard ceiling on GROUND speed at the player's current max speed: land
+     * with more than that (from prestrafing, an uncapped bhop chain, a
+     * perfect-bhop carry, ...) and walkMove clamps it down the moment you're
+     * grounded and moving under your own power. You can still build wild air
+     * speed for style/tech; you just can't cash it in as a permanent ground
+     * sprint.
+     */
+    noPrestrafe: boolean;
+    airAccelerate: number;
+    runSpeed: number;
+    walkSpeed: number;
+    crouchSpeed: number;
+    showSpeed: boolean;
+    showFps: boolean;
+    showDebug: boolean;
+    viewPunch: boolean;
+    crosshair: CrosshairSettings;
+    stamina: StaminaSettings;
+    perf: PerfSettings;
+}

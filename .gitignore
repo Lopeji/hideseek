@@ -1,0 +1,14 @@
+# Game files and anything derived from them: keep on this machine, never commit
+maps_src/
+assets.7z
+*.7z
+web/maps/*
+!web/maps/index.json
+web/data/
+web/arenas/
+web/models/
+web/sounds/
+web/icons/cs/
+
+__pycache__/
+node_modules/

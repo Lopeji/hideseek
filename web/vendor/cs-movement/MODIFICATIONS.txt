@@ -1,0 +1,7 @@
+Vendored from https://github.com/8liam/cs-movement commit 48f37e5 (Apache-2.0).
+Built with tsc 5.7.3. Modified: src/player/Duck/Duck.config.ts (HULL_DUCK_HEIGHT 54->36, EYE_DUCK 46.04->30).
+Also modified: player/Jump/Jump.config.js (JUMP_HEIGHT 57->45).
+Also modified: settings/Settings.config.js (new settings jumpHeight, duckHeight, eyeDuck, rawInput, defaulting to
+the values above); player/PlayerController.js (ducked hull and eye height come from the settings);
+player/Duck/Duck.js (airborne duck shift from the player's duck height); player/Jump/Jump.js (jump velocity
+from settings.jumpHeight); player/MouseInput/MouseInput.js (no spike filter when settings.rawInput).
