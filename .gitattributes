@@ -1,0 +1,5 @@
+# Keep game files byte-for-byte (core.autocrlf would rewrite their text files)
+game/** -text
+web/maps/** -text
+web/models/** -text
+web/sounds/** -text

@@ -1,0 +1,78 @@
+# What tools/extract_game.py copies into game/csgo. Dependencies (materials, textures, $includemodels) follow.
+# Add a line and rerun `python tools/extract_game.py` when the game needs another file.
+
+# ---- the map (Seek House 2016, Steam Workshop 585629102, by Galactiq), under the name the code uses
+@ C:/Program Files (x86)/Steam/steamapps/common/Counter-Strike Global Offensive/csgo/maps/workshop/585629102/seek_house_2016.bsp maps/seek_house.bsp
+
+# ---- game data: items, sounds by event, surfaces, player movement
+scripts/items/items_game.txt
+scripts/game_sounds*.txt
+scripts/surfaceproperties*.txt
+scripts/soundmixers.txt
+scripts/soundscapes_manifest.txt
+scripts/hudlayout.res
+scripts/hudanimations*.txt
+scripts/mod_textures.txt
+resource/csgo_english.txt
+cfg/config_default.cfg
+
+# ---- items held in first person, and the same items in the world
+models/weapons/v_knife_default_ct.mdl
+models/weapons/v_knife_default_t.mdl
+models/weapons/v_knife_default_ct_inspect.mdl
+models/weapons/v_knife_default_t_inspect.mdl
+models/weapons/v_eq_taser.mdl
+models/weapons/v_healthshot.mdl
+models/weapons/v_bumpmine.mdl
+models/weapons/w_knife_default_ct.mdl
+models/weapons/w_knife_default_t.mdl
+models/weapons/w_knife_default_ct_dropped.mdl
+models/weapons/w_knife_default_t_dropped.mdl
+models/weapons/w_eq_taser.mdl
+models/weapons/w_eq_healthshot.mdl
+models/weapons/w_eq_healthshot_dropped.mdl
+models/weapons/w_eq_bumpmine.mdl
+models/weapons/w_eq_bumpmine_dropped.mdl
+
+# ---- first-person arms: default gloves and the sleeves of the two agents
+models/weapons/v_models/arms/glove_hardknuckle/
+models/weapons/v_models/arms/glove_fingerless/
+models/weapons/v_models/arms/gign/
+models/weapons/v_models/arms/anarchist/
+models/weapons/v_models/arms/bare/
+
+# ---- players: seekers CT (GIGN), hiders T (Phoenix), with their animation sets
+models/player/custom_player/legacy/ctm_gign.mdl
+models/player/custom_player/legacy/tm_phoenix.mdl
+
+# ---- sounds
+sound/weapons/knife/
+sound/weapons/taser/
+sound/items/healthshot*.wav
+sound/items/pickup*.wav
+sound/items/itempickup.wav
+sound/survival/bumpmine*.wav
+sound/player/footsteps/
+sound/player/land*.wav
+sound/player/jumplanding*.wav
+sound/player/damage*.wav
+sound/player/death*.wav
+sound/player/pl_fallpain*.wav
+sound/player/headshot*.wav
+sound/player/kevlar*.wav
+sound/doors/
+sound/physics/wood/
+sound/physics/metal/metal_box_footstep*.wav
+sound/ui/*.wav
+sound/music/valve_csgo_01/
+
+# ---- HUD: fonts and the stock item pictures
+panorama/fonts/stratum2*.vfont
+resource/flash/econ/weapons/base_weapons/weapon_knife*.png
+resource/flash/econ/weapons/base_weapons/weapon_taser.png
+resource/flash/econ/weapons/base_weapons/weapon_healthshot.png
+resource/flash/econ/weapons/base_weapons/weapon_bumpmine.png
+resource/flash/econ/weapons/base_weapons/ct_gloves.png
+resource/flash/econ/weapons/base_weapons/t_gloves.png
+resource/flash/econ/characters/customplayer_ctm_gign*.png
+resource/flash/econ/characters/customplayer_tm_phoenix*.png
