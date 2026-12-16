@@ -1,204 +1,519 @@
-// Heads-up display: timer and alive counts, kill feed and scoreboard; in the CS game also the crosshair,
-// health and item slots. Our own design and icons (web/icons).
-// Player names are untrusted: everything goes into the page through textContent only.
-const FEED_MAX = 5, FEED_MS = 6000;
-const CSS = `
-.hs-top, .hs-feed, .hs-board, .hs-vitals, .hs-slots, .hs-cross, .hs-shade { position: fixed; pointer-events: none; color: #fff; font: 16px system-ui, sans-serif; text-shadow: 0 1px 3px #000; }
-.hs-top { top: 10px; left: 50%; transform: translateX(-50%); text-align: center; white-space: nowrap; }
-.hs-clock { display: flex; gap: 8px; align-items: center; justify-content: center; }
-.hs-timer { font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; padding: 0 12px; }
-.hs-timer:not(:empty) { background: rgba(10,14,18,.6); border-radius: 4px; }
-.hs-count { font-size: 22px; font-weight: 700; min-width: 30px; padding: 2px 6px; border-radius: 4px; }
-.hs-count:empty { display: none; }
-.hs-seekers { background: rgba(196,62,30,.75); }
-.hs-hiders { background: rgba(24,128,132,.75); }
-.hs-role, .hs-left { font-size: 14px; }
-.hs-feed { top: 10px; right: 10px; text-align: right; font-size: 14px; }
-.hs-line { margin-bottom: 4px; }
-.hs-kill { display: flex; gap: 8px; justify-content: flex-end; align-items: center; background: rgba(10,14,18,.6); padding: 3px 10px; border-radius: 3px; }
-.hs-kill.hs-mine { box-shadow: 0 0 0 2px #7ff0c0; }
-.hs-icon { display: inline-block; width: 40px; height: 20px; background: currentColor; -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat; }
-.hs-knife { -webkit-mask-image: url(icons/knife.svg); mask-image: url(icons/knife.svg); }
-.hs-taser { -webkit-mask-image: url(icons/taser.svg); mask-image: url(icons/taser.svg); }
-.hs-healthshot { -webkit-mask-image: url(icons/healthshot.svg); mask-image: url(icons/healthshot.svg); }
-.hs-bumpmine { -webkit-mask-image: url(icons/bumpmine.svg); mask-image: url(icons/bumpmine.svg); }
-.hs-vitals { left: 24px; bottom: 22px; width: 200px; }
-.hs-caption { font-size: 11px; letter-spacing: .18em; opacity: .75; }
-.hs-hp { font-size: 46px; line-height: 1; font-weight: 700; font-variant-numeric: tabular-nums; }
-.hs-bar { height: 5px; margin-top: 4px; background: rgba(0,0,0,.55); }
-.hs-barfill { height: 100%; width: 100%; background: #7ff0c0; }
-.hs-low .hs-hp { color: #ff6b4a; }
-.hs-low .hs-barfill { background: #ff6b4a; }
-.hs-slots { right: 20px; bottom: 20px; display: flex; gap: 6px; }
-.hs-slot { position: relative; width: 84px; padding: 6px 0 4px; text-align: center; background: rgba(10,14,18,.45); border-bottom: 3px solid transparent; opacity: .65; }
-.hs-slot.hs-active { opacity: 1; background: rgba(10,14,18,.75); border-bottom-color: #7ff0c0; }
-.hs-slot.hs-empty .hs-icon, .hs-slot.hs-locked .hs-icon { opacity: .3; }
-.hs-slot.hs-locked { opacity: .3; }
-.hs-key { position: absolute; left: 5px; top: 2px; font-size: 12px; opacity: .7; }
-.hs-num { position: absolute; right: 5px; top: 2px; font-size: 13px; font-weight: 700; }
-.hs-label { font-size: 11px; }
-.hs-slot .hs-bar { height: 3px; margin: 3px 6px 0; }
-.hs-cross { left: 50%; top: 50%; width: 0; height: 0; }
-.hs-arm { position: absolute; background: #5dff7a; box-shadow: 0 0 0 1px rgba(0,0,0,.85); }
-.hs-up { left: -1px; top: -9px; width: 2px; height: 5px; }
-.hs-down { left: -1px; top: 4px; width: 2px; height: 5px; }
-.hs-west { top: -1px; left: -9px; height: 2px; width: 5px; }
-.hs-east { top: -1px; left: 4px; height: 2px; width: 5px; }
-.hs-shade { inset: 0; opacity: 0; transition: opacity .35s; }
-.hs-hurt { box-shadow: inset 0 0 130px 30px rgba(220,30,10,.85); }
-.hs-boost { box-shadow: inset 0 0 110px 14px rgba(60,230,190,.45); }
-.hs-shade.hs-on { opacity: 1; transition: none; }
-.hs-board { top: 18%; left: 50%; transform: translateX(-50%); min-width: 420px; padding: 12px; background: rgba(8,11,15,.85); border-top: 3px solid #7ff0c0; }
-.hs-head, .hs-row { display: grid; grid-template-columns: 1fr 90px 60px 60px; gap: 12px; padding: 2px 4px; }
-.hs-head { font-size: 11px; letter-spacing: .14em; opacity: .65; }
-.hs-me { color: #fd5; }
-.hs-hidden { display: none !important; }
-`;
+// The heads-up display: CS:GO's own Panorama HUD (layout/hud/hud.xml and the panels it holds, from the game files
+// in web/ui, built by panorama.js) driven the way the game's C++ panels drive it: the same classes, dialog
+// variables and snippets. Hide and seek: seekers are the CT side, hiders the T side.
+// The crosshair is drawn by the engine in CS:GO, not by Panorama: crosshairRects() follows cl_crosshair*.
+// Player names are untrusted: they reach the page through textContent only (panorama.js).
+import { createPanorama, clock } from './panorama.js';
 
-export function createHud(document) {
-  const el = (parent, className, text = '') => {
-    const node = document.createElement('div');
-    node.className = className;
-    node.textContent = text;
-    parent.appendChild(node);
-    return node;
-  };
-  const show = (node, base, visible) => { node.className = visible ? base : `${base} hs-hidden`; };
-  const width = (node, part) => { if (node.style) node.style.width = `${Math.round(part * 100)}%`; };
-  const style = document.createElement('style');
-  style.textContent = CSS;
-  document.head.appendChild(style);
+export const SIDE = { seeker: 'CT', hider: 'TERRORIST' };
+const TEAM = { seeker: 'CT', hider: 'T' };
 
-  const hurtShade = el(document.body, 'hs-shade hs-hurt'), boostShade = el(document.body, 'hs-shade hs-boost');
-  const top = el(document.body, 'hs-top');
-  const clock = el(top, 'hs-clock');
-  const seekers = el(clock, 'hs-count hs-seekers'), timer = el(clock, 'hs-timer'), hiders = el(clock, 'hs-count hs-hiders');
-  const role = el(top, 'hs-role'), left = el(top, 'hs-left');
-  const log = el(document.body, 'hs-feed');
-  const board = el(document.body, 'hs-board hs-hidden');
+// each item as the HUD shows it: icon (materials/panorama/images/icons/equipment), name (csgo_english.txt)
+export const ITEM_HUD = {
+  knife: { icon: 'icons/equipment/knife.svg', iconT: 'icons/equipment/knife_t.svg', name: '#SFUI_WPNHUD_Knife' },
+  taser: { icon: 'icons/equipment/taser.svg', name: '#SFUI_WPNHUD_Taser' },
+  healthshot: { icon: 'icons/equipment/healthshot.svg', name: '#SFUI_WPNHUD_Healthshot' },
+  bumpmine: { icon: 'icons/equipment/bumpmine.svg', name: '#SFUI_WPNHUD_BumpMine' },
+};
 
-  const cross = el(document.body, 'hs-cross hs-hidden');
-  for (const side of ['up', 'down', 'west', 'east']) el(cross, `hs-arm hs-${side}`);
-  const vitals = el(document.body, 'hs-vitals hs-hidden');
-  el(vitals, 'hs-caption', 'HEALTH');
-  const hp = el(vitals, 'hs-hp', '100');
-  const hpFill = el(el(vitals, 'hs-bar'), 'hs-barfill');
-  const bar = el(document.body, 'hs-slots hs-hidden');
-  const slots = [];   // made on first use: {box, num, name, fill}
+// CS:GO settings the HUD follows; defaults are the owner's config.cfg (see docs/reports/hud.md)
+export const HUD_DEFAULTS = {
+  cl_crosshairstyle: 4, cl_crosshairsize: 1, cl_crosshairgap: -4, cl_crosshairthickness: 1,
+  cl_crosshaircolor: 5, cl_crosshaircolor_r: 255, cl_crosshaircolor_g: 255, cl_crosshaircolor_b: 255,
+  cl_crosshairalpha: 255, cl_crosshairusealpha: 1, cl_crosshairdot: 0, cl_crosshair_t: 0,
+  cl_crosshair_drawoutline: 0, cl_crosshair_outlinethickness: 1,
+  cl_hud_color: 11, hud_scaling: 0.95, cl_hud_playercount_showcount: 0,
+};
+// cl_crosshaircolor 0-4 (game_options.consoles.txt); 5 takes r, g, b
+const CROSSHAIR_COLORS = [[250, 50, 50], [50, 250, 50], [250, 250, 50], [50, 50, 250], [50, 250, 250]];
 
-  const roleOf = p => p.out ? 'OUT' : p.role === 'seeker' ? 'SEEKER' : 'HIDER';
-  const time = seconds => {
-    const s = Math.max(0, Math.ceil(seconds));
-    return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
-  };
+const NOTICE_LIFE = 5, NOTICE_LOCAL = 1.5, NOTICE_FADE = 1;   // huddeathnotice.css DeathNoticeLifetime etc.
+const SELECTION_FADE = 2.5;     // s after a switch until the other items fade (C++ value, not in the files)
+const CRITICAL_HEALTH = 20;     // hud-HA--critical below this (C++ value, not in the files)
+const AVATARS_LARGE = 5;        // more players on a side than this: small avatars
 
-  function rows(players, myId, phase) {
-    board.replaceChildren();
-    const head = el(board, 'hs-head');
-    for (const title of ['PLAYER', 'ROLE', 'TAGS', 'DEATHS']) el(head, 'hs-col', title);
-    for (const p of players) {
-      const row = el(board, p.id === myId ? 'hs-row hs-me' : 'hs-row');
-      el(row, 'hs-name', p.name);
-      el(row, 'hs-state', phase === 'lobby' ? '' : roleOf(p));
-      el(row, 'hs-col', String(p.tags ?? 0));
-      el(row, 'hs-col', String(p.deaths ?? 0));
+const later = (fn, s) => { const t = setTimeout(fn, s * 1000); t?.unref?.(); return t; };
+
+// The crosshair rectangles in screen pixels, {x, y, w, h} with x, y the top left corner relative to the
+// centre, as CS:GO draws its classic crosshairs: YRES(v) = v * height / 480; the static styles keep the base
+// distance 4 scaled by height / 1200 and add cl_crosshairgap.
+export function crosshairRects(cvars, screenHeight) {
+  const c = { ...HUD_DEFAULTS, ...cvars };
+  const yres = v => Math.round(v * screenHeight / 480);
+  const size = yres(c.cl_crosshairsize);
+  const thick = Math.max(1, yres(c.cl_crosshairthickness));
+  const gap = Math.ceil(4 * screenHeight / 1200) + Math.trunc(c.cl_crosshairgap);
+  const half = Math.floor(thick / 2);
+  const inner = -gap - half;            // left edge of the gap
+  const far = inner + 2 * gap + thick;  // right edge of the gap
+  const rects = [];
+  const bar = (x, y, w, h) => { if (w > 0 && h > 0) rects.push({ x, y, w, h }); };
+  bar(inner - size, -half, size, thick);
+  bar(far, -half, size, thick);
+  if (!Number(c.cl_crosshair_t)) bar(-half, inner - size, thick, size);
+  bar(-half, far, thick, size);
+  if (Number(c.cl_crosshairdot)) bar(-half, -half, thick, thick);
+  return rects;
+}
+
+export function crosshairColor(cvars) {
+  const c = { ...HUD_DEFAULTS, ...cvars };
+  const rgb = Number(c.cl_crosshaircolor) === 5 ? [c.cl_crosshaircolor_r, c.cl_crosshaircolor_g, c.cl_crosshaircolor_b]
+    : CROSSHAIR_COLORS[c.cl_crosshaircolor] ?? CROSSHAIR_COLORS[1];
+  const alpha = Number(c.cl_crosshairusealpha) ? c.cl_crosshairalpha / 255 : 1;
+  return [...rgb.map(Number), alpha];
+}
+
+export function createHud(document, { fetchText = defaultFetch, settings = {}, base = 'ui/', loadImage } = {}) {
+  const cvars = { ...HUD_DEFAULTS, ...settings };
+  const ui = createPanorama({ document, fetchText, base, loadImage });
+  const win = document.defaultView ?? globalThis;
+
+  // the 1080-line Panorama root, scaled to the window
+  const root = document.createElement('div');
+  root.className = 'p-root';
+  document.body.appendChild(root);
+  const cross = document.createElement('div');
+  cross.className = 'hs-crosshair';
+  document.body.appendChild(cross);
+
+  function fit() {
+    const w = win.innerWidth ?? 1920, h = win.innerHeight ?? 1080;
+    const k = h / 1080;
+    root.style.width = `${w / k}px`;
+    root.style.transform = `scale(${k})`;
+    drawCrosshair();
+  }
+  win.addEventListener?.('resize', fit);
+
+  let hud = null, gameOn = false, crossOn = false, boardOn = false, soloLabel = '';
+  const panels = {};
+  let last = { round: null, players: [], myId: null }, roundKills = 0;
+  const wins = { CT: 0, TERRORIST: 0 };
+  let lastPhase = null, hpShown = null, slotsDrawn = '', boosted = false;
+  const pending = [];
+  const whenReady = fn => hud ? fn() : pending.push(fn);
+
+  const ready = (async () => {
+    fit();
+    hud = await ui.mount(root, 'layout/hud/hud.xml');
+    for (const id of ['HudHealthArmor', 'HudTeamCounter', 'HudWeaponSelection', 'HudWeaponPanel', 'HudDeathNotice',
+      'HudWinPanel', 'HudHintText', 'HudAlerts', 'Scoreboard']) panels[id] = ui.find(hud, id);
+    applySettings();
+    setupTeamCounter();
+    setupWeaponPanel();
+    setupWinPanel();
+    show(panels.Scoreboard, false);
+    while (pending.length) pending.shift()();
+  })();
+
+  const has = (el, c, on) => { if (el) el.classList[on ? 'add' : 'remove'](c); };
+  const show = (el, on) => has(el, 'hidden', !on);
+  const byClass = (el, c) => { for (const n of ui.walk(el)) if (n.classList?.contains(c)) return n; return null; };
+  const text = (el, value) => { if (el) ui.setText(el, String(value)); };
+
+  function applySettings() {
+    if (!hud) return;
+    for (let i = 0; i <= 11; i++) has(hud, `csgo-hud--cl-hud-color-${i}`, i === Number(cvars.cl_hud_color));
+    hud.style.zoom = String(cvars.hud_scaling);   // scales the panels, not the area they sit in
+    drawCrosshair();
+  }
+
+  // ---------------------------------------------------------------- crosshair (engine drawn, screen pixels)
+  function drawCrosshair() {
+    cross.replaceChildren();
+    cross.style.cssText = 'position:fixed;left:50%;top:50%;width:0;height:0;pointer-events:none;'
+      + (crossOn ? '' : 'display:none');
+    if (!crossOn) return;
+    const [r, g, b, a] = crosshairColor(cvars);
+    const outline = Number(cvars.cl_crosshair_drawoutline) ? Number(cvars.cl_crosshair_outlinethickness) : 0;
+    // the window's centre pixel, as the engine's integer centre
+    const h = win.innerHeight ?? 1080, w = win.innerWidth ?? 1920;
+    const ox = Math.floor(w / 2) - w / 2, oy = Math.floor(h / 2) - h / 2;
+    for (const rect of crosshairRects(cvars, h)) {
+      const bar = document.createElement('div');
+      bar.style.cssText = `position:absolute;left:${rect.x + ox}px;top:${rect.y + oy}px;width:${rect.w}px;`
+        + `height:${rect.h}px;background:rgba(${r},${g},${b},${a});`
+        + (outline ? `outline:${outline}px solid rgba(0,0,0,${a})` : '');
+      cross.appendChild(bar);
     }
   }
 
-  function line(className, text) {
-    const node = el(log, className, text);
-    while (log.children.length > FEED_MAX) log.children[0].remove();
-    const t = setTimeout(() => node.remove(), FEED_MS);
-    t?.unref?.();   // Node: do not keep tests alive
-    return node;
+  // ---------------------------------------------------------------- team counter: timer, alive, avatars
+  function setupTeamCounter() {
+    const tc = panels.HudTeamCounter;
+    if (!tc) return;
+    has(tc, 'TeamCounter__Align--Top', true);
+    show(ui.find(tc, 'BombStatus'), false);
+    show(byClass(tc, 'JoinPanelRoot'), false);
   }
 
-  let crossOn = false, gameOn = false, hpShown = 100, boosted = false, drawn = '', hurtTimer = 0;
+  function avatars(side, players) {
+    const tc = panels.HudTeamCounter;
+    const t = TEAM[side];
+    const large = ui.find(tc, `TeamLarge${t}`);
+    const rows = [ui.find(tc, `TeamSmall${t}__Row1`), ui.find(tc, `TeamSmall${t}__Row2`)];
+    const small = players.length > AVATARS_LARGE;
+    const key = JSON.stringify([small, players.map(p => [p.id, !!p.out])]);
+    if (!large || large._drawn === key) return;
+    large._drawn = key;
+    for (const box of [large, ...rows]) box?.replaceChildren();
+    players.forEach((p, i) => {
+      const parent = small ? rows[i < Math.ceil(players.length / 2) ? 0 : 1] : large;
+      if (!parent) return;
+      const a = ui.snippet(parent, small ? 'AvatarSmallSnippet' : 'AvatarLargeSnippet');
+      const L = small ? 'AvatarS' : 'AvatarL';
+      const bg = ui.find(a, `${L}__ImageBG`);
+      for (const c of [`AvatarImage${t}__Color`, `${L}__Default--${t}`, `Avatar__PlayerBorder--${t}`]) has(bg, c, true);
+      show(ui.find(a, 'HealthBar'), false);
+      show(ui.find(a, 'ArsenalProgress'), false);
+      if (p.out) {
+        // the C++ panel moves the skull from #Invisible into #Visible for a dead player
+        const skull = ui.find(a, 'Skull');
+        has(skull, `Avatar__Skull--${t}`, true);
+        ui.find(a, 'Visible')?.appendChild(skull);
+        has(bg, 'Avatar__BG--Hidden', true);
+      }
+    });
+  }
 
-  return {
-    round({ phase, timeLeft }, players, myId) {
-      timer.textContent = `${phase.toUpperCase()} ${time(timeLeft)}`;
-      const me = players.find(p => p.id === myId);
-      // no roles are dealt in the lobby
-      role.textContent = me && phase !== 'lobby' ? `You: ${roleOf(me)}` : '';
-      const alive = side => players.filter(p => p.role === side && !p.out).length;
-      left.textContent = phase === 'lobby' ? `Players: ${players.length}` : `Hiders left: ${alive('hider')}`;
-      seekers.textContent = phase === 'lobby' ? '' : String(alive('seeker'));
-      hiders.textContent = phase === 'lobby' ? '' : String(alive('hider'));
-      rows(players, myId, phase);
+  function teamCounter(round, players) {
+    const tc = panels.HudTeamCounter;
+    if (!tc) return;
+    text(ui.find(tc, 'TimerText'), clock(round.timeLeft));
+    const lobby = round.phase === 'lobby';
+    const counts = !!Number(cvars.cl_hud_playercount_showcount);
+    for (const side of ['seeker', 'hider']) {
+      const t = TEAM[side];
+      const team = lobby ? [] : players.filter(p => p.role === side);
+      text(ui.find(tc, `AliveCount${t}`), team.filter(p => !p.out).length);
+      show(ui.find(tc, `AliveBackground${t}`), counts && !lobby);
+      avatars(side, counts ? [] : team);
+    }
+    text(ui.find(tc, 'ScoreCT'), wins.CT);
+    text(ui.find(tc, 'ScoreT'), wins.TERRORIST);
+  }
+
+  // ---------------------------------------------------------------- health
+  function health(hp, hurt = false) {
+    const ha = panels.HudHealthArmor;
+    if (!ha) return;
+    hurt ||= hpShown !== null && hp < hpShown;
+    hpShown = hp;
+    ui.setVar(ha, 'health', hp);
+    ui.setVar(ha, 'armor', 0);
+    ui.setValue(ui.find(ha, 'HealthBar'), hp, 100);
+    ui.setValue(ui.find(ha, 'ArmorBar'), 0, 100);
+    has(ha, 'hud-HA--critical', hp > 0 && hp < CRITICAL_HEALTH);
+    if (hurt) {
+      has(ha, 'hud-HA--on-damage', true);
+      clearTimeout(ha._dmg);
+      ha._dmg = later(() => has(ha, 'hud-HA--on-damage', false), 0.5);
+    }
+  }
+
+  // ---------------------------------------------------------------- weapon selection and ammo
+  const rows = new Map();    // item id -> { row, icon, img }
+  let fadeTimer = 0, selected = null;
+
+  function setupWeaponPanel() {
+    has(panels.HudWeaponSelection, 'weapon-selection--animation-enable', true);
+    const wp = panels.HudWeaponPanel;
+    if (!wp) return;
+    for (const id of ['KillEaterContent', 'KillCountText', 'AmmoAnim', 'AmmoBurstIcons', 'DefuseIcon']) show(ui.find(wp, id), false);
+  }
+
+  function weaponRow(n) {
+    const list = ui.find(panels.HudWeaponSelection, 'weapon-selection-list');
+    const row = ui.snippet(list, 'WeaponRow');
+    ui.setVar(row, 'WeaponRow--binding', String(n + 1));
+    const icon = ui.snippet(ui.find(row, 'icon-container'), 'WeaponIcon');
+    for (const id of ['action-binding-glyph', 'action-binding-glyph-slots']) show(ui.find(icon, id), false);
+    return { row, icon, img: byClass(icon, 'weapon-selection-item-icon-main') };
+  }
+
+  // list: [{id, name, count, fill, locked}] in slot order; count undefined for an item that does not run out
+  function slots(list, active, role) {
+    const sel = panels.HudWeaponSelection;
+    if (!sel) return;
+    const state = JSON.stringify([active, role, list.map(i => [i.id, i.count, i.locked])]);
+    if (state === slotsDrawn) return;
+    slotsDrawn = state;
+    // rows flow upward: the last slot is made first so slot 1 sits on top
+    if (!rows.size) for (let n = list.length - 1; n >= 0; n--) rows.set(list[n].id, weaponRow(n));
+    for (const item of list) {
+      const r = rows.get(item.id);
+      if (!r) continue;
+      const hudItem = ITEM_HUD[item.id] ?? ITEM_HUD.knife;
+      const have = !item.locked && item.count !== 0;
+      ui.setImage(r.img, `file://{images}/${role === 'hider' && hudItem.iconT ? hudItem.iconT : hudItem.icon}`,
+        { textureheight: '48' });
+      ui.setVar(r.icon, 'WeaponIcon--name', ui.localize(hudItem.name));
+      ui.setVar(r.icon, 'WeaponIcon--itemcount', item.count ?? 1);
+      has(r.icon, 'weapon-selection-item--has-multiple', (item.count ?? 1) > 1);
+      // an item that comes back (recharged) slides in again, which also plays the pick-up flash
+      has(r.icon, 'weapon-selection-item--active', have);
+      has(r.row, 'weapon-row--active', have);
+      show(r.row, have);
+      const on = item.id === active;
+      has(r.icon, 'weapon-selection-item--selected', on);
+      has(r.row, 'weapon-row--selected', on);
+      has(r.icon, 'weapon-selection-item--fade-ok', !on);
+    }
+    if (active !== selected) {
+      selected = active;
+      has(sel, 'weapon-selection--fade', false);
+      clearTimeout(fadeTimer);
+      fadeTimer = later(() => has(sel, 'weapon-selection--fade', true), SELECTION_FADE);
+    }
+    weaponPanel(list.find(i => i.id === active));
+  }
+
+  function weaponPanel(item) {
+    const wp = panels.HudWeaponPanel;
+    if (!wp) return;
+    const ammo = !!item && item.count !== undefined;
+    has(wp, 'WeaponPanel--Hidden', !gameOn || (!ammo && roundKills === 0));
+    show(ui.find(wp, 'AmmoContent'), ammo);
+    if (ammo) {
+      text(ui.find(wp, 'AmmoTextClip'), item.count);
+      text(ui.find(wp, 'AmmoTextTotal'), '');
+    }
+    // the kill icons of this round
+    const icons = ui.find(wp, 'KillCountIcons');
+    [...(icons?.children ?? [])].forEach((icon, i) => has(icon, 'Kills__Icon--Hidden', i >= roundKills));
+  }
+
+  // ---------------------------------------------------------------- kill feed
+  function notice(attacker, item, victim, { killer = false, died = false, attackerSide = 'seeker', victimSide = 'hider' } = {}) {
+    const list = ui.find(panels.HudDeathNotice, 'VisibleNotices');
+    if (!list) return null;
+    const n = ui.snippet(list, 'DeathNotice');
+    const a = ui.find(n, 'Attacker'), v = ui.find(n, 'Victim');
+    ui.setVar(a, 'name', attacker);
+    ui.setVar(v, 'name', victim);
+    has(a, attackerSide === 'seeker' ? 'DeathNoticeCTColor' : 'DeathNoticeTColor', true);
+    has(v, victimSide === 'seeker' ? 'DeathNoticeCTColor' : 'DeathNoticeTColor', true);
+    const hudItem = ITEM_HUD[item] ?? ITEM_HUD.knife;
+    ui.setImage(ui.find(n, 'Weapon'), `file://{images}/${hudItem.icon}`, { textureheight: '24', scaling: 'none' });
+    has(n, 'DeathNotice_Killer', killer);
+    has(n, 'DeathNotice_Victim', died);
+    later(() => {
+      has(n, 'FadeOut', true);
+      later(() => n.remove(), NOTICE_FADE);
+    }, NOTICE_LIFE * (killer || died ? NOTICE_LOCAL : 1));
+    while (list.children.length > 8) list.children[0].remove();
+    return n;
+  }
+
+  // ---------------------------------------------------------------- win panel, alerts, hints
+  function setupWinPanel() {
+    const wp = panels.HudWinPanel;
+    if (!wp) return;
+    for (const id of ['Funfact', 'Progress', 'Medals', 'RoundImpactScoreReport', 'id-survival-winpanel']) {
+      has(ui.find(wp, id), 'WinPanelRow--Hidden', true);
+      show(ui.find(wp, id), false);
+    }
+    has(ui.find(wp, 'MVP'), 'MVP--Hidden', true);
+  }
+
+  function winPanel(winner) {
+    const wp = panels.HudWinPanel;
+    if (!wp) return;
+    for (const c of ['WinPanelRoot--CTWin', 'WinPanelRoot--TWin', 'WinPanelRoot--Draw', 'WinPanelRoot--HideAnim']) has(wp, c, false);
+    if (!winner) {
+      has(wp, 'WinPanelRoot--ShowAnim', false);
+      if (wp._shown) has(wp, 'WinPanelRoot--HideAnim', true);
+      wp._shown = false;
+      return;
+    }
+    const side = winner === 'seekers' ? 'CT' : winner === 'hiders' ? 'TERRORIST' : null;
+    has(wp, side === 'CT' ? 'WinPanelRoot--CTWin' : side ? 'WinPanelRoot--TWin' : 'WinPanelRoot--Draw', true);
+    text(ui.find(wp, 'Title'), ui.localize(side === 'CT' ? '#SFUI_WinPanel_CT_Win' : side ? '#SFUI_WinPanel_T_Win' : '#SFUI_WinPanel_Round_Draw'));
+    has(wp, 'WinPanelRoot--ShowAnim', true);
+    wp._shown = true;
+  }
+
+  let alertTimer = 0, hintTimer = 0;
+  function alert(message, seconds = 3) {
+    const al = panels.HudAlerts;
+    if (!al) return;
+    clearTimeout(alertTimer);
+    const off = () => { has(al, 'AlertVisible', false); has(al, 'AlertHidden', true); };
+    if (!message) return off();
+    text(ui.find(al, 'AlertText'), ui.localize(message));
+    has(al, 'AlertHidden', false);
+    has(al, 'AlertVisible', true);
+    alertTimer = later(off, seconds);
+  }
+
+  function hint(message, seconds = 4) {
+    const h = panels.HudHintText;
+    if (!h) return;
+    clearTimeout(hintTimer);
+    has(h, 'hud-hint--visible', false);
+    if (!message) return;
+    text(ui.find(h, 'HintLabel'), ui.localize(message));
+    void h.offsetWidth;   // re-adding the class restarts the fade-in
+    has(h, 'hud-hint--visible', true);
+    hintTimer = later(() => has(h, 'hud-hint--visible', false), seconds);
+  }
+
+  // ---------------------------------------------------------------- scoreboard (scoreboard.xml, as scoreboard.js fills it)
+  const BOARD_STATS = ['status', 'ping', 'rank', 'avatar', 'name', 'flair', 'kills', 'assists', 'deaths', 'mvps', 'score'];
+  const TITLED = new Set(['kills', 'assists', 'deaths', 'mvps', 'score']);
+  let board = null;
+  function buildBoard() {
+    const sb = panels.Scoreboard;
+    if (!sb || board) return;
+    const main = ui.snippet(sb, 'snippet_scoreboard-classic--no-timeline');
+    board = { main, rows: new Map() };
+    show(ui.find(main, 'id-sb-team--Spectator'), false);
+    show(byClass(main, 'sb-footer-panel'), false);
+    show(ui.find(main, 'id-sb-meta__button-panel'), false);
+    show(ui.find(main, 'id-sb-meta__mode__image'), false);
+    text(ui.find(main, 'id-sb-meta__labels__mode-map'), 'Seek House');
+    const labels = ui.find(main, 'id-sb-players-table__labels-row');
+    for (const stat of BOARD_STATS) {
+      const cell = ui.panel(labels, 'Button', `id-sb-${stat}`);
+      for (const c of ['sb-row__cell', `sb-row__cell--${stat}`, 'sb-row__cell--label']) cell.classList.add(c);
+      ui.setText(ui.panel(cell, 'Label', `label-id-sb-${stat}`), TITLED.has(stat) ? `#Scoreboard_${stat}` : '');
+    }
+  }
+
+  function scoreRow(p, myId) {
+    const side = SIDE[p.role] ?? 'TERRORIST';
+    const table = ui.find(board.main, `players-table-${side}`);
+    let row = board.rows.get(p.id);
+    if (!row) {
+      row = ui.panel(table, 'Panel', `player-${p.id}`);
+      ui.snippetInto(row, 'snippet_scoreboard-classic__row--casual');
+      let i = 0;
+      for (const cell of ui.walk(row)) {
+        const stat = cell.getAttribute?.('data-stat');
+        if (!stat) continue;
+        cell.classList.add('sb-row__cell', `sb-row__cell--${stat}`);
+        if (cell.getAttribute('data-set') === '1') show(cell, false);
+        else if (i++ % 2) cell.classList.add('sb-row__cell--dark');
+      }
+      board.rows.set(p.id, row);
+    }
+    if (row.parentNode !== table) table.appendChild(row);
+    for (const s of Object.values(SIDE)) has(row, `sb-team--${s}`, s === side);
+    has(row, 'sb-row--localplayer', p.id === myId);
+    has(row, 'sb-row--dead', !!p.out);
+    const label = stat => {
+      const cell = [...ui.walk(row)].find(c => c.getAttribute?.('data-stat') === stat);
+      return cell && (ui.find(cell, 'label') ?? ui.find(cell, 'name'));
+    };
+    text(label('name'), p.name);
+    text(label('kills'), p.tags ?? 0);
+    text(label('assists'), 0);
+    text(label('deaths'), p.deaths ?? 0);
+    text(label('score'), (p.tags ?? 0) * 2);
+    return row;
+  }
+
+  function scoreboardUpdate() {
+    if (!boardOn || !hud) return;
+    buildBoard();
+    if (!board) return;
+    const { round, players, myId } = last;
+    const seen = new Set();
+    for (const p of [...players].sort((a, b) => (b.tags ?? 0) - (a.tags ?? 0))) { scoreRow(p, myId); seen.add(p.id); }
+    for (const [id, row] of board.rows) if (!seen.has(id)) { row.remove(); board.rows.delete(id); }
+    for (const [side, role] of [['CT', 'seeker'], ['TERRORIST', 'hider']]) {
+      const team = players.filter(p => p.role === role);
+      ui.setVar(board.main, `sb_team_score--${side}`, wins[side]);
+      ui.setVar(board.main, `sb_team_name--${side}`, ui.localize(side === 'CT' ? '#SFUI_CT_Label' : '#SFUI_T_Label'));
+      ui.setVar(board.main, `${side}_alive`, team.filter(p => !p.out).length);
+      ui.setVar(board.main, `${side}_total`, team.length);
+    }
+    ui.setVar(board.main, 's_gametime_time', round ? clock(round.timeLeft) : '');
+  }
+
+  // ---------------------------------------------------------------- the API game.js uses
+  const api = {
+    ready,
+    ui,
+    // round: {phase, timeLeft}; players: [{id, name, role, out, tags, deaths}]
+    round(round, players, myId) {
+      last = { round, players, myId };
+      whenReady(() => {
+        if (round.phase !== lastPhase) {
+          if (round.phase === 'hiding') { roundKills = 0; winPanel(null); }
+          lastPhase = round.phase;
+        }
+        teamCounter(round, players);
+        scoreboardUpdate();
+      });
     },
-    // alone: just a label and, while counting, the time ('' clears it)
+    // alone: an alert on a new label and the time on the round timer ('' clears the label)
     solo(label, seconds) {
-      timer.textContent = label && seconds !== undefined ? `${label} ${time(seconds)}` : label;
-      if (board.children.length === 0) rows([{ id: 0, name: 'you' }], 0, 'lobby');
+      whenReady(() => {
+        text(ui.find(panels.HudTeamCounter, 'TimerText'), seconds === undefined ? '0:00' : clock(seconds));
+        if (label && label !== soloLabel) alert(label, 3);
+        soloLabel = label;
+      });
     },
     // the crosshair, health and item slots
     game(visible) {
       if (visible === gameOn) return;
       gameOn = visible;
-      show(vitals, 'hs-vitals', visible);
-      show(bar, 'hs-slots', visible);
-      if (!visible) boostShade.className = 'hs-shade hs-boost';
-      boosted = false;
-      hpShown = -1;   // the next status() sets the classes again
-      this.crosshair(visible);
+      whenReady(() => {
+        has(panels.HudHealthArmor, 'hud-HA--active', visible);
+        has(panels.HudWeaponSelection, 'weapon-selection--hidden', !visible);
+        has(panels.HudWeaponPanel, 'WeaponPanel--Hidden', !visible);
+        slotsDrawn = '';
+      });
+      api.crosshair(visible);
     },
     crosshair(visible) {
       if (visible === crossOn) return;
       crossOn = visible;
-      show(cross, 'hs-cross', visible);
+      drawCrosshair();
     },
-    status({ health, boost = false }) {
-      if (health !== hpShown) {
-        hpShown = health;
-        hp.textContent = String(health);
-        width(hpFill, health / 100);
-        vitals.className = health <= 30 ? 'hs-vitals hs-low' : 'hs-vitals';
-        if (!gameOn) vitals.className += ' hs-hidden';
-      }
-      if (boost !== boosted) {
-        boosted = boost;
-        boostShade.className = boost ? 'hs-shade hs-boost hs-on' : 'hs-shade hs-boost';
-      }
-    },
-    // list: [{id, name, count, fill, locked}], count undefined for things that do not run out
-    slots(list, active) {
-      const state = JSON.stringify([active, list.map(i => [i.id, i.count, i.locked, Math.round((i.fill ?? 1) * 20)])]);
-      if (state === drawn) return;
-      drawn = state;
-      list.forEach((item, n) => {
-        if (!slots[n]) {
-          const box = el(bar, 'hs-slot');
-          el(box, 'hs-key', String(n + 1));
-          const num = el(box, 'hs-num');
-          el(box, `hs-icon hs-${item.id}`);
-          el(box, 'hs-label', item.name);
-          slots[n] = { box, num, fill: el(el(box, 'hs-bar'), 'hs-barfill') };
-        }
-        const slot = slots[n], empty = item.count === 0;
-        slot.box.className = `hs-slot${item.id === active ? ' hs-active' : ''}${empty ? ' hs-empty' : ''}${item.locked ? ' hs-locked' : ''}`;
-        slot.num.textContent = item.count === undefined ? '' : String(item.count);
-        width(slot.fill, item.count === undefined ? 0 : item.fill ?? 1);
+    status({ health: hp, boost = false }) {
+      whenReady(() => {
+        if (hp !== hpShown) health(hp);
+        if (boost !== boosted) { boosted = boost; has(hud, 'hs-boosted', boost); }
       });
     },
-    hurt() {
-      hurtShade.className = 'hs-shade hs-hurt hs-on';
-      clearTimeout(hurtTimer);
-      hurtTimer = setTimeout(() => hurtShade.className = 'hs-shade hs-hurt', 250);
-      hurtTimer?.unref?.();
+    slots(list, active, role) {
+      whenReady(() => slots(list, active, role ?? last.players.find(p => p.id === last.myId)?.role ?? 'seeker'));
     },
-    feed(text) {
-      line('hs-line', text);
+    hurt() { whenReady(() => { if (hpShown !== null) health(hpShown, true); }); },
+    // a line of news: the hint panel
+    feed(message) { whenReady(() => hint(message)); },
+    hint(message, seconds) { whenReady(() => hint(message, seconds)); },
+    alert(message, seconds) { whenReady(() => alert(message, seconds)); },
+    // attacker, item, victim; who: true (me on either side) or {killer, died, attackerSide, victimSide}
+    kill(attacker, item, victim, who = false) {
+      const opts = typeof who === 'object' ? who : { killer: who, died: false };
+      if (opts.killer) roundKills++;
+      whenReady(() => notice(attacker, item, victim, opts));
     },
-    // attacker, weapon icon, victim; mine: it was me on either side
-    kill(attacker, item, victim, mine = false) {
-      const node = line(mine ? 'hs-line hs-kill hs-mine' : 'hs-line hs-kill', '');
-      el(node, 'hs-who', attacker);
-      el(node, `hs-icon hs-${item}`);
-      el(node, 'hs-whom', victim);
+    // round over: 'seekers', 'hiders' or null for a draw; counts it in the score
+    win(winner) {
+      if (winner === 'seekers') wins.CT++;
+      else if (winner === 'hiders') wins.TERRORIST++;
+      whenReady(() => { winPanel(winner ?? 'draw'); if (last.round) teamCounter(last.round, last.players); });
     },
     scoreboard(visible) {
-      show(board, 'hs-board', visible);
+      boardOn = visible;
+      whenReady(() => { show(panels.Scoreboard, visible); scoreboardUpdate(); });
     },
+    // cl_crosshair*, cl_hud_color, hud_scaling, cl_hud_playercount_showcount
+    settings(changes) {
+      Object.assign(cvars, changes);
+      whenReady(applySettings);
+      if (last.round) api.round(last.round, last.players, last.myId);
+    },
+    get cvars() { return { ...cvars }; },
   };
+  return api;
+}
+
+function defaultFetch(url) {
+  return fetch(url).then(r => { if (!r.ok) throw new Error(`${url}: ${r.status}`); return r.text(); });
 }

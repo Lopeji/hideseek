@@ -180,10 +180,13 @@ export function createPanorama({ document, fetchText, base = 'ui/', loadImage = 
     for (const child of node.children) build(child, el, owner, pending);
     const file = PANEL_LAYOUTS[tag] ?? (tag === 'frame' && a.src ? resource(a.src) : null);
     if (file && node !== owner?.panel) pending.push(mountInto(el, file));
+    // <Frame snippet="x"/>: the frame becomes the snippet's top panel (scoreboard.js reads data-stat and
+    // data-set off the same panel)
     if (tag === 'frame' && a.snippet) {
       const snip = findSnippet(el, a.snippet);
-      if (snip) build(snip, el, el._layout, pending);
+      if (snip) build(snip, parent, el._layout, pending, el);
     }
+    for (const [k, v] of Object.entries(a)) if (k.startsWith('data-')) el.setAttribute(k, v);
     return el;
   }
 
@@ -222,6 +225,21 @@ export function createPanorama({ document, fetchText, base = 'ui/', loadImage = 
     const el = build(node, parent, parent._layout, pending);
     if (id) el.id = id;
     return el;
+  }
+
+  // a snippet built into an existing panel (Panorama BLoadLayoutSnippet on a panel made by script)
+  function snippetInto(el, name) {
+    const node = findSnippet(el, name);
+    if (!node) throw new Error(`no snippet ${name}`);
+    build(node, el.parentNode, el._layout, [], el);
+    return el;
+  }
+
+  // a new empty panel of a type, as $.CreatePanel(type, parent, id)
+  function panel(parent, tag = 'Panel', id = '') {
+    const node = { tag, attrs: id ? { id } : {}, children: [] };
+    if (tag === 'Label') node.attrs.text = '';
+    return build(node, parent, parent._layout, []);
   }
 
   function imageUrl(src) {
@@ -278,7 +296,7 @@ export function createPanorama({ document, fetchText, base = 'ui/', loadImage = 
     renderLabel(el);
   }
 
-  return { ready, mount, layout, snippet, find, walk, setVar, setText, setImage, setValue, localize,
+  return { ready, mount, layout, snippet, snippetInto, panel, find, walk, setVar, setText, setImage, setValue, localize,
     get strings() { return strings; } };
 }
 

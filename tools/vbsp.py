@@ -89,6 +89,13 @@ def norm(path):
     return path.replace('\\', '/').lower().strip().lstrip('/')
 
 
+def texture_name(value):
+    """A $basetexture value -> the texture's path under materials/, without extension."""
+    t = norm(value)
+    t = t[len('materials/'):] if t.startswith('materials/') else t
+    return t[:-4] if t.endswith('.vtf') else t
+
+
 # ================================================================ KeyValues and materials
 def _kv_tokens(text):
     """Tokens of KeyValues text, comments dropped (a quoted empty string stays a token)."""
@@ -396,6 +403,7 @@ class Game:
         texture = norm(texture)
         texture = texture[len('materials/'):] if texture.startswith('materials/') else texture
         texture = texture[:-4] if texture.endswith('.vtf') else texture
+        texture = texture_name(texture)
         key = (texture, frame)
         if key not in self.images:
             self.images[key] = decode_vtf(self.read(f'materials/{texture}.vtf'), frame)
@@ -1111,7 +1119,7 @@ def model_look(scene, models, model, mesh_material, skin):
         return None
     vmt = scene.game.vmt(path)
     texture = vmt.get('basetexture')
-    if not texture or not scene.game.has(f'materials/{norm(texture)}.vtf'):
+    if not texture or not scene.game.has(f'materials/{texture_name(texture)}.vtf'):
         return None
     image = scene.game.image(texture)
     unlit = vmt['shader'] in ('unlitgeneric',)
